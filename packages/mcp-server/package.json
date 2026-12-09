@@ -8,7 +8,8 @@
     "india-policy-diff-mcp": "./dist/index.js"
   },
   "scripts": {
-    "start": "tsx src/index.ts",
+    "start": "test -f dist/index.js && node dist/index.js || tsx src/index.ts",
+    "dev": "tsx src/index.ts",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "clean": "rm -rf dist"

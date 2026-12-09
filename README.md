@@ -92,14 +92,16 @@ Example MCP client configuration (`stdio`):
 ```
 
 ### Available MCP Tools
-1. `search_circulars` — field-weighted **BM25-ranked** search across all 8 regulators by keyword, `regulator`, `affected_entity`, date range, and `limit` (returns relevance `score`, `is_superseded`, and `resource_uri` in a single call).
-2. `get_circular_diff` — fetch the full validated `RuleDiff` (and optional Markdown summary) by `id` or `circular_number`.
+1. `search_circulars` — field-weighted **BM25-ranked** search with Indian regulatory synonym expansion and fuzzy circular number matching across all 8 regulators (returns relevance `score`, `is_superseded`, and `resource_uri` in a single call).
+2. `get_circular_diff` — fetch the full validated `RuleDiff` (and optional Markdown summary) by `id`, exact `circular_number`, or normalized circular reference.
 3. `list_recent_changes` — list recent policy diffs sorted by `date` or `effective_date`.
 4. `check_rule_supersession` — trace forward (`superseded_by`) and backward (`supersedes`) supersession chains across `data/`.
+5. `get_compliance_checklist` — return active (non-superseded by default) `action_required` obligations and upcoming `effective_date`s filtered by entity, regulator, or `since_date`.
 
-### Available MCP Resources
-- `policy://manifest` — full `data/manifest.json` provenance & deduplication index (`application/json`).
-- `policy://diff/{id}` — rendered Markdown diff and provenance table for any tracked circular (`text/markdown`), with dynamic resource listing.
+### Available MCP Resources & Prompts
+- **Resources:** `policy://manifest` (`application/json`) and `policy://diff/{id}` (`text/markdown`, dynamically listed).
+- **Prompts:** `weekly-compliance-brief` and `audit-circular-impact`.
+- **Fast Startup:** After `pnpm build`, `pnpm mcp` launches pre-built `node dist/index.js` directly (~40ms cold start) instead of `tsx`.
 
 ## Contributing
 

@@ -23,10 +23,36 @@ const STOPWORDS = new Set([
   "with",
 ]);
 
+/** Curated Indian regulatory domain synonyms (expanded at 0.5x weight so exact terms always win). */
+const DOMAIN_SYNONYMS: Record<string, string[]> = {
+  nbfc: ["non-banking", "financial", "companies"],
+  mfi: ["microfinance", "nbcf-mfi"],
+  gst: ["goods", "services", "tax", "gstr-2b", "ims", "itc", "cbic"],
+  itc: ["input", "tax", "credit", "gst"],
+  tds: ["withholding", "deduction", "194a", "194i", "194j", "traces", "cbdt"],
+  withholding: ["tds", "deduction", "tax"],
+  epf: ["provident", "fund", "epfo", "uan", "kyc"],
+  pf: ["provident", "fund", "epfo", "uan"],
+  uan: ["epfo", "aadhaar", "joint", "declaration"],
+  demat: ["dematerialisation", "isin", "rta", "pas-6", "nsdl", "cdsl"],
+  dematerialisation: ["demat", "isin", "pas-6"],
+  cashless: ["hospital", "discharge", "health", "insurance", "tpa", "irdai"],
+  tpa: ["insurance", "cashless", "irdai"],
+  sms: ["otp", "dlt", "pe-tm", "telemarketer", "trai"],
+  otp: ["sms", "dlt", "pe-tm", "trai"],
+  dlt: ["sms", "pe-tm", "telemarketer", "trai"],
+  "t+0": ["rolling", "settlement", "equity", "scrip", "sebi"],
+  settlement: ["t+0", "clearing", "equity", "sebi"],
+};
+
+/** Strips punctuation/whitespace so "RBI 2025 26 42" and "rbi-2025-26-42" match "RBI/2025-26/42". */
+export function normalizeCircularRef(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+
 export function tokenize(text: string): string[] {
   const lower = text.toLowerCase();
   const tokens: string[] = [];
-  // Keep compound tokens like "t+0", "pe-tm", "194a", "pas-6", "gstr-2b" as well as split words
   const rawMatches = lower.match(/[a-z0-9]+(?:[+-][a-z0-9]+)*/g) ?? [];
   for (const token of rawMatches) {
     if (token.length <= 1 || STOPWORDS.has(token)) continue;
@@ -47,6 +73,7 @@ interface IndexedDoc {
   termFreqs: Map<string, number>;
   length: number;
   normalizedNumber: string;
+  compactNumber: string;
   normalizedId: string;
 }
 
@@ -61,8 +88,8 @@ function repeatTokens(text: string, weight: number): string[] {
 }
 
 /**
- * Lightweight, zero-dependency Okapi BM25 index with regulatory field boosting:
- * circular_number (4x) > title (3x) > affected_entities (2x) > what_changed (2x) > changes (1x).
+ * Lightweight, zero-dependency Okapi BM25 index with regulatory field boosting,
+ * Indian regulatory synonym expansion, and fuzzy circular number matching.
  */
 export class Bm25Index {
   private readonly docs: IndexedDoc[] = [];
@@ -105,6 +132,7 @@ export class Bm25Index {
         termFreqs,
         length: tokens.length,
         normalizedNumber: diff.circular_number.toLowerCase(),
+        compactNumber: normalizeCircularRef(diff.circular_number),
         normalizedId: diff.id.toLowerCase(),
       });
     }
@@ -120,7 +148,21 @@ export class Bm25Index {
         .map((d) => ({ diff: d.diff, score: 0 }));
     }
 
-    const queryTerms = Array.from(new Set(tokenize(trimmed)));
+    const baseTerms = Array.from(new Set(tokenize(trimmed)));
+    const weightedQueryTerms = new Map<string, number>();
+    for (const term of baseTerms) {
+      weightedQueryTerms.set(term, 1.0);
+      const synonyms = DOMAIN_SYNONYMS[term];
+      if (synonyms) {
+        for (const syn of synonyms) {
+          if (!weightedQueryTerms.has(syn)) {
+            weightedQueryTerms.set(syn, 0.5);
+          }
+        }
+      }
+    }
+
+    const compactQuery = normalizeCircularRef(trimmed);
     const N = Math.max(this.docs.length, 1);
     const results: Array<{ diff: RuleDiff; score: number }> = [];
 
@@ -128,19 +170,26 @@ export class Bm25Index {
       if (candidates && !candidates.has(doc.diff.id)) continue;
 
       let bm25 = 0;
-      for (const term of queryTerms) {
+      for (const [term, termWeight] of weightedQueryTerms.entries()) {
         const tf = doc.termFreqs.get(term) ?? 0;
         if (tf === 0) continue;
         const df = this.docFreq.get(term) ?? 0;
         const idf = Math.log(1 + (N - df + 0.5) / (df + 0.5));
         const denom = tf + this.k1 * (1 - this.b + this.b * (doc.length / this.avgDocLength));
-        bm25 += idf * ((tf * (this.k1 + 1)) / denom);
+        bm25 += termWeight * idf * ((tf * (this.k1 + 1)) / denom);
       }
 
-      // Exact circular number / ID boost
-      if (doc.normalizedNumber === trimmed || doc.normalizedId === trimmed) {
+      // Exact & fuzzy circular number / ID boost
+      if (
+        doc.normalizedNumber === trimmed ||
+        doc.normalizedId === trimmed ||
+        (compactQuery.length >= 6 && doc.compactNumber === compactQuery)
+      ) {
         bm25 += 25;
-      } else if (doc.normalizedNumber.includes(trimmed)) {
+      } else if (
+        doc.normalizedNumber.includes(trimmed) ||
+        (compactQuery.length >= 6 && doc.compactNumber.includes(compactQuery))
+      ) {
         bm25 += 8;
       }
 

@@ -98,6 +98,26 @@ describe("@india-policy-diff/mcp-server", () => {
     expect(oldRbi[0]?.is_superseded).toBe(true);
   });
 
+  it("supports fuzzy circular numbers, regulatory synonyms, and active compliance checklists", async () => {
+    // Fuzzy circular number lookup without slashes
+    const fuzzy = await store.getCircularDiff("RBI 2025 26 42");
+    expect(fuzzy?.diff.circular_number).toBe("RBI/2025-26/42");
+
+    // Domain synonym expansion
+    const demat = await store.searchCircularsRanked({ query: "demat" });
+    expect(demat[0]?.diff.regulator).toBe("MCA");
+
+    const epf = await store.searchCircularsRanked({ query: "provident fund" });
+    expect(epf[0]?.diff.regulator).toBe("EPFO");
+
+    // Compliance checklist excludes superseded RBI/2024-25/18 by default
+    const checklist = await store.getComplianceChecklist({ entity: "NBFC" });
+    expect(checklist.excluded_superseded_count).toBe(1);
+    expect(checklist.active_obligations).toBe(1);
+    expect(checklist.items[0]?.circular_number).toBe("RBI/2025-26/42");
+    expect(checklist.items[0]?.actions[0]?.action_required).toContain("Basel III");
+  });
+
   it("loads manifest for policy://manifest resource and registers server cleanly", async () => {
     const manifest = await store.loadManifest();
     expect(manifest.entries).toHaveLength(9);

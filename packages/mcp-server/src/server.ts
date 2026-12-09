@@ -243,5 +243,108 @@ export function createPolicyDiffServer(dataDir: string): {
     },
   );
 
+  server.registerTool(
+    "get_compliance_checklist",
+    {
+      title: "Get Active Compliance Checklist",
+      description:
+        "Return active (non-superseded by default) regulatory obligations, action_required steps, and effective dates filtered by affected entity, regulator, or since_date.",
+      inputSchema: {
+        entity: z
+          .string()
+          .optional()
+          .describe("Affected entity substring (e.g. NBFC, Banks, Stock Brokers, Insurers, GST)"),
+        regulator: RegulatorSchema.optional().describe("Optional regulator filter"),
+        since_date: z
+          .string()
+          .regex(/^\d{4}-\d{2}-\d{2}$/)
+          .optional()
+          .describe("Only include obligations effective on or after YYYY-MM-DD"),
+        include_superseded: z
+          .boolean()
+          .optional()
+          .describe("Include superseded circulars (default: false)"),
+        limit: z
+          .number()
+          .int()
+          .min(1)
+          .max(50)
+          .optional()
+          .describe("Maximum checklist items (default 25)"),
+      },
+    },
+    async (args) => {
+      const result = await store.getComplianceChecklist(args);
+      return {
+        content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+      };
+    },
+  );
+
+  // --- MCP Prompts ---
+
+  server.registerPrompt(
+    "weekly-compliance-brief",
+    {
+      title: "Weekly Indian Regulatory Compliance Brief",
+      description:
+        "Generate an executive weekly briefing of active Indian regulatory changes, upcoming effective dates, and required compliance actions.",
+      argsSchema: {
+        regulator: z.string().optional().describe("Optional regulator filter (e.g. RBI, SEBI, CBIC)"),
+        entity: z.string().optional().describe("Optional affected entity (e.g. NBFC, Banks, Insurers)"),
+      },
+    },
+    ({ regulator, entity }) => ({
+      messages: [
+        {
+          role: "user" as const,
+          content: {
+            type: "text" as const,
+            text: [
+              "Prepare a concise weekly Indian regulatory compliance brief using the india-policy-diff MCP tools.",
+              regulator ? `Focus on regulator: ${regulator}.` : "Cover all tracked regulators.",
+              entity ? `Focus on affected entity: ${entity}.` : "",
+              "",
+              "Steps:",
+              "1. Call `get_compliance_checklist` (excluding superseded rules) and `list_recent_changes`.",
+              "2. Group findings by urgency (upcoming `effective_date` first).",
+              "3. Highlight concrete `action_required` items, cite exact `circular_number` + `source_url`, and flag any `ocr_confidence: low` records.",
+            ]
+              .filter(Boolean)
+              .join("\n"),
+          },
+        },
+      ],
+    }),
+  );
+
+  server.registerPrompt(
+    "audit-circular-impact",
+    {
+      title: "Audit Circular Impact & Supersession",
+      description:
+        "Produce a clause-by-clause compliance gap analysis and verify whether a circular is still active or superseded.",
+      argsSchema: {
+        identifier: z.string().min(1).describe("Circular ID or circular_number to audit"),
+      },
+    },
+    ({ identifier }) => ({
+      messages: [
+        {
+          role: "user" as const,
+          content: {
+            type: "text" as const,
+            text: [
+              `Audit the Indian regulatory circular \`${identifier}\` using the india-policy-diff MCP tools.`,
+              "1. Call `check_rule_supersession` first to verify whether it is still active or superseded.",
+              "2. Call `get_circular_diff` (with `include_markdown: true`) for the circular — and if superseded, also inspect the latest circular in the chain.",
+              "3. Produce a structured table: Clause | Previous Rule | New Rule | Action Required | Provenance (`sha256` & `source_url`).",
+            ].join("\n"),
+          },
+        },
+      ],
+    }),
+  );
+
   return { server, store };
 }

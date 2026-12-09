@@ -7,7 +7,13 @@ import {
   type Regulator,
 } from "@india-policy-diff/schema";
 import { createDefaultAdapters, type RegulatorAdapter } from "./adapters/index.js";
-import { hasSha256, hasSourceUrl, loadManifest, saveManifest, upsertManifestEntry } from "./manifest.js";
+import {
+  hasSha256,
+  hasSourceUrl,
+  loadManifest,
+  saveManifest,
+  upsertManifestEntry,
+} from "./manifest.js";
 import { processDocumentInTemp } from "./pdf.js";
 import {
   OfflineExtractorProvider,
@@ -25,6 +31,10 @@ export interface SyncOptions {
   dryRun?: boolean;
   /** Re-download even if source_url is already present in manifest.json (still dedupes by sha256). */
   force?: boolean;
+  /** Attempt local pdftoppm + tesseract OCR fallback when a scanned PDF is detected. */
+  enableOcrFallback?: boolean;
+  /** Maximum regulators processed in parallel (per-host rate limiting still applies). Default: 4. */
+  concurrency?: number;
   provider?: ExtractionProvider;
   adapters?: Partial<Record<Regulator, RegulatorAdapter>>;
   rateLimiter?: PoliteRateLimiter;
@@ -62,6 +72,25 @@ export interface SyncReport {
   errors: SyncError[];
 }
 
+async function runWithConcurrency<T>(
+  items: T[],
+  concurrency: number,
+  worker: (item: T) => Promise<void>,
+): Promise<void> {
+  const limit = Math.max(1, Math.min(concurrency, items.length || 1));
+  let cursor = 0;
+
+  async function next(): Promise<void> {
+    while (cursor < items.length) {
+      const current = items[cursor]!;
+      cursor += 1;
+      await worker(current);
+    }
+  }
+
+  await Promise.all(Array.from({ length: limit }, () => next()));
+}
+
 export async function runSync(options: SyncOptions): Promise<SyncReport> {
   const manifestPath = path.join(options.dataDir, "manifest.json");
   let manifest = await loadManifest(manifestPath);
@@ -70,9 +99,11 @@ export async function runSync(options: SyncOptions): Promise<SyncReport> {
   const regulators = options.regulators ?? [...REGULATORS];
   const offline = options.offline ?? false;
   const dryRun = options.dryRun ?? false;
+  const concurrency = options.concurrency ?? 4;
   const provider =
     options.provider ?? (offline ? new OfflineExtractorProvider() : new OllamaProvider());
-  const rateLimiter = options.rateLimiter ?? new PoliteRateLimiter({ minDelayMs: offline ? 0 : 1500 });
+  const rateLimiter =
+    options.rateLimiter ?? new PoliteRateLimiter({ minDelayMs: offline ? 0 : 1500 });
   const tmpBaseDir = options.tmpBaseDir ?? os.tmpdir();
 
   const report: SyncReport = {
@@ -85,9 +116,9 @@ export async function runSync(options: SyncOptions): Promise<SyncReport> {
     errors: [],
   };
 
-  for (const regulator of regulators) {
+  await runWithConcurrency(regulators, concurrency, async (regulator) => {
     const adapter = options.adapters?.[regulator] ?? defaultAdapters[regulator];
-    if (!adapter) continue;
+    if (!adapter) return;
 
     let circulars;
     try {
@@ -102,7 +133,7 @@ export async function runSync(options: SyncOptions): Promise<SyncReport> {
         regulator,
         message: error instanceof Error ? error.message : String(error),
       });
-      continue;
+      return;
     }
 
     for (const circular of circulars) {
@@ -119,11 +150,10 @@ export async function runSync(options: SyncOptions): Promise<SyncReport> {
           rateLimiter,
         });
 
-        const processedDoc = await processDocumentInTemp(
-          fetched.bytes,
-          fetched.filenameHint,
+        const processedDoc = await processDocumentInTemp(fetched.bytes, fetched.filenameHint, {
           tmpBaseDir,
-        );
+          enableOcrFallback: options.enableOcrFallback,
+        });
 
         const isDuplicate = hasSha256(manifest, processedDoc.sha256);
         if (dryRun) {
@@ -206,7 +236,14 @@ export async function runSync(options: SyncOptions): Promise<SyncReport> {
         });
       }
     }
-  }
+  });
+
+  // Sort report arrays deterministically regardless of concurrent completion order
+  report.writtenIds.sort();
+  report.lowConfidenceIds.sort();
+  report.dryRunItems.sort(
+    (a, b) => a.regulator.localeCompare(b.regulator) || b.date.localeCompare(a.date),
+  );
 
   if (report.processed > 0) {
     await saveManifest(manifestPath, manifest);

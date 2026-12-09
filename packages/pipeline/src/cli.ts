@@ -11,6 +11,8 @@ function parseArgs(argv: string[]) {
   let offline = false;
   let dryRun = false;
   let force = false;
+  let enableOcrFallback = false;
+  let concurrency: number | undefined;
   let providerMode: "auto" | "ollama" | "offline" = "auto";
   let regulators: Regulator[] | undefined;
   let dataDir = path.join(REPO_ROOT, "data");
@@ -24,6 +26,10 @@ function parseArgs(argv: string[]) {
       dryRun = true;
     } else if (arg === "--force") {
       force = true;
+    } else if (arg === "--ocr") {
+      enableOcrFallback = true;
+    } else if (arg.startsWith("--concurrency=")) {
+      concurrency = Number.parseInt(arg.slice("--concurrency=".length), 10);
     } else if (arg.startsWith("--provider=")) {
       const value = arg.slice("--provider=".length);
       if (value === "ollama" || value === "offline") {
@@ -45,7 +51,18 @@ function parseArgs(argv: string[]) {
     }
   }
 
-  return { offline, dryRun, force, providerMode, regulators, dataDir, fixturesDir, limitPerRegulator };
+  return {
+    offline,
+    dryRun,
+    force,
+    enableOcrFallback,
+    concurrency,
+    providerMode,
+    regulators,
+    dataDir,
+    fixturesDir,
+    limitPerRegulator,
+  };
 }
 
 async function main() {
@@ -64,6 +81,8 @@ async function main() {
     offline: args.offline,
     dryRun: args.dryRun,
     force: args.force,
+    enableOcrFallback: args.enableOcrFallback,
+    concurrency: args.concurrency,
     provider,
     limitPerRegulator: args.limitPerRegulator,
   });

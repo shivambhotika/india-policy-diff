@@ -221,4 +221,21 @@ describe("@india-policy-diff/pipeline", () => {
     expect(garbled.confidence).toBe("low");
     expect(garbled.warnings.some((w) => w.startsWith("garbled_cid_glyphs"))).toBe(true);
   });
+
+  it("allows concurrent requests to different hosts in per-host PoliteRateLimiter", async () => {
+    const limiter = new PoliteRateLimiter({ minDelayMs: 60, maxRetries: 0 });
+    const mockFetch = vi.fn(async () => new Response("ok", { status: 200 }));
+
+    const started = Date.now();
+    await Promise.all([
+      limiter.fetch("https://rbi.org.in/a", {}, mockFetch as typeof globalThis.fetch),
+      limiter.fetch("https://sebi.gov.in/b", {}, mockFetch as typeof globalThis.fetch),
+      limiter.fetch("https://epfindia.gov.in/c", {}, mockFetch as typeof globalThis.fetch),
+    ]);
+    const elapsed = Date.now() - started;
+
+    expect(mockFetch).toHaveBeenCalledTimes(3);
+    // Different hosts should run concurrently rather than paying 2 * 60ms serial wait
+    expect(elapsed).toBeLessThan(110);
+  });
 });
