@@ -38,6 +38,7 @@ export interface DryRunItem {
   sourceUrl: string;
   sha256: string;
   ocrConfidence: "high" | "medium" | "low";
+  ocrWarnings: string[];
   byteLength: number;
   status: "would_process" | "duplicate";
 }
@@ -54,6 +55,7 @@ export interface SyncReport {
   processed: number;
   skippedDuplicates: number;
   writtenIds: string[];
+  lowConfidenceIds: string[];
   dryRunItems: DryRunItem[];
   errors: SyncError[];
 }
@@ -76,6 +78,7 @@ export async function runSync(options: SyncOptions): Promise<SyncReport> {
     processed: 0,
     skippedDuplicates: 0,
     writtenIds: [],
+    lowConfidenceIds: [],
     dryRunItems: [],
     errors: [],
   };
@@ -124,6 +127,7 @@ export async function runSync(options: SyncOptions): Promise<SyncReport> {
             sourceUrl: circular.sourceUrl,
             sha256: processedDoc.sha256,
             ocrConfidence: processedDoc.ocrConfidence,
+            ocrWarnings: processedDoc.ocrWarnings,
             byteLength: processedDoc.byteLength,
             status: isDuplicate ? "duplicate" : "would_process",
           });
@@ -182,6 +186,9 @@ export async function runSync(options: SyncOptions): Promise<SyncReport> {
 
         report.processed += 1;
         report.writtenIds.push(diff.id);
+        if (diff.ocr_confidence === "low") {
+          report.lowConfidenceIds.push(diff.id);
+        }
       } catch (error) {
         report.errors.push({
           regulator,

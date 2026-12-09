@@ -29,16 +29,45 @@ pnpm test
   ```bash
   pnpm sync:offline
   ```
-- **Live sync with local Ollama:**
+- **Live dry-run smoke test (discovers + hashes in `/tmp`, writes nothing, skips LLM):**
   ```bash
-  OLLAMA_BASE_URL=http://localhost:11434 OLLAMA_MODEL=qwen3.5:2b pnpm sync -- --regulator=rbi --limit=5
+  pnpm sync:dry-run
+  ```
+- **Live sync with local Ollama (with automatic Zod repair retry):**
+  ```bash
+  OLLAMA_BASE_URL=http://localhost:11434 OLLAMA_MODEL=qwen3.5:2b pnpm sync -- --regulator=rbi,sebi,epfo --limit=5
+  ```
+- **Validate all `data/` records & `manifest.json` integrity:**
+  ```bash
+  pnpm validate:data
   ```
 - **Makefile shortcuts:**
   ```bash
   make test
+  make validate-data
   make sync-offline
+  make sync-dry-run
   make mcp
   ```
+
+### Recommended Local Ollama Models (Apple Silicon / Low RAM)
+| Model | Approx. RAM | Best For |
+| --- | --- | --- |
+| `qwen3.5:2b` (default) | ~2 GB | Fast weekly syncs on 8–16 GB Macs |
+| `llama3.2:3b` | ~2.5 GB | Clean structured JSON extraction on longer RBI/SEBI circulars |
+| `gemma3:4b` | ~3.5 GB | Complex multi-clause legal diffs |
+
+`OllamaProvider` automatically retries once with a targeted Zod repair prompt if a small local model returns malformed JSON or omits a required provenance field.
+
+### Weekly Sync Automation
+- **GitHub Actions (`.github/workflows/weekly-sync.yml`)**: Runs every **Monday at 03:00 UTC (08:30 IST)** to validate `data/` and run a polite live `--dry-run` discovery report (zero paid infra, zero PDFs committed).
+- **Local macOS `launchd` (with Ollama)**:
+  ```bash
+  chmod +x scripts/macos/weekly-sync.sh
+  cp scripts/macos/com.india-policy-diff.weekly-sync.plist ~/Library/LaunchAgents/
+  launchctl load ~/Library/LaunchAgents/com.india-policy-diff.weekly-sync.plist
+  ```
+  Runs every Monday at 09:00 local time and logs to `/tmp/india-policy-diff-weekly.log`.
 
 ## Running the MCP Server
 

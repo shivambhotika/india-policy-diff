@@ -1,0 +1,67 @@
+name: Weekly Policy Discovery
+
+on:
+  schedule:
+    # Every Monday at 03:00 UTC (08:30 IST)
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      regulators:
+        description: "Comma-separated regulators to check (default: rbi,sebi,epfo)"
+        required: false
+        default: "rbi,sebi,epfo"
+      limit:
+        description: "Max circulars per regulator"
+        required: false
+        default: "5"
+
+permissions:
+  contents: read
+
+jobs:
+  weekly-discovery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm validate:data
+
+      - name: Run polite weekly live discovery (dry-run, zero PDFs persisted)
+        env:
+          REGS: ${{ github.event.inputs.regulators || 'rbi,sebi,epfo' }}
+          LIMIT: ${{ github.event.inputs.limit || '5' }}
+        run: |
+          pnpm sync -- --dry-run --regulator="$REGS" --limit="$LIMIT" > /tmp/weekly-discovery.json || true
+          cat /tmp/weekly-discovery.json
+          node -e '
+            const fs = require("node:fs");
+            const raw = fs.readFileSync("/tmp/weekly-discovery.json", "utf8");
+            const jsonStart = raw.indexOf("{");
+            if (jsonStart === -1) process.exit(0);
+            const report = JSON.parse(raw.slice(jsonStart));
+            const newItems = (report.dryRunItems || []).filter((i) => i.status === "would_process");
+            const lines = [
+              "## Weekly Indian Policy Discovery Report",
+              "",
+              `- **Checked circulars:** ${(report.dryRunItems || []).length}`,
+              `- **New (unindexed):** ${newItems.length}`,
+              `- **Already indexed (deduped):** ${report.skippedDuplicates || 0}`,
+              `- **Errors:** ${(report.errors || []).length}`,
+              "",
+            ];
+            if (newItems.length > 0) {
+              lines.push("| Regulator | Date | Circular | OCR | Source |", "| --- | --- | --- | --- | --- |");
+              for (const item of newItems) {
+                lines.push(`| ${item.regulator} | ${item.date} | ${item.circularNumber} | ${item.ocrConfidence} | [link](${item.sourceUrl}) |`);
+              }
+            }
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+          '

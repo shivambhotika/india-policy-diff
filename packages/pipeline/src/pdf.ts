@@ -5,10 +5,16 @@ import path from "node:path";
 import type { OcrConfidence } from "@india-policy-diff/schema";
 import { extractText } from "unpdf";
 
+export interface OcrAssessment {
+  confidence: OcrConfidence;
+  warnings: string[];
+}
+
 export interface ProcessedDocument {
   sha256: string;
   text: string;
   ocrConfidence: OcrConfidence;
+  ocrWarnings: string[];
   byteLength: number;
   tempDirCleaned: boolean;
 }
@@ -17,20 +23,72 @@ export function computeSha256(bytes: Uint8Array | Buffer | string): string {
   return createHash("sha256").update(bytes).digest("hex");
 }
 
-export function estimateOcrConfidence(text: string): OcrConfidence {
+/**
+ * Assesses extracted text quality to detect image-only/scanned PDFs,
+ * garbled CID font encodings, or sparse extraction.
+ */
+export function assessOcrQuality(
+  text: string,
+  options: { byteLength?: number; isPdf?: boolean } = {},
+): OcrAssessment {
   const trimmed = text.trim();
+  const warnings: string[] = [];
+
   if (trimmed.length < 120) {
-    return "low";
+    warnings.push("very_short_text: extracted text has fewer than 120 characters");
   }
+
+  // Detect scanned/image-only PDFs where PDF binary size is large relative to extracted text
+  if (options.isPdf && typeof options.byteLength === "number" && options.byteLength > 20_000) {
+    const charsPerByte = trimmed.length / options.byteLength;
+    if (trimmed.length < 300 || charsPerByte < 0.002) {
+      warnings.push(
+        `likely_scanned_pdf: ${trimmed.length} chars extracted from ${options.byteLength} bytes`,
+      );
+    }
+  }
+
+  // Detect garbled CID/font glyph extraction artifacts
+  const cidMatches = trimmed.match(/\(cid:\d+\)/gi) ?? [];
+  if (cidMatches.length >= 3) {
+    warnings.push(`garbled_cid_glyphs: found ${cidMatches.length} unresolved (cid:*) tokens`);
+  }
+
+  const replacementChars = (trimmed.match(/\uFFFD/g) ?? []).length;
+  if (replacementChars >= 5) {
+    warnings.push(`unicode_replacement_chars: found ${replacementChars} replacement characters`);
+  }
+
   const printableRatio =
     trimmed.replace(/[^\x20-\x7E\n\r\t]/g, "").length / Math.max(trimmed.length, 1);
-  if (printableRatio >= 0.92 && trimmed.length >= 250) {
-    return "high";
+  if (printableRatio < 0.75) {
+    warnings.push(`low_printable_ratio: ${(printableRatio * 100).toFixed(1)}% ASCII printable`);
   }
-  if (printableRatio >= 0.75) {
-    return "medium";
+
+  if (
+    trimmed.length < 120 ||
+    warnings.some(
+      (w) =>
+        w.startsWith("likely_scanned_pdf") ||
+        w.startsWith("garbled_cid_glyphs") ||
+        w.startsWith("low_printable_ratio"),
+    )
+  ) {
+    return { confidence: "low", warnings };
   }
-  return "low";
+
+  if (warnings.length === 0 && printableRatio >= 0.92 && trimmed.length >= 250) {
+    return { confidence: "high", warnings };
+  }
+
+  return { confidence: "medium", warnings };
+}
+
+export function estimateOcrConfidence(
+  text: string,
+  options: { byteLength?: number; isPdf?: boolean } = {},
+): OcrConfidence {
+  return assessOcrQuality(text, options).confidence;
 }
 
 function isPdfBuffer(bytes: Uint8Array): boolean {
@@ -62,9 +120,10 @@ export async function processDocumentInTemp(
     await writeFile(tempFile, rawBytes);
     const diskBytes = await readFile(tempFile);
     const sha256 = computeSha256(diskBytes);
+    const isPdf = isPdfBuffer(diskBytes);
 
     let text: string;
-    if (isPdfBuffer(diskBytes)) {
+    if (isPdf) {
       const result = await extractText(new Uint8Array(diskBytes), { mergePages: true });
       text = Array.isArray(result.text) ? result.text.join("\n") : result.text;
     } else {
@@ -72,10 +131,16 @@ export async function processDocumentInTemp(
     }
 
     const normalizedText = text.replace(/\r\n/g, "\n").trim();
+    const ocr = assessOcrQuality(normalizedText, {
+      byteLength: diskBytes.byteLength,
+      isPdf,
+    });
+
     return {
       sha256,
       text: normalizedText,
-      ocrConfidence: estimateOcrConfidence(normalizedText),
+      ocrConfidence: ocr.confidence,
+      ocrWarnings: ocr.warnings,
       byteLength: diskBytes.byteLength,
       tempDirCleaned: true,
     };

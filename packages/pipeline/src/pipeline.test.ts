@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { loadManifest } from "./manifest.js";
-import { processDocumentInTemp } from "./pdf.js";
+import { assessOcrQuality, processDocumentInTemp } from "./pdf.js";
 import { OllamaProvider } from "./providers/ollama.js";
 import { PoliteRateLimiter } from "./rate-limiter.js";
 import { runSync } from "./sync.js";
@@ -146,5 +146,79 @@ describe("@india-policy-diff/pipeline", () => {
     expect(mockFetch).toHaveBeenCalledTimes(1);
     const headers = new Headers(mockFetch.mock.calls[0]?.[1]?.headers);
     expect(headers.get("user-agent")).toContain("india-policy-diff");
+  });
+
+  it("retries once with a Zod repair prompt when Ollama returns incomplete JSON", async () => {
+    const mockFetch = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            response: JSON.stringify({
+              title: "Incomplete Circular",
+              what_changed: "short",
+            }),
+          }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            response: JSON.stringify({
+              title: "Repaired Circular on UPI Limits",
+              circular_number: "RBI/2025-26/88",
+              date: "2025-07-01",
+              effective_date: "2025-07-15",
+              what_changed: "Raised per-transaction UPI limit for tax payments to INR 5 lakh.",
+              superseded_circulars: [],
+              affected_entities: ["Payment System Providers", "Scheduled Commercial Banks"],
+              changes: [
+                {
+                  clause: "Section 2",
+                  previous_rule: "Per-transaction cap was INR 1 lakh.",
+                  new_rule: "Per-transaction cap raised to INR 5 lakh for verified tax payments.",
+                  impact: "Enables higher-value direct tax payments via UPI.",
+                },
+              ],
+            }),
+          }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        ),
+      );
+
+    const provider = new OllamaProvider({
+      model: "qwen3.5:2b",
+      maxRepairRetries: 1,
+      fetchImpl: mockFetch as typeof globalThis.fetch,
+    });
+
+    const diff = await provider.extract({
+      regulator: "RBI",
+      circularNumberHint: "RBI/2025-26/88",
+      dateHint: "2025-07-01",
+      sourceUrl: "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=88888",
+      sha256: "c".repeat(64),
+      ocrConfidence: "high",
+      rawText: "Sample UPI tax payment circular text.",
+    });
+
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+    const repairBody = JSON.parse(String(mockFetch.mock.calls[1]?.[1]?.body));
+    expect(repairBody.prompt).toContain("failed strict schema validation");
+    expect(diff.circular_number).toBe("RBI/2025-26/88");
+  });
+
+  it("detects scanned image-only PDFs and garbled CID glyph text as low OCR confidence", () => {
+    const scanned = assessOcrQuality("Page 1", { isPdf: true, byteLength: 450_000 });
+    expect(scanned.confidence).toBe("low");
+    expect(scanned.warnings.some((w) => w.startsWith("likely_scanned_pdf"))).toBe(true);
+
+    const garbled = assessOcrQuality(
+      "Circular (cid:12) (cid:45) (cid:98) (cid:101) " + "readable text ".repeat(30),
+      { isPdf: true, byteLength: 10_000 },
+    );
+    expect(garbled.confidence).toBe("low");
+    expect(garbled.warnings.some((w) => w.startsWith("garbled_cid_glyphs"))).toBe(true);
   });
 });
