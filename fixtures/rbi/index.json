@@ -7,11 +7,25 @@
     "file": "rbi-kyc-master-direction.txt"
   },
   {
+    "circular_number": "RBI/FED/2015-16/13",
+    "title": "Master Direction — Reporting under FEMA (FC-GPR 30 Days, FC-TRS 60 Days, FLA Annual Return July 15)",
+    "date": "2024-01-01",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11200",
+    "file": "rbi-fema-reporting-md.txt"
+  },
+  {
     "circular_number": "RBI/2021-22/96",
     "title": "Card-on-File Tokenisation (CoFT) — Ban on Merchant Storage of Actual Card Data",
     "date": "2021-09-07",
     "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12159",
     "file": "rbi-coft-tokenisation.txt"
+  },
+  {
+    "circular_number": "RBI/2022-23/110",
+    "title": "Foreign Exchange Management (Overseas Investment) Directions, 2022 (ODI/OPI, Form FC & Annual APR)",
+    "date": "2022-08-22",
+    "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12381",
+    "file": "rbi-overseas-investment-2022.txt"
   },
   {
     "circular_number": "RBI/2022-23/111",

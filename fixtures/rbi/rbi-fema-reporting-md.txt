@@ -1,0 +1,16 @@
+Circular Number: RBI/FED/2015-16/13
+Title: Master Direction — Reporting under FEMA (FC-GPR 30 Days, FC-TRS 60 Days, FLA Annual Return July 15)
+Date: 2024-01-01
+Effective Date: 2024-01-01
+What Changed: Consolidated mandatory FIRMS portal reporting timelines for Foreign Direct Investment (FDI) and secondary transfers: Form FC-GPR within 30 days of share allotment, Form FC-TRS within 60 days of transfer/remittance, Form InVi/CN for AIF/convertible notes within 30 days, and Annual FLA Return by July 15, with Late Submission Fees (LSF) for delays.
+Superseded Circulars: None
+Affected Entities: Venture Capital Funds, Foreign Investors, Funded Indian Startups, Authorised Dealer Banks, Company Secretaries, Chartered Accountants
+Domains: vc/aif, fema/fdi, startups/fundraising
+Clause: Part I - Single Master Form (SMF) & Annual FLA Return Deadlines
+Previous Rule: Legacy e-Biz filings had fragmented forms and required RBI compounding for minor reporting delays.
+New Rule: All FDI allotments (FC-GPR: 30 days), secondary transfers (FC-TRS: 60 days), and AIF downstream/foreign unit issuances (Form InVi: 30 days) must be filed on RBI's FIRMS portal, and every entity with FDI/ODI must file the Annual FLA Return by July 15; delays attract standardized Late Submission Fees (LSF).
+Impact: Missed FC-GPR/FC-TRS/FLA filings block future fundraising rounds and exits until LSF or compounding is completed.
+Action Required: File FC-GPR within 30 days of every foreign-funded round, FC-TRS within 60 days of secondary sales, and calendar July 15 annually for FLA Return.
+Numeric Change: Form FC-GPR Filing Deadline after Allotment | 30 | 30 | days | Part I
+Numeric Change: Form FC-TRS Filing Deadline after Transfer | 60 | 60 | days | Part I
+Numeric Change: Annual FLA Return Statutory Due Date | July 15 | July 15 | annual | Part I

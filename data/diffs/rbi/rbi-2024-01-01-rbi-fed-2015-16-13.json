@@ -1,0 +1,63 @@
+{
+  "id": "rbi-2024-01-01-rbi-fed-2015-16-13",
+  "regulator": "RBI",
+  "circular_number": "RBI/FED/2015-16/13",
+  "date": "2024-01-01",
+  "effective_date": "2024-01-01",
+  "what_changed": "Consolidated mandatory FIRMS portal reporting timelines for Foreign Direct Investment (FDI) and secondary transfers: Form FC-GPR within 30 days of share allotment, Form FC-TRS within 60 days of transfer/remittance, Form InVi/CN for AIF/convertible notes within 30 days, and Annual FLA Return by July 15, with Late Submission Fees (LSF) for delays.",
+  "superseded_circulars": [],
+  "affected_entities": [
+    "Venture Capital Funds",
+    "Foreign Investors",
+    "Funded Indian Startups",
+    "Authorised Dealer Banks",
+    "Company Secretaries",
+    "Chartered Accountants"
+  ],
+  "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11200",
+  "sha256": "c93c020b7f02b9970cf35cf592ca16cba41ea913399275662136a2515ac6c54d",
+  "ocr_confidence": "high",
+  "title": "Master Direction — Reporting under FEMA (FC-GPR 30 Days, FC-TRS 60 Days, FLA Annual Return July 15)",
+  "extracted_at": "2026-12-09T19:11:14.512Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Part I - Single Master Form (SMF) & Annual FLA Return Deadlines",
+      "previous_rule": "Legacy e-Biz filings had fragmented forms and required RBI compounding for minor reporting delays.",
+      "new_rule": "All FDI allotments (FC-GPR: 30 days), secondary transfers (FC-TRS: 60 days), and AIF downstream/foreign unit issuances (Form InVi: 30 days) must be filed on RBI's FIRMS portal, and every entity with FDI/ODI must file the Annual FLA Return by July 15; delays attract standardized Late Submission Fees (LSF).",
+      "impact": "Missed FC-GPR/FC-TRS/FLA filings block future fundraising rounds and exits until LSF or compounding is completed.",
+      "action_required": "File FC-GPR within 30 days of every foreign-funded round, FC-TRS within 60 days of secondary sales, and calendar July 15 annually for FLA Return."
+    }
+  ],
+  "numeric_changes": [
+    {
+      "metric": "Form FC-GPR Filing Deadline after Allotment",
+      "previous_value": "30",
+      "new_value": "30",
+      "unit": "days",
+      "section_ref": "Part I",
+      "effective_date": "2024-01-01"
+    },
+    {
+      "metric": "Form FC-TRS Filing Deadline after Transfer",
+      "previous_value": "60",
+      "new_value": "60",
+      "unit": "days",
+      "section_ref": "Part I",
+      "effective_date": "2024-01-01"
+    },
+    {
+      "metric": "Annual FLA Return Statutory Due Date",
+      "previous_value": "July 15",
+      "new_value": "July 15",
+      "unit": "annual",
+      "section_ref": "Part I",
+      "effective_date": "2024-01-01"
+    }
+  ],
+  "domains": [
+    "vc/aif",
+    "fema/fdi",
+    "startups/fundraising"
+  ]
+}

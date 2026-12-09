@@ -46,6 +46,13 @@ const DOMAIN_SYNONYMS: Record<string, string[]> = {
   telecom: ["trai", "tsp", "dlt", "sms"],
   "t+0": ["rolling", "settlement", "equity", "scrip", "sebi"],
   settlement: ["t+0", "clearing", "equity", "sebi"],
+  aif: ["venture", "capital", "fund", "sebi", "custodian", "pro-rata"],
+  vc: ["aif", "venture", "angel", "fema", "fc-gpr"],
+  fema: ["fdi", "odi", "fc-gpr", "fc-trs", "fla", "rbi"],
+  "fc-gpr": ["fema", "fdi", "allotment", "firms", "rbi"],
+  fla: ["fema", "fdi", "odi", "july", "rbi"],
+  odi: ["overseas", "investment", "apr", "fema", "rbi"],
+  angel: ["aif", "56", "viib", "fundraising", "startup"],
 };
 
 /** Strips punctuation/whitespace so "RBI 2025 26 42" and "rbi-2025-26-42" match "RBI/2025-26/42". */

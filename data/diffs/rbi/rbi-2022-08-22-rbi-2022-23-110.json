@@ -1,0 +1,57 @@
+{
+  "id": "rbi-2022-08-22-rbi-2022-23-110",
+  "regulator": "RBI",
+  "circular_number": "RBI/2022-23/110",
+  "date": "2022-08-22",
+  "effective_date": "2022-08-22",
+  "what_changed": "Overhauled India's Overseas Investment (ODI & OPI) framework, permitting Indian entities and resident individuals (within LRS USD 250,000/year) to invest in foreign startups/entities including up to 2 layers of subsidiaries (removing the blanket round-tripping ban for bona fide structures), with mandatory Form FC reporting and Annual Performance Report (APR) by December 31.",
+  "superseded_circulars": [
+    "FEMA 120/RB-2004"
+  ],
+  "affected_entities": [
+    "Indian VC Funds",
+    "Family Offices",
+    "Angel Investors",
+    "Indian Corporates with Foreign Subsidiaries",
+    "Authorised Dealer Banks",
+    "Legal Counsel"
+  ],
+  "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12381",
+  "sha256": "2970fe8597108f894b8d2c14e97acec4ec2205a8dc4ea78b5b2e42239a1f437d",
+  "ocr_confidence": "high",
+  "title": "Foreign Exchange Management (Overseas Investment) Directions, 2022 (ODI/OPI, Form FC & Annual APR)",
+  "extracted_at": "2026-12-09T19:11:14.524Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "OI Rules & Regulations 2022 - ODI/OPI Permissibility, Round-Tripping & APR",
+      "previous_rule": "Prior FEMA 120 framework broadly restricted Indian residents/companies from investing in foreign entities that had Indian subsidiaries (round-tripping) without prior RBI approval.",
+      "new_rule": "Bona fide ODI/OPI structures with up to 2 layers of subsidiaries are permitted under the automatic route; resident individuals investing in foreign startups must classify equity >= 10% or control as ODI (else OPI), file Form FC via AD Bank, and submit APR by December 31 each year.",
+      "impact": "Enables Indian angels, family offices, and VCs to invest legally in US (Delaware) / Singapore startups with Indian operating subsidiaries.",
+      "action_required": "Verify 2-layer subsidiary compliance, file Form FC before/at remittance via AD Bank, and file Annual Performance Report (APR) by December 31."
+    }
+  ],
+  "numeric_changes": [
+    {
+      "metric": "Resident Individual Annual LRS Limit for Overseas Investment",
+      "previous_value": "250000",
+      "new_value": "250000",
+      "unit": "USD",
+      "section_ref": "OI Rules 2022",
+      "effective_date": "2022-08-22"
+    },
+    {
+      "metric": "Permitted Subsidiary Layers for Round-Tripping Structures",
+      "previous_value": "0",
+      "new_value": "2",
+      "unit": "layers",
+      "section_ref": "Rule 19(3)",
+      "effective_date": "2022-08-22"
+    }
+  ],
+  "domains": [
+    "vc/aif",
+    "fema/odi",
+    "startups/cross-border"
+  ]
+}

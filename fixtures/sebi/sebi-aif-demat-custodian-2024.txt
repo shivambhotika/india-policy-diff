@@ -1,0 +1,14 @@
+Circular Number: SEBI/HO/AFD/PoD1/CIR/2023/96
+Title: Mandatory Dematerialisation of AIF Units and Appointment of Custodian for Alternative Investment Funds
+Date: 2023-06-21
+Effective Date: 2023-11-01
+What Changed: Mandated all Alternative Investment Fund (AIF) schemes with corpus >= INR 500 Crore to issue and dematerialise all units by 2023-10-31 (and schemes < INR 500 Crore by 2024-04-30), alongside mandatory custodian appointment and demat holding of new portfolio investments from October 2024.
+Superseded Circulars: None
+Affected Entities: Category I/II/III AIFs, Venture Capital Funds, Fund Administrators, Custodians, Depositories (NSDL/CDSL)
+Domains: vc/aif, sebi/aif, demat/isin
+Clause: Paragraph 2 - Mandatory Dematerialisation of AIF Units & Portfolio Investments
+Previous Rule: AIFs were permitted to issue physical unit statements to LPs without mandatory demat accounts or custodian onboarding for smaller funds.
+New Rule: All AIF units must be issued in dematerialised form (unclaimed units moved to Aggregate Escrow Demat Account), and all new portfolio investments made by AIFs must be held in demat form through a SEBI-registered custodian.
+Impact: Standardizes LP unit tracking and requires every Indian VC fund and LP to maintain active demat accounts and custodian agreements.
+Action Required: Obtain ISINs for all AIF schemes, collect LP demat details prior to drawdowns, and appoint a SEBI-registered custodian.
+Numeric Change: Corpus Threshold for Phase-1 Mandatory AIF Unit Demat | None | 500 | INR Crore | Paragraph 2

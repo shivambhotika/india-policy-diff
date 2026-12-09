@@ -1,0 +1,13 @@
+Circular Number: SEBI/HO/AFD/AFD-POD-1/P/CIR/2024/175
+Title: Pro-Rata and Pari-Passu Rights of Investors of AIFs and Differential Rights / Side-Letter Restrictions
+Date: 2024-12-13
+Effective Date: 2024-12-13
+What Changed: Codified that investor rights in each AIF scheme must be pro-rata to commitment and pari-passu across investors, permitting differential rights via side letters only from the Standard Setting Forum for AIFs (SFA) negative/positive list without prejudicing other LPs' economic rights.
+Superseded Circulars: None
+Affected Entities: Venture Capital Funds (Cat I/II AIFs), Private Equity Funds, Fund Legal Counsel, Limited Partners (LPs), Trustees
+Domains: vc/aif, sebi/aif, startups/fundraising
+Clause: Regulation 20(21) & 20(22) - Pro-Rata Rights and Permissible Side Letters
+Previous Rule: VC and PE funds routinely negotiated bespoke side letters granting preferential co-investment, fee, or governance rights to anchor LPs without uniform statutory boundaries.
+New Rule: All investor drawdowns and distributions must be strictly pro-rata (subject to specific carve-outs like excused/defaulting investors and sponsor carry); differential rights may only be offered under SFA implementation standards and must be disclosed upfront in the PPM.
+Impact: Directly impacts VC fund formation, LP side-letter negotiations, and co-investment SPV structuring.
+Action Required: Audit existing PPM templates and LP side letters against SFA differential-rights standards before the next fund close.

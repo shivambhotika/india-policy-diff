@@ -128,6 +128,14 @@ describe("@india-policy-diff/mcp-server", () => {
     expect(
       einvoice.items.some((i) => i.circular_number === "Notification No. 10/2023-Central Tax"),
     ).toBe(true);
+
+    // VC / AIF & Angel Fund compliance checklist
+    const vcChecklist = await store.getComplianceChecklist({ domain: "vc/aif" });
+    expect(vcChecklist.active_obligations).toBeGreaterThanOrEqual(6);
+    expect(vcChecklist.items.some((i) => i.circular_number === "RBI/FED/2015-16/13")).toBe(true);
+    expect(
+      vcChecklist.items.some((i) => i.circular_number === "SEBI/HO/AFD/AFD-POD-1/P/CIR/2024/175"),
+    ).toBe(true);
   });
 
   it("supports zero-clone remote snapshot mode via remoteBaseUrl", async () => {

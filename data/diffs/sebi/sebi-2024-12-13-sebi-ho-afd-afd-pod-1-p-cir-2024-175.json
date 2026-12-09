@@ -1,0 +1,36 @@
+{
+  "id": "sebi-2024-12-13-sebi-ho-afd-afd-pod-1-p-cir-2024-175",
+  "regulator": "SEBI",
+  "circular_number": "SEBI/HO/AFD/AFD-POD-1/P/CIR/2024/175",
+  "date": "2024-12-13",
+  "effective_date": "2024-12-13",
+  "what_changed": "Codified that investor rights in each AIF scheme must be pro-rata to commitment and pari-passu across investors, permitting differential rights via side letters only from the Standard Setting Forum for AIFs (SFA) negative/positive list without prejudicing other LPs' economic rights.",
+  "superseded_circulars": [],
+  "affected_entities": [
+    "Venture Capital Funds (Cat I/II AIFs)",
+    "Private Equity Funds",
+    "Fund Legal Counsel",
+    "Limited Partners (LPs)",
+    "Trustees"
+  ],
+  "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2024/pro-rata-and-pari-passu-rights-of-investors-of-aifs_89923.html",
+  "sha256": "f41d437c00eab82ad9417020e0fa87e76163836dfb110b1a99c77668453cf94c",
+  "ocr_confidence": "high",
+  "title": "Pro-Rata and Pari-Passu Rights of Investors of AIFs and Differential Rights / Side-Letter Restrictions",
+  "extracted_at": "2026-12-09T19:11:14.524Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Regulation 20(21) & 20(22) - Pro-Rata Rights and Permissible Side Letters",
+      "previous_rule": "VC and PE funds routinely negotiated bespoke side letters granting preferential co-investment, fee, or governance rights to anchor LPs without uniform statutory boundaries.",
+      "new_rule": "All investor drawdowns and distributions must be strictly pro-rata (subject to specific carve-outs like excused/defaulting investors and sponsor carry); differential rights may only be offered under SFA implementation standards and must be disclosed upfront in the PPM.",
+      "impact": "Directly impacts VC fund formation, LP side-letter negotiations, and co-investment SPV structuring.",
+      "action_required": "Audit existing PPM templates and LP side letters against SFA differential-rights standards before the next fund close."
+    }
+  ],
+  "domains": [
+    "vc/aif",
+    "sebi/aif",
+    "startups/fundraising"
+  ]
+}

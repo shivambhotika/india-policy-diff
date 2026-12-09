@@ -1,0 +1,16 @@
+Circular Number: SEBI/HO/AFD/Angel-Fund-Norms
+Title: SEBI (AIF) Regulations — Angel Fund Investment Caps, Minimum Ticket Size & Lock-In Norms
+Date: 2024-04-26
+Effective Date: 2024-04-26
+What Changed: Consolidated Category I AIF Angel Fund operational norms requiring a minimum INR 5 Crore corpus, minimum INR 25 lakh angel investor commitment (over 5 years), per-startup investment range of INR 25 lakh to INR 10 Crore, 1-year minimum lock-in, and deal-by-deal angel consent.
+Superseded Circulars: None
+Affected Entities: SEBI-Registered Angel Funds, Angel Networks, Venture Syndicates, Fund Administrators, Startup Founders
+Domains: vc/aif, vc/angel-fund, startups/fundraising
+Clause: Chapter III-A SEBI (AIF) Regulations - Angel Fund Investment Conditions
+Previous Rule: Fragmented circulars governed angel fund concentration limits, lock-in periods, and term-sheet filing timelines.
+New Rule: Angel funds must invest between INR 25 lakh and INR 10 Crore per venture capital undertaking with a 1-year lock-in, file term sheets with SEBI within 10 days of launching a scheme, and cap any single-company exposure at 25% of total fund investments.
+Impact: Defines exact ticket sizes, lock-ins, and SEBI reporting timelines for Indian angel syndicates operating as Cat I AIFs.
+Action Required: Verify angel investor eligibility, file scheme term sheets within 10 days of launch, and enforce the INR 25 lakh–INR 10 Crore per-startup cap.
+Numeric Change: Angel Fund Per-Startup Investment Cap | 10 | 10 | INR Crore | Regulation 19F
+Numeric Change: Angel Fund Minimum Investment Lock-In | 1 | 1 | year | Regulation 19F
+Numeric Change: Term Sheet Filing Window with SEBI | 10 | 10 | days | Master Circular

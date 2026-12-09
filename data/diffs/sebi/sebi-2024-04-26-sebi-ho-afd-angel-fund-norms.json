@@ -1,0 +1,62 @@
+{
+  "id": "sebi-2024-04-26-sebi-ho-afd-angel-fund-norms",
+  "regulator": "SEBI",
+  "circular_number": "SEBI/HO/AFD/Angel-Fund-Norms",
+  "date": "2024-04-26",
+  "effective_date": "2024-04-26",
+  "what_changed": "Consolidated Category I AIF Angel Fund operational norms requiring a minimum INR 5 Crore corpus, minimum INR 25 lakh angel investor commitment (over 5 years), per-startup investment range of INR 25 lakh to INR 10 Crore, 1-year minimum lock-in, and deal-by-deal angel consent.",
+  "superseded_circulars": [],
+  "affected_entities": [
+    "SEBI-Registered Angel Funds",
+    "Angel Networks",
+    "Venture Syndicates",
+    "Fund Administrators",
+    "Startup Founders"
+  ],
+  "source_url": "https://www.sebi.gov.in/legal/master-circulars/may-2024/master-circular-for-alternative-investment-funds-aifs-_83249.html",
+  "sha256": "40a08225fb383cd76f82c41d1d5b5bf112651af8ab09c4cca82af2b23bcb80fd",
+  "ocr_confidence": "high",
+  "title": "SEBI (AIF) Regulations — Angel Fund Investment Caps, Minimum Ticket Size & Lock-In Norms",
+  "extracted_at": "2026-12-09T19:11:14.527Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Chapter III-A SEBI (AIF) Regulations - Angel Fund Investment Conditions",
+      "previous_rule": "Fragmented circulars governed angel fund concentration limits, lock-in periods, and term-sheet filing timelines.",
+      "new_rule": "Angel funds must invest between INR 25 lakh and INR 10 Crore per venture capital undertaking with a 1-year lock-in, file term sheets with SEBI within 10 days of launching a scheme, and cap any single-company exposure at 25% of total fund investments.",
+      "impact": "Defines exact ticket sizes, lock-ins, and SEBI reporting timelines for Indian angel syndicates operating as Cat I AIFs.",
+      "action_required": "Verify angel investor eligibility, file scheme term sheets within 10 days of launch, and enforce the INR 25 lakh–INR 10 Crore per-startup cap."
+    }
+  ],
+  "numeric_changes": [
+    {
+      "metric": "Angel Fund Per-Startup Investment Cap",
+      "previous_value": "10",
+      "new_value": "10",
+      "unit": "INR Crore",
+      "section_ref": "Regulation 19F",
+      "effective_date": "2024-04-26"
+    },
+    {
+      "metric": "Angel Fund Minimum Investment Lock-In",
+      "previous_value": "1",
+      "new_value": "1",
+      "unit": "year",
+      "section_ref": "Regulation 19F",
+      "effective_date": "2024-04-26"
+    },
+    {
+      "metric": "Term Sheet Filing Window with SEBI",
+      "previous_value": "10",
+      "new_value": "10",
+      "unit": "days",
+      "section_ref": "Master Circular",
+      "effective_date": "2024-04-26"
+    }
+  ],
+  "domains": [
+    "vc/aif",
+    "vc/angel-fund",
+    "startups/fundraising"
+  ]
+}

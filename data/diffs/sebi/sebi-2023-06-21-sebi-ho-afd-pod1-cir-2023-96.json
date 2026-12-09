@@ -1,0 +1,46 @@
+{
+  "id": "sebi-2023-06-21-sebi-ho-afd-pod1-cir-2023-96",
+  "regulator": "SEBI",
+  "circular_number": "SEBI/HO/AFD/PoD1/CIR/2023/96",
+  "date": "2023-06-21",
+  "effective_date": "2023-11-01",
+  "what_changed": "Mandated all Alternative Investment Fund (AIF) schemes with corpus >= INR 500 Crore to issue and dematerialise all units by 2023-10-31 (and schemes < INR 500 Crore by 2024-04-30), alongside mandatory custodian appointment and demat holding of new portfolio investments from October 2024.",
+  "superseded_circulars": [],
+  "affected_entities": [
+    "Category I/II/III AIFs",
+    "Venture Capital Funds",
+    "Fund Administrators",
+    "Custodians",
+    "Depositories (NSDL/CDSL)"
+  ],
+  "source_url": "https://www.sebi.gov.in/legal/circulars/jun-2023/issuance-of-units-of-aifs-in-dematerialised-form_72870.html",
+  "sha256": "c7928a49b0a4d6d55bc33030206ec4f399f36125f0e179f907e31d37ddc5fa5b",
+  "ocr_confidence": "high",
+  "title": "Mandatory Dematerialisation of AIF Units and Appointment of Custodian for Alternative Investment Funds",
+  "extracted_at": "2026-12-09T19:11:14.513Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Paragraph 2 - Mandatory Dematerialisation of AIF Units & Portfolio Investments",
+      "previous_rule": "AIFs were permitted to issue physical unit statements to LPs without mandatory demat accounts or custodian onboarding for smaller funds.",
+      "new_rule": "All AIF units must be issued in dematerialised form (unclaimed units moved to Aggregate Escrow Demat Account), and all new portfolio investments made by AIFs must be held in demat form through a SEBI-registered custodian.",
+      "impact": "Standardizes LP unit tracking and requires every Indian VC fund and LP to maintain active demat accounts and custodian agreements.",
+      "action_required": "Obtain ISINs for all AIF schemes, collect LP demat details prior to drawdowns, and appoint a SEBI-registered custodian."
+    }
+  ],
+  "numeric_changes": [
+    {
+      "metric": "Corpus Threshold for Phase-1 Mandatory AIF Unit Demat",
+      "previous_value": "None",
+      "new_value": "500",
+      "unit": "INR Crore",
+      "section_ref": "Paragraph 2",
+      "effective_date": "2023-11-01"
+    }
+  ],
+  "domains": [
+    "vc/aif",
+    "sebi/aif",
+    "demat/isin"
+  ]
+}

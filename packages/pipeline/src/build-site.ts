@@ -10,7 +10,14 @@ import {
   type RuleDiff,
 } from "@india-policy-diff/schema";
 
-const SECTOR_FEEDS: Record<string, { title: string; regulators: Regulator[] }> = {
+const SECTOR_FEEDS: Record<
+  string,
+  { title: string; regulators?: Regulator[]; domains?: string[] }
+> = {
+  "vc-aif": {
+    title: "VC, AIF, Angel Funds & Cross-Border Deals (SEBI AIF, RBI FEMA, Angel Tax, MCA)",
+    domains: ["vc/aif", "vc/angel-fund", "fema/fdi", "fema/odi", "startups/fundraising", "corporate/demat"],
+  },
   fintech: {
     title: "FinTech & Banking (RBI, SEBI, TRAI, IRDAI)",
     regulators: ["RBI", "SEBI", "TRAI", "IRDAI"],
@@ -249,7 +256,7 @@ function renderInteractiveExplorerHtml(baseUrl: string, totalDiffs: number): str
 
   <script>
     const REG_LABELS = ${JSON.stringify(REGULATOR_LABELS)};
-    const REGS = ["ALL", ${REGULATORS.map((r) => `"${r}"`).join(", ")}];
+    const REGS = ["ALL", "VC_AIF", ${REGULATORS.map((r) => `"${r}"`).join(", ")}];
     let allItems = [];
     let supersededSet = new Set();
     let activeReg = "ALL";
@@ -259,7 +266,7 @@ function renderInteractiveExplorerHtml(baseUrl: string, totalDiffs: number): str
 
     function renderPills() {
       const wrap = document.getElementById("pills");
-      wrap.innerHTML = REGS.map(r => \`<button class="pill \${r === activeReg ? "active" : ""}" data-reg="\${r}">\${r === "ALL" ? "All Categories" : esc(REG_LABELS[r] || r)}</button>\`).join("");
+      wrap.innerHTML = REGS.map(r => \`<button class="pill \${r === activeReg ? "active" : ""}" data-reg="\${r}">\${r === "ALL" ? "All Categories" : r === "VC_AIF" ? "VC / AIF &amp; Angels" : esc(REG_LABELS[r] || r)}</button>\`).join("");
       wrap.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => {
         activeReg = btn.dataset.reg;
         renderPills();
@@ -273,7 +280,12 @@ function renderInteractiveExplorerHtml(baseUrl: string, totalDiffs: number): str
       const filtered = allItems.filter(item => {
         const isSup = supersededSet.has(norm(item.id)) || supersededSet.has(norm(item.circular_number));
         if (hideSup && isSup) return false;
-        if (activeReg !== "ALL" && item.regulator !== activeReg) return false;
+        if (activeReg === "VC_AIF") {
+          const doms = (item.domains || []).map(d => d.toLowerCase());
+          if (!doms.some(d => ["vc/aif", "vc/angel-fund", "fema/fdi", "fema/odi", "startups/fundraising", "corporate/demat"].includes(d))) return false;
+        } else if (activeReg !== "ALL" && item.regulator !== activeReg) {
+          return false;
+        }
         if (!q) return true;
         const hay = norm([item.regulator, REG_LABELS[item.regulator] || "", item.circular_number, item.title, item.what_changed, ...(item.affected_entities || []), ...(item.domains || [])].join(" "));
         return hay.includes(q);
@@ -449,8 +461,14 @@ export async function buildStaticSite(
 
   // Sector RSS feeds
   for (const [slug, cfg] of Object.entries(SECTOR_FEEDS)) {
-    const allowed = new Set<Regulator>(cfg.regulators);
-    const sectorItems = diffs.filter((d) => allowed.has(d.regulator));
+    const allowedRegs = cfg.regulators ? new Set<Regulator>(cfg.regulators) : null;
+    const allowedDomains = cfg.domains ? new Set<string>(cfg.domains) : null;
+    const sectorItems = diffs.filter((d) => {
+      if (allowedDomains) {
+        return (d.domains ?? []).some((dom) => allowedDomains.has(dom.toLowerCase()));
+      }
+      return allowedRegs ? allowedRegs.has(d.regulator) : true;
+    });
     await writeText(
       `feeds/${slug}.xml`,
       renderRssFeed(

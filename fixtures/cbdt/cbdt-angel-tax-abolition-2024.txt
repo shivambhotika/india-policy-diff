@@ -1,0 +1,14 @@
+Circular Number: CBDT Finance (No. 2) Act 2024 — Angel Tax Abolition
+Title: Abolition of Angel Tax under Section 56(2)(viib) for All Classes of Investors
+Date: 2024-08-16
+Effective Date: 2025-04-01
+What Changed: Completely abolished Section 56(2)(viib) ("Angel Tax") effective Assessment Year 2025-26 (FY 2024-25 onwards) for all classes of resident and non-resident investors, removing income tax on share premiums received above Fair Market Value by closely held Indian companies.
+Superseded Circulars: CBDT Notification No. 81/2023
+Affected Entities: Indian Startups, Angel Investors, Venture Capital Funds, Foreign Investors, Chartered Accountants, Valuation Advisors
+Domains: vc/aif, tax/angel-tax, startups/fundraising
+Clause: Section 56(2)(viib) Proviso - Sunset of Angel Tax Provisions
+Previous Rule: Closely held companies issuing shares at a premium above Rule 11UA Fair Market Value to resident or non-resident investors faced ~30% Angel Tax unless exempted via DPIIT recognition or notified investor status.
+New Rule: Section 56(2)(viib) does not apply from AY 2025-26 (FY 2024-25) onwards for any investor class, eliminating Rule 11UA Angel Tax valuation disputes on equity fundraising (note: FEMA pricing floor for foreign investors still applies separately).
+Impact: Removes a major tax overhang for Indian startup fundraising, angel rounds, and foreign VC investments.
+Action Required: Discontinue Section 56(2)(viib) Angel Tax provisioning for FY 2024-25+ rounds while continuing to obtain FEMA FMV valuation certificates for foreign allotments (FC-GPR).
+Numeric Change: Angel Tax Rate on Share Premium Above FMV (Sec 56(2)(viib)) | 30 | 0 | % | Section 56(2)(viib)

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T19:00:33.580Z",
+  "updated_at": "2026-12-09T19:11:14.527Z",
   "entries": [
     {
       "id": "sebi-2026-12-09-ho-49-14-15-6-2026-cfd-pod1-i-27406-2026-december-09-2026",
@@ -159,6 +159,18 @@
       "processed_at": "2026-12-09T18:23:22.052Z"
     },
     {
+      "id": "sebi-2024-12-13-sebi-ho-afd-afd-pod-1-p-cir-2024-175",
+      "regulator": "SEBI",
+      "circular_number": "SEBI/HO/AFD/AFD-POD-1/P/CIR/2024/175",
+      "date": "2024-12-13",
+      "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2024/pro-rata-and-pari-passu-rights-of-investors-of-aifs_89923.html",
+      "sha256": "f41d437c00eab82ad9417020e0fa87e76163836dfb110b1a99c77668453cf94c",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/sebi/sebi-2024-12-13-sebi-ho-afd-afd-pod-1-p-cir-2024-175.json",
+      "diff_md_path": "diffs/sebi/sebi-2024-12-13-sebi-ho-afd-afd-pod-1-p-cir-2024-175.md",
+      "processed_at": "2026-12-09T19:11:14.525Z"
+    },
+    {
       "id": "cbic-2024-11-05-gstn-advisory-30-day-e-invoice-reporting-limit",
       "regulator": "CBIC",
       "circular_number": "GSTN Advisory — 30-Day e-Invoice Reporting Limit",
@@ -207,6 +219,18 @@
       "processed_at": "2026-12-09T19:00:33.572Z"
     },
     {
+      "id": "sebi-2024-04-26-sebi-ho-afd-angel-fund-norms",
+      "regulator": "SEBI",
+      "circular_number": "SEBI/HO/AFD/Angel-Fund-Norms",
+      "date": "2024-04-26",
+      "source_url": "https://www.sebi.gov.in/legal/master-circulars/may-2024/master-circular-for-alternative-investment-funds-aifs-_83249.html",
+      "sha256": "40a08225fb383cd76f82c41d1d5b5bf112651af8ab09c4cca82af2b23bcb80fd",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/sebi/sebi-2024-04-26-sebi-ho-afd-angel-fund-norms.json",
+      "diff_md_path": "diffs/sebi/sebi-2024-04-26-sebi-ho-afd-angel-fund-norms.md",
+      "processed_at": "2026-12-09T19:11:14.527Z"
+    },
+    {
       "id": "epfo-2024-04-16-epfo-ho-2024-auto-settlement-1l",
       "regulator": "EPFO",
       "circular_number": "EPFO/HO/2024/Auto-Settlement-1L",
@@ -241,6 +265,18 @@
       "diff_json_path": "diffs/rbi/rbi-2024-01-04-rbi-dbr-2015-16-18.json",
       "diff_md_path": "diffs/rbi/rbi-2024-01-04-rbi-dbr-2015-16-18.md",
       "processed_at": "2026-12-09T18:23:22.052Z"
+    },
+    {
+      "id": "rbi-2024-01-01-rbi-fed-2015-16-13",
+      "regulator": "RBI",
+      "circular_number": "RBI/FED/2015-16/13",
+      "date": "2024-01-01",
+      "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11200",
+      "sha256": "c93c020b7f02b9970cf35cf592ca16cba41ea913399275662136a2515ac6c54d",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/rbi/rbi-2024-01-01-rbi-fed-2015-16-13.json",
+      "diff_md_path": "diffs/rbi/rbi-2024-01-01-rbi-fed-2015-16-13.md",
+      "processed_at": "2026-12-09T19:11:14.514Z"
     },
     {
       "id": "rbi-2023-12-08-rbi-2023-24-91",
@@ -291,6 +327,18 @@
       "processed_at": "2026-12-09T19:00:33.574Z"
     },
     {
+      "id": "sebi-2023-06-21-sebi-ho-afd-pod1-cir-2023-96",
+      "regulator": "SEBI",
+      "circular_number": "SEBI/HO/AFD/PoD1/CIR/2023/96",
+      "date": "2023-06-21",
+      "source_url": "https://www.sebi.gov.in/legal/circulars/jun-2023/issuance-of-units-of-aifs-in-dematerialised-form_72870.html",
+      "sha256": "c7928a49b0a4d6d55bc33030206ec4f399f36125f0e179f907e31d37ddc5fa5b",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/sebi/sebi-2023-06-21-sebi-ho-afd-pod1-cir-2023-96.json",
+      "diff_md_path": "diffs/sebi/sebi-2023-06-21-sebi-ho-afd-pod1-cir-2023-96.md",
+      "processed_at": "2026-12-09T19:11:14.515Z"
+    },
+    {
       "id": "rbi-2023-06-08-rbi-2023-24-41",
       "regulator": "RBI",
       "circular_number": "RBI/2023-24/41",
@@ -337,6 +385,18 @@
       "diff_json_path": "diffs/rbi/rbi-2022-09-02-rbi-2022-23-111.json",
       "diff_md_path": "diffs/rbi/rbi-2022-09-02-rbi-2022-23-111.md",
       "processed_at": "2026-12-09T18:23:22.055Z"
+    },
+    {
+      "id": "rbi-2022-08-22-rbi-2022-23-110",
+      "regulator": "RBI",
+      "circular_number": "RBI/2022-23/110",
+      "date": "2022-08-22",
+      "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12381",
+      "sha256": "2970fe8597108f894b8d2c14e97acec4ec2205a8dc4ea78b5b2e42239a1f437d",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/rbi/rbi-2022-08-22-rbi-2022-23-110.json",
+      "diff_md_path": "diffs/rbi/rbi-2022-08-22-rbi-2022-23-110.md",
+      "processed_at": "2026-12-09T19:11:14.525Z"
     },
     {
       "id": "cbdt-2022-06-22-cbdt-circular-no-13-2022",

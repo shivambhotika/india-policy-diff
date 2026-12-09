@@ -1,10 +1,31 @@
 [
   {
+    "circular_number": "SEBI/HO/AFD/PoD1/CIR/2023/96",
+    "title": "Mandatory Dematerialisation of AIF Units and Appointment of Custodian for Alternative Investment Funds",
+    "date": "2023-06-21",
+    "source_url": "https://www.sebi.gov.in/legal/circulars/jun-2023/issuance-of-units-of-aifs-in-dematerialised-form_72870.html",
+    "file": "sebi-aif-demat-custodian-2024.txt"
+  },
+  {
     "circular_number": "SEBI/HO/CFD/CFD-PoD-1/P/CIR/2023/123",
     "title": "Disclosure of Material Events / Information by Listed Entities under SEBI (LODR) Regulations",
     "date": "2023-07-13",
     "source_url": "https://www.sebi.gov.in/legal/circulars/jul-2023/disclosure-of-material-events-or-information-by-listed-entities-under-regulations-30-and-30a-of-sebi-lodr-regulations-2015_73910.html",
     "file": "sebi-lodr-2023-123.txt"
+  },
+  {
+    "circular_number": "SEBI/HO/AFD/AFD-POD-1/P/CIR/2024/175",
+    "title": "Pro-Rata and Pari-Passu Rights of Investors of AIFs and Differential Rights / Side-Letter Restrictions",
+    "date": "2024-12-13",
+    "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2024/pro-rata-and-pari-passu-rights-of-investors-of-aifs_89923.html",
+    "file": "sebi-aif-pro-rata-2024.txt"
+  },
+  {
+    "circular_number": "SEBI/HO/AFD/Angel-Fund-Norms",
+    "title": "SEBI (AIF) Regulations — Angel Fund Investment Caps, Minimum Ticket Size & Lock-In Norms",
+    "date": "2024-04-26",
+    "source_url": "https://www.sebi.gov.in/legal/master-circulars/may-2024/master-circular-for-alternative-investment-funds-aifs-_83249.html",
+    "file": "sebi-angel-fund-norms.txt"
   },
   {
     "circular_number": "SEBI/HO/MRD/TPD/CIR/P/2025/29",
