@@ -1,4 +1,4 @@
-.PHONY: install sync sync-offline mcp test typecheck build clean
+.PHONY: install sync sync-offline sync-dry-run mcp test typecheck build clean
 
 install:
 	pnpm install
@@ -8,6 +8,9 @@ sync:
 
 sync-offline:
 	pnpm sync:offline
+
+sync-dry-run:
+	pnpm sync:dry-run
 
 mcp:
 	pnpm mcp

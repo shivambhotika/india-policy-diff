@@ -11,6 +11,7 @@
   "scripts": {
     "sync": "pnpm --filter @india-policy-diff/pipeline sync",
     "sync:offline": "pnpm --filter @india-policy-diff/pipeline sync -- --offline",
+    "sync:dry-run": "pnpm --filter @india-policy-diff/pipeline sync -- --dry-run --limit=2",
     "mcp": "pnpm --filter @india-policy-diff/mcp-server start",
     "test": "vitest run",
     "test:watch": "vitest",

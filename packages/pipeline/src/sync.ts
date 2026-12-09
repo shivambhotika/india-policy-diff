@@ -21,11 +21,25 @@ export interface SyncOptions {
   fixturesDir: string;
   regulators?: Regulator[];
   offline?: boolean;
+  /** Discover circulars, hash in /tmp, and check deduplication without calling the LLM or writing to data/. */
+  dryRun?: boolean;
   provider?: ExtractionProvider;
   adapters?: Partial<Record<Regulator, RegulatorAdapter>>;
   rateLimiter?: PoliteRateLimiter;
   limitPerRegulator?: number;
   tmpBaseDir?: string;
+}
+
+export interface DryRunItem {
+  regulator: Regulator;
+  circularNumber: string;
+  title: string;
+  date: string;
+  sourceUrl: string;
+  sha256: string;
+  ocrConfidence: "high" | "medium" | "low";
+  byteLength: number;
+  status: "would_process" | "duplicate";
 }
 
 export interface SyncError {
@@ -36,9 +50,11 @@ export interface SyncError {
 }
 
 export interface SyncReport {
+  dryRun: boolean;
   processed: number;
   skippedDuplicates: number;
   writtenIds: string[];
+  dryRunItems: DryRunItem[];
   errors: SyncError[];
 }
 
@@ -49,15 +65,18 @@ export async function runSync(options: SyncOptions): Promise<SyncReport> {
   const defaultAdapters = createDefaultAdapters();
   const regulators = options.regulators ?? [...REGULATORS];
   const offline = options.offline ?? false;
+  const dryRun = options.dryRun ?? false;
   const provider =
     options.provider ?? (offline ? new OfflineExtractorProvider() : new OllamaProvider());
   const rateLimiter = options.rateLimiter ?? new PoliteRateLimiter({ minDelayMs: offline ? 0 : 1500 });
   const tmpBaseDir = options.tmpBaseDir ?? os.tmpdir();
 
   const report: SyncReport = {
+    dryRun,
     processed: 0,
     skippedDuplicates: 0,
     writtenIds: [],
+    dryRunItems: [],
     errors: [],
   };
 
@@ -95,7 +114,26 @@ export async function runSync(options: SyncOptions): Promise<SyncReport> {
           tmpBaseDir,
         );
 
-        if (hasSha256(manifest, processedDoc.sha256)) {
+        const isDuplicate = hasSha256(manifest, processedDoc.sha256);
+        if (dryRun) {
+          report.dryRunItems.push({
+            regulator,
+            circularNumber: circular.circularNumber,
+            title: circular.title,
+            date: circular.date,
+            sourceUrl: circular.sourceUrl,
+            sha256: processedDoc.sha256,
+            ocrConfidence: processedDoc.ocrConfidence,
+            byteLength: processedDoc.byteLength,
+            status: isDuplicate ? "duplicate" : "would_process",
+          });
+          if (isDuplicate) {
+            report.skippedDuplicates += 1;
+          }
+          continue;
+        }
+
+        if (isDuplicate) {
           report.skippedDuplicates += 1;
           continue;
         }

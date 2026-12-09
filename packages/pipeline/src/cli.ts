@@ -9,6 +9,7 @@ const REPO_ROOT = path.resolve(__dirname, "../../..");
 
 function parseArgs(argv: string[]) {
   let offline = false;
+  let dryRun = false;
   let providerMode: "auto" | "ollama" | "offline" = "auto";
   let regulators: Regulator[] | undefined;
   let dataDir = path.join(REPO_ROOT, "data");
@@ -18,6 +19,8 @@ function parseArgs(argv: string[]) {
   for (const arg of argv) {
     if (arg === "--offline") {
       offline = true;
+    } else if (arg === "--dry-run") {
+      dryRun = true;
     } else if (arg.startsWith("--provider=")) {
       const value = arg.slice("--provider=".length);
       if (value === "ollama" || value === "offline") {
@@ -39,7 +42,7 @@ function parseArgs(argv: string[]) {
     }
   }
 
-  return { offline, providerMode, regulators, dataDir, fixturesDir, limitPerRegulator };
+  return { offline, dryRun, providerMode, regulators, dataDir, fixturesDir, limitPerRegulator };
 }
 
 async function main() {
@@ -56,6 +59,7 @@ async function main() {
     fixturesDir: args.fixturesDir,
     regulators: args.regulators,
     offline: args.offline,
+    dryRun: args.dryRun,
     provider,
     limitPerRegulator: args.limitPerRegulator,
   });
@@ -64,7 +68,7 @@ async function main() {
     JSON.stringify(
       {
         mode: args.offline ? "offline-fixtures" : "live",
-        provider: provider.name,
+        provider: args.dryRun ? "skipped (dry-run)" : provider.name,
         ...report,
       },
       null,
