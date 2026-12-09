@@ -33,10 +33,6 @@ pnpm test
   ```bash
   pnpm sync:dry-run
   ```
-- **Zero-disk-usage live sync via free-tier Gemini API (no local model needed):**
-  ```bash
-  GEMINI_API_KEY=your_key pnpm sync -- --provider=gemini --regulator=rbi,sebi,epfo --limit=10
-  ```
 - **Live sync with local Ollama (with automatic Zod repair retry):**
   ```bash
   OLLAMA_BASE_URL=http://localhost:11434 OLLAMA_MODEL=qwen3.5:2b pnpm sync -- --regulator=rbi,sebi,epfo --limit=5
