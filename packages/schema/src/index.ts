@@ -61,8 +61,23 @@ export const RuleChangeClauseSchema = z.object({
 
 export type RuleChangeClause = z.infer<typeof RuleChangeClauseSchema>;
 
+export const NumericChangeSchema = z.object({
+  metric: z.string().min(1),
+  previous_value: z.string().min(1),
+  new_value: z.string().min(1),
+  unit: z.string().min(1),
+  section_ref: z.string().optional(),
+  effective_date: IsoDateSchema.optional(),
+});
+
+export type NumericChange = z.infer<typeof NumericChangeSchema>;
+
 export const RuleDiffSchema = CircularRecordSchema.extend({
   changes: z.array(RuleChangeClauseSchema).min(1),
+  /** Circulars partially amended (without full supersession) by this circular. */
+  amended_circulars: z.array(z.string().min(1)).optional(),
+  /** Structured numeric thresholds, limits, rates, or timelines changed by this circular. */
+  numeric_changes: z.array(NumericChangeSchema).optional(),
   notes: z.string().optional(),
 });
 
@@ -135,6 +150,31 @@ export function renderRuleDiffMarkdown(diff: RuleDiff): string {
     )
     .join("\n\n");
 
+  const numericSection =
+    diff.numeric_changes && diff.numeric_changes.length > 0
+      ? [
+          "",
+          "## Numeric Threshold & Limit Changes",
+          "",
+          "| Metric | Previous | New | Unit | Section | Effective |",
+          "| --- | --- | --- | --- | --- | --- |",
+          ...diff.numeric_changes.map(
+            (n) =>
+              `| ${n.metric} | ${n.previous_value} | ${n.new_value} | ${n.unit} | ${n.section_ref ?? "-"} | ${n.effective_date ?? diff.effective_date} |`,
+          ),
+        ]
+      : [];
+
+  const amendedSection =
+    diff.amended_circulars && diff.amended_circulars.length > 0
+      ? [
+          "",
+          "## Partially Amended Circulars",
+          "",
+          ...diff.amended_circulars.map((c) => `- \`${c}\``),
+        ]
+      : [];
+
   return [
     `# ${diff.title}`,
     "",
@@ -156,6 +196,7 @@ export function renderRuleDiffMarkdown(diff: RuleDiff): string {
     "## Detailed Rule Diff",
     "",
     changes,
+    ...numericSection,
     "",
     "## Affected Entities",
     "",
@@ -164,6 +205,7 @@ export function renderRuleDiffMarkdown(diff: RuleDiff): string {
     "## Superseded Circulars",
     "",
     superseded,
+    ...amendedSection,
     ...(diff.notes ? ["", "## Notes", "", diff.notes] : []),
     "",
   ].join("\n");

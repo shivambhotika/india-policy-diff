@@ -63,6 +63,71 @@ export interface ComplianceChecklistResult {
   items: ComplianceChecklistItem[];
 }
 
+export type CitationVerificationStatus =
+  | "VERIFIED_ACTIVE"
+  | "VERIFIED_SUPERSEDED"
+  | "VERIFIED_AMENDED"
+  | "NOT_FOUND_IN_INDEX";
+
+export interface CitationVerificationResult {
+  query: string;
+  status: CitationVerificationStatus;
+  advisory: string;
+  circular?: {
+    id: string;
+    resource_uri: string;
+    regulator: Regulator;
+    circular_number: string;
+    title: string;
+    date: string;
+    effective_date: string;
+    ocr_confidence: "high" | "medium" | "low";
+    sha256: string;
+    source_url: string;
+  };
+  superseded_by: Array<{
+    id: string;
+    circular_number: string;
+    effective_date: string;
+  }>;
+  amended_by: Array<{
+    id: string;
+    circular_number: string;
+    effective_date: string;
+  }>;
+  latest_in_chain?: {
+    id: string;
+    circular_number: string;
+    effective_date: string;
+  };
+}
+
+export interface RuleTimelineResult {
+  query: string;
+  as_of_date?: string;
+  events: Array<{
+    id: string;
+    resource_uri: string;
+    regulator: Regulator;
+    circular_number: string;
+    title: string;
+    date: string;
+    effective_date: string;
+    what_changed: string;
+    is_superseded: boolean;
+    superseded_circulars: string[];
+    amended_circulars: string[];
+    numeric_changes: NonNullable<RuleDiff["numeric_changes"]>;
+  }>;
+  active_event_as_of?: {
+    id: string;
+    circular_number: string;
+    effective_date: string;
+    what_changed: string;
+    numeric_changes: NonNullable<RuleDiff["numeric_changes"]>;
+  };
+}
+
 export interface SupersessionResult {
   query: string;
   found: boolean;
@@ -406,6 +471,182 @@ export class PolicyDiffStore {
               regulator: latest.regulator,
               circular_number: latest.circular_number,
               date: latest.date,
+            },
+          }
+        : {}),
+    };
+  }
+
+  async verifyCitation(identifier: string): Promise<CitationVerificationResult> {
+    const all = await this.loadAllDiffs();
+    const match = await this.getCircularDiff(identifier, false);
+    const supersession = await this.checkRuleSupersession(identifier);
+
+    const targetRefs = new Set<string>([
+      normalizeRef(identifier),
+      normalizeCircularRef(identifier),
+    ]);
+    if (match) {
+      targetRefs.add(normalizeRef(match.diff.id));
+      targetRefs.add(normalizeRef(match.diff.circular_number));
+      targetRefs.add(normalizeCircularRef(match.diff.circular_number));
+    }
+
+    const amendedBy = all
+      .filter(
+        (candidate) =>
+          (!match || candidate.id !== match.diff.id) &&
+          (candidate.amended_circulars ?? []).some(
+            (ref) => targetRefs.has(normalizeRef(ref)) || targetRefs.has(normalizeCircularRef(ref)),
+          ),
+      )
+      .sort((a, b) => a.effective_date.localeCompare(b.effective_date));
+
+    const circularSummary = match
+      ? {
+          id: match.diff.id,
+          resource_uri: `policy://diff/${match.diff.id}`,
+          regulator: match.diff.regulator,
+          circular_number: match.diff.circular_number,
+          title: match.diff.title,
+          date: match.diff.date,
+          effective_date: match.diff.effective_date,
+          ocr_confidence: match.diff.ocr_confidence,
+          sha256: match.diff.sha256,
+          source_url: match.diff.source_url,
+        }
+      : undefined;
+
+    if (!match && !supersession.is_superseded && amendedBy.length === 0) {
+      return {
+        query: identifier,
+        status: "NOT_FOUND_IN_INDEX",
+        advisory:
+          "Circular not found in the local india-policy-diff index. Do not assume non-existence; verify directly on the official regulator portal.",
+        superseded_by: [],
+        amended_by: [],
+      };
+    }
+
+    if (supersession.is_superseded) {
+      const latest = supersession.superseded_by.at(-1)!;
+      return {
+        query: identifier,
+        status: "VERIFIED_SUPERSEDED",
+        advisory: `Superseded by ${latest.circular_number} (effective ${latest.effective_date}). Do not rely on this circular as current law.`,
+        ...(circularSummary ? { circular: circularSummary } : {}),
+        superseded_by: supersession.superseded_by.map((s) => ({
+          id: s.id,
+          circular_number: s.circular_number,
+          effective_date: s.effective_date,
+        })),
+        amended_by: amendedBy.map((a) => ({
+          id: a.id,
+          circular_number: a.circular_number,
+          effective_date: a.effective_date,
+        })),
+        latest_in_chain: {
+          id: latest.id,
+          circular_number: latest.circular_number,
+          effective_date: latest.effective_date,
+        },
+      };
+    }
+
+    if (amendedBy.length > 0) {
+      const latestAmendment = amendedBy.at(-1)!;
+      return {
+        query: identifier,
+        status: "VERIFIED_AMENDED",
+        advisory: `Active but partially amended by ${latestAmendment.circular_number} (effective ${latestAmendment.effective_date}). Review both circulars together.`,
+        ...(circularSummary ? { circular: circularSummary } : {}),
+        superseded_by: [],
+        amended_by: amendedBy.map((a) => ({
+          id: a.id,
+          circular_number: a.circular_number,
+          effective_date: a.effective_date,
+        })),
+        latest_in_chain: {
+          id: latestAmendment.id,
+          circular_number: latestAmendment.circular_number,
+          effective_date: latestAmendment.effective_date,
+        },
+      };
+    }
+
+    return {
+      query: identifier,
+      status: "VERIFIED_ACTIVE",
+      advisory: `Verified active in index (effective ${match!.diff.effective_date}, ocr_confidence=${match!.diff.ocr_confidence}).`,
+      circular: circularSummary,
+      superseded_by: [],
+      amended_by: [],
+    };
+  }
+
+  async getRuleTimeline(queryOrIdentifier: string, asOfDate?: string): Promise<RuleTimelineResult> {
+    const { supersededRefs } = await this.getCache();
+    const direct = await this.getCircularDiff(queryOrIdentifier, false);
+
+    let chain: RuleDiff[] = [];
+    if (direct) {
+      const collected = new Map<string, RuleDiff>([[direct.diff.id, direct.diff]]);
+      // Forward supersessions
+      const fwd = await this.checkRuleSupersession(direct.diff.circular_number);
+      for (const s of fwd.superseded_by) {
+        const loaded = await this.getCircularDiff(s.id, false);
+        if (loaded) collected.set(loaded.diff.id, loaded.diff);
+      }
+      // Backward ancestors
+      for (const ref of [
+        ...direct.diff.superseded_circulars,
+        ...(direct.diff.amended_circulars ?? []),
+      ]) {
+        const ancestor = await this.getCircularDiff(ref, false);
+        if (ancestor) collected.set(ancestor.diff.id, ancestor.diff);
+      }
+      chain = Array.from(collected.values());
+    } else {
+      const ranked = await this.searchCircularsRanked({ query: queryOrIdentifier, limit: 10 });
+      chain = ranked.map((r) => r.diff);
+    }
+
+    chain.sort((a, b) => a.effective_date.localeCompare(b.effective_date) || a.date.localeCompare(b.date));
+
+    const events = chain.map((d) => ({
+      id: d.id,
+      resource_uri: `policy://diff/${d.id}`,
+      regulator: d.regulator,
+      circular_number: d.circular_number,
+      title: d.title,
+      date: d.date,
+      effective_date: d.effective_date,
+      what_changed: d.what_changed,
+      is_superseded:
+        supersededRefs.has(normalizeRef(d.id)) ||
+        supersededRefs.has(normalizeRef(d.circular_number)),
+      superseded_circulars: d.superseded_circulars,
+      amended_circulars: d.amended_circulars ?? [],
+      numeric_changes: d.numeric_changes ?? [],
+    }));
+
+    const effectiveCutoff = asOfDate ?? new Date().toISOString().slice(0, 10);
+    const activeEvent = [...events]
+      .filter((e) => e.effective_date <= effectiveCutoff)
+      .at(-1);
+
+    return {
+      query: queryOrIdentifier,
+      ...(asOfDate ? { as_of_date: asOfDate } : {}),
+      events,
+      ...(activeEvent
+        ? {
+            active_event_as_of: {
+              id: activeEvent.id,
+              circular_number: activeEvent.circular_number,
+              effective_date: activeEvent.effective_date,
+              what_changed: activeEvent.what_changed,
+              numeric_changes: activeEvent.numeric_changes,
             },
           }
         : {}),

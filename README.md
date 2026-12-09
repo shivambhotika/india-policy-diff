@@ -37,6 +37,14 @@ pnpm test
   ```bash
   OLLAMA_BASE_URL=http://localhost:11434 OLLAMA_MODEL=qwen3.5:2b pnpm sync -- --regulator=rbi,sebi,epfo --limit=5
   ```
+- **Ingest a single circular URL or local PDF (15-second community PR workflow, including WAF-blocked portals like CBDT):**
+  ```bash
+  pnpm ingest-url -- --regulator=cbdt --url=https://incometaxindia.gov.in/.../circular.pdf --file=/tmp/circular.pdf
+  ```
+- **Build public static JSON API + RSS feed (`dist-site/`, deployed via GitHub Pages):**
+  ```bash
+  pnpm build:site
+  ```
 - **Validate all `data/` records & `manifest.json` integrity:**
   ```bash
   pnpm validate:data
@@ -97,6 +105,8 @@ Example MCP client configuration (`stdio`):
 3. `list_recent_changes` — list recent policy diffs sorted by `date` or `effective_date`.
 4. `check_rule_supersession` — trace forward (`superseded_by`) and backward (`supersedes`) supersession chains across `data/`.
 5. `get_compliance_checklist` — return active (non-superseded by default) `action_required` obligations and upcoming `effective_date`s filtered by entity, regulator, or `since_date`.
+6. `verify_citation` — anti-hallucination guardrail returning `VERIFIED_ACTIVE`, `VERIFIED_SUPERSEDED`, `VERIFIED_AMENDED`, or `NOT_FOUND_IN_INDEX`.
+7. `get_rule_timeline` — reconstruct chronological rule evolution and structured `numeric_changes` as of any date (`as_of_date`).
 
 ### Available MCP Resources & Prompts
 - **Resources:** `policy://manifest` (`application/json`) and `policy://diff/{id}` (`text/markdown`, dynamically listed).

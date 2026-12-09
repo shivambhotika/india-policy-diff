@@ -57,7 +57,21 @@ export class OfflineExtractorProvider implements ExtractionProvider {
         `Policy update published under ${input.regulator} circular ${circularNumber}.`);
 
     const superseded = splitCsv(extractHeaderValue(text, "Superseded Circulars"));
+    const amended = splitCsv(extractHeaderValue(text, "Amended Circulars"));
     const affectedEntities = splitCsv(extractHeaderValue(text, "Affected Entities"));
+
+    // Parse optional lines: "Numeric Change: Metric | Old | New | Unit | Section"
+    const numericChanges = [...text.matchAll(/^Numeric Change\s*:\s*(.+)$/gim)]
+      .map((m) => (m[1] ?? "").split("|").map((p) => p.trim()))
+      .filter((parts) => parts.length >= 4 && parts[0] && parts[1] && parts[2] && parts[3])
+      .map((parts) => ({
+        metric: parts[0]!,
+        previous_value: parts[1]!,
+        new_value: parts[2]!,
+        unit: parts[3]!,
+        ...(parts[4] ? { section_ref: parts[4] } : {}),
+        effective_date: effectiveDate,
+      }));
 
     const clause = extractHeaderValue(text, "Clause") ?? "Primary Regulatory Directive";
     const previousRule =
@@ -79,6 +93,7 @@ export class OfflineExtractorProvider implements ExtractionProvider {
       effective_date: effectiveDate,
       what_changed: whatChanged,
       superseded_circulars: superseded,
+      ...(amended.length > 0 ? { amended_circulars: amended } : {}),
       affected_entities:
         affectedEntities.length > 0 ? affectedEntities : [`${input.regulator}-regulated entities`],
       source_url: input.sourceUrl,
@@ -95,6 +110,7 @@ export class OfflineExtractorProvider implements ExtractionProvider {
           ...(actionRequired ? { action_required: actionRequired } : {}),
         },
       ],
+      ...(numericChanges.length > 0 ? { numeric_changes: numericChanges } : {}),
       ...(notes ? { notes } : {}),
     });
   }

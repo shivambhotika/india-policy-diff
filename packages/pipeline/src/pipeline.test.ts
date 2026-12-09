@@ -3,8 +3,16 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { readFile } from "node:fs/promises";
+import { buildStaticSite } from "./build-site.js";
+import { ingestSingleCircular } from "./ingest-url.js";
 import { loadManifest } from "./manifest.js";
-import { assessOcrQuality, processDocumentInTemp } from "./pdf.js";
+import {
+  assessOcrQuality,
+  filterBilingualDuplicateSections,
+  processDocumentInTemp,
+} from "./pdf.js";
+import { OfflineExtractorProvider } from "./providers/offline.js";
 import { OllamaProvider } from "./providers/ollama.js";
 import { PoliteRateLimiter } from "./rate-limiter.js";
 import { runSync } from "./sync.js";
@@ -237,5 +245,62 @@ describe("@india-policy-diff/pipeline", () => {
     expect(mockFetch).toHaveBeenCalledTimes(3);
     // Different hosts should run concurrently rather than paying 2 * 60ms serial wait
     expect(elapsed).toBeLessThan(110);
+  });
+
+  it("safely filters duplicate Hindi blocks in bilingual docs without touching Hindi-only docs", () => {
+    const hindiBlock =
+      "भारतीय रिज़र्व बैंक द्वारा जारी यह परिपत्र सभी अनुसूचित वाणिज्यिक बैंकों और गैर-बैंकिंग वित्तीय कंपनियों पर लागू होता है। ".repeat(
+        3,
+      );
+    const englishBlock =
+      "Reserve Bank of India circular applicable to all Scheduled Commercial Banks and Non-Banking Financial Companies regarding capital adequacy risk weights and quarterly reporting requirements. ".repeat(
+        4,
+      );
+
+    const bilingual = filterBilingualDuplicateSections(`${hindiBlock}\n\n${englishBlock}`);
+    expect(bilingual.bilingualFiltered).toBe(true);
+    expect(bilingual.text).toContain("Reserve Bank of India");
+    expect(bilingual.text).not.toContain("भारतीय रिज़र्व बैंक");
+
+    // Hindi-only document must NEVER be stripped
+    const hindiOnly = filterBilingualDuplicateSections(hindiBlock);
+    expect(hindiOnly.bilingualFiltered).toBe(false);
+    expect(hindiOnly.text).toContain("भारतीय रिज़र्व बैंक");
+  });
+
+  it("ingests a single circular via ingestSingleCircular and builds static JSON API + RSS feed", async () => {
+    const tempDataDir = await mkdtemp(path.join(os.tmpdir(), "ipd-ingest-data-"));
+    const tempSiteDir = await mkdtemp(path.join(os.tmpdir(), "ipd-site-out-"));
+    createdTempDirs.push(tempDataDir, tempSiteDir);
+
+    const fixtureFile = path.join(FIXTURES_DIR, "cbdt/cbdt-03-2025.txt");
+    const first = await ingestSingleCircular({
+      regulator: "CBDT",
+      sourceUrl: "https://incometaxindia.gov.in/communications/circular/circular-03-2025.pdf",
+      localFilePath: fixtureFile,
+      dataDir: tempDataDir,
+      provider: new OfflineExtractorProvider(),
+    });
+    expect(first.status).toBe("written");
+    expect(first.diff?.regulator).toBe("CBDT");
+
+    const dup = await ingestSingleCircular({
+      regulator: "CBDT",
+      sourceUrl: "https://incometaxindia.gov.in/communications/circular/circular-03-2025.pdf",
+      localFilePath: fixtureFile,
+      dataDir: tempDataDir,
+      provider: new OfflineExtractorProvider(),
+    });
+    expect(dup.status).toBe("duplicate");
+
+    const site = await buildStaticSite(tempDataDir, tempSiteDir);
+    expect(site.totalDiffs).toBe(1);
+    const feedXml = await readFile(path.join(tempSiteDir, "feed.xml"), "utf-8");
+    expect(feedXml).toContain("<rss version=\"2.0\">");
+    expect(feedXml).toContain("CBDT");
+    const latestJson = JSON.parse(
+      await readFile(path.join(tempSiteDir, "api/v1/latest.json"), "utf-8"),
+    );
+    expect(latestJson.count).toBe(1);
   });
 });

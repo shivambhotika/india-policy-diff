@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T17:59:17.653Z",
+  "updated_at": "2026-12-09T18:13:30.838Z",
   "entries": [
     {
       "id": "cbdt-2025-03-10-cbdt-circular-no-03-2025",
@@ -20,11 +20,11 @@
       "circular_number": "RBI/2025-26/42",
       "date": "2025-02-25",
       "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12792",
-      "sha256": "eb227b0b655e37b2ef3cf6c50dae11bb91792601195321d30ce86c8425e02cae",
+      "sha256": "32e830f2d5b52eab5fc91b5ce9fcc2b4aa85437290a5034a785dc1dd9d4cb36e",
       "ocr_confidence": "high",
       "diff_json_path": "diffs/rbi/rbi-2025-02-25-rbi-2025-26-42.json",
       "diff_md_path": "diffs/rbi/rbi-2025-02-25-rbi-2025-26-42.md",
-      "processed_at": "2026-12-09T16:48:16.153Z"
+      "processed_at": "2026-12-09T18:13:30.838Z"
     },
     {
       "id": "mca-2025-02-18-general-circular-no-04-2025",
@@ -44,11 +44,11 @@
       "circular_number": "IRDAI/HLT/CIR/MISC/2025/11",
       "date": "2025-02-12",
       "source_url": "https://irdai.gov.in/documents/37343/0/Health_Cashless_TAT_2025.pdf",
-      "sha256": "b9181e07f6e1b9016d5f552efb05ec717e361e65aac2f84f1573c526362d69df",
+      "sha256": "63039b30c8e36bf6d6a1c4bb2725472c0927a8659f640f2b794b76be95839c3f",
       "ocr_confidence": "high",
       "diff_json_path": "diffs/irdai/irdai-2025-02-12-irdai-hlt-cir-misc-2025-11.json",
       "diff_md_path": "diffs/irdai/irdai-2025-02-12-irdai-hlt-cir-misc-2025-11.md",
-      "processed_at": "2026-12-09T17:59:17.644Z"
+      "processed_at": "2026-12-09T18:13:30.837Z"
     },
     {
       "id": "trai-2025-02-05-f-no-rg-25-6-2025-qos",
@@ -68,11 +68,11 @@
       "circular_number": "SEBI/HO/MRD/TPD/CIR/P/2025/29",
       "date": "2025-01-31",
       "source_url": "https://www.sebi.gov.in/legal/circulars/jan-2025/optional-t0-settlement-expansion_91229.pdf",
-      "sha256": "da267643673832ae67f79ede714f324ef8be7561e5aadd15b8140f6fbfdcd6a3",
+      "sha256": "9362c9cb6378e8f94e19515a16d6c631379823539bc8c3ac5c7c81b543d775d9",
       "ocr_confidence": "high",
       "diff_json_path": "diffs/sebi/sebi-2025-01-31-sebi-ho-mrd-tpd-cir-p-2025-29.json",
       "diff_md_path": "diffs/sebi/sebi-2025-01-31-sebi-ho-mrd-tpd-cir-p-2025-29.md",
-      "processed_at": "2026-12-09T16:48:16.167Z"
+      "processed_at": "2026-12-09T18:13:30.835Z"
     },
     {
       "id": "cbic-2025-01-24-circular-no-241-35-2025-gst",
@@ -104,11 +104,11 @@
       "circular_number": "RBI/2024-25/18",
       "date": "2024-04-15",
       "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12618",
-      "sha256": "c2ce9983e9d82929129890633836f682ce152eb471720abe7f83f6633e25ae0e",
+      "sha256": "90467fdd83303f2113f242ec705b24806d476b0d66da40a0561102ef840ea36c",
       "ocr_confidence": "high",
       "diff_json_path": "diffs/rbi/rbi-2024-04-15-rbi-2024-25-18.json",
       "diff_md_path": "diffs/rbi/rbi-2024-04-15-rbi-2024-25-18.md",
-      "processed_at": "2026-12-09T16:48:16.150Z"
+      "processed_at": "2026-12-09T18:13:30.835Z"
     }
   ]
 }

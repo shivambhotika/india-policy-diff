@@ -10,4 +10,6 @@ Previous Rule: Unsecured consumer credit carried 100% risk weight; bank exposure
 New Rule: Unsecured consumer credit carries 125% risk weight; bank exposures to NBFCs with external rating risk weight below 100% attract an additional 25 percentage points.
 Impact: Higher Tier-1 capital requirement for banks lending to NBFCs and retail unsecured borrowers.
 Action Required: Recalculate CRAR schedules and update board-approved sectoral exposure limits before 2024-05-01.
+Numeric Change: Unsecured Consumer Credit Risk Weight | 100 | 125 | % | Paragraph 2
+Numeric Change: Bank Exposure to AAA/AA/A NBFCs Add-On | 0 | +25 | percentage points | Paragraph 3
 Notes: Baseline circular subsequently modified for bank-to-NBFC exposures in February 2025.

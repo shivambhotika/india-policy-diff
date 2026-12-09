@@ -14,10 +14,10 @@
     "Microfinance Institutions (NBFC-MFIs)"
   ],
   "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12792",
-  "sha256": "eb227b0b655e37b2ef3cf6c50dae11bb91792601195321d30ce86c8425e02cae",
+  "sha256": "32e830f2d5b52eab5fc91b5ce9fcc2b4aa85437290a5034a785dc1dd9d4cb36e",
   "ocr_confidence": "high",
   "title": "Revised Risk Weights on Bank Exposures to NBFCs and Microfinance Loans",
-  "extracted_at": "2026-12-09T16:48:16.152Z",
+  "extracted_at": "2026-12-09T18:13:30.837Z",
   "extractor": "offline:deterministic",
   "changes": [
     {
@@ -26,6 +26,24 @@
       "new_rule": "The 25 percentage point add-on is withdrawn; risk weights revert to external credit rating mappings effective 2025-04-01, and qualifying microfinance loans attract 100% risk weight.",
       "impact": "Frees up bank lending capital toward NBFCs and lowers funding costs for well-rated NBFCs and MFIs.",
       "action_required": "Update Basel III capital adequacy reporting templates starting Q1 FY2025-26."
+    }
+  ],
+  "numeric_changes": [
+    {
+      "metric": "Bank Exposure to AAA/AA/A NBFCs Add-On",
+      "previous_value": "+25",
+      "new_value": "0",
+      "unit": "percentage points",
+      "section_ref": "Paragraph 3",
+      "effective_date": "2025-04-01"
+    },
+    {
+      "metric": "Qualifying Microfinance Loan Risk Weight",
+      "previous_value": "125",
+      "new_value": "100",
+      "unit": "%",
+      "section_ref": "Paragraph 4",
+      "effective_date": "2025-04-01"
     }
   ],
   "notes": "Supersedes the NBFC exposure add-on introduced by RBI/2024-25/18."

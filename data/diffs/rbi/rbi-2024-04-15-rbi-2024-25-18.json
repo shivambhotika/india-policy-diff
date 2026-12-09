@@ -14,10 +14,10 @@
     "Small Finance Banks"
   ],
   "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12618",
-  "sha256": "c2ce9983e9d82929129890633836f682ce152eb471720abe7f83f6633e25ae0e",
+  "sha256": "90467fdd83303f2113f242ec705b24806d476b0d66da40a0561102ef840ea36c",
   "ocr_confidence": "high",
   "title": "Review of Risk Weights for Consumer Credit and NBFC Exposures",
-  "extracted_at": "2026-12-09T16:48:16.145Z",
+  "extracted_at": "2026-12-09T18:13:30.835Z",
   "extractor": "offline:deterministic",
   "changes": [
     {
@@ -26,6 +26,24 @@
       "new_rule": "Unsecured consumer credit carries 125% risk weight; bank exposures to NBFCs with external rating risk weight below 100% attract an additional 25 percentage points.",
       "impact": "Higher Tier-1 capital requirement for banks lending to NBFCs and retail unsecured borrowers.",
       "action_required": "Recalculate CRAR schedules and update board-approved sectoral exposure limits before 2024-05-01."
+    }
+  ],
+  "numeric_changes": [
+    {
+      "metric": "Unsecured Consumer Credit Risk Weight",
+      "previous_value": "100",
+      "new_value": "125",
+      "unit": "%",
+      "section_ref": "Paragraph 2",
+      "effective_date": "2024-05-01"
+    },
+    {
+      "metric": "Bank Exposure to AAA/AA/A NBFCs Add-On",
+      "previous_value": "0",
+      "new_value": "+25",
+      "unit": "percentage points",
+      "section_ref": "Paragraph 3",
+      "effective_date": "2024-05-01"
     }
   ],
   "notes": "Baseline circular subsequently modified for bank-to-NBFC exposures in February 2025."

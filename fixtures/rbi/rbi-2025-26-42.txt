@@ -10,4 +10,6 @@ Previous Rule: Bank exposures to NBFCs with external rating risk weights below 1
 New Rule: The 25 percentage point add-on is withdrawn; risk weights revert to external credit rating mappings effective 2025-04-01, and qualifying microfinance loans attract 100% risk weight.
 Impact: Frees up bank lending capital toward NBFCs and lowers funding costs for well-rated NBFCs and MFIs.
 Action Required: Update Basel III capital adequacy reporting templates starting Q1 FY2025-26.
+Numeric Change: Bank Exposure to AAA/AA/A NBFCs Add-On | +25 | 0 | percentage points | Paragraph 3
+Numeric Change: Qualifying Microfinance Loan Risk Weight | 125 | 100 | % | Paragraph 4
 Notes: Supersedes the NBFC exposure add-on introduced by RBI/2024-25/18.

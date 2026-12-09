@@ -15,10 +15,10 @@
     "Empanelled Hospitals"
   ],
   "source_url": "https://irdai.gov.in/documents/37343/0/Health_Cashless_TAT_2025.pdf",
-  "sha256": "b9181e07f6e1b9016d5f552efb05ec717e361e65aac2f84f1573c526362d69df",
+  "sha256": "63039b30c8e36bf6d6a1c4bb2725472c0927a8659f640f2b794b76be95839c3f",
   "ocr_confidence": "high",
   "title": "Master Circular on Health Insurance Cashless Claim Turnaround Timelines",
-  "extracted_at": "2026-12-09T17:59:17.642Z",
+  "extracted_at": "2026-12-09T18:13:30.836Z",
   "extractor": "offline:deterministic",
   "changes": [
     {
@@ -27,6 +27,24 @@
       "new_rule": "Insurers must approve or query pre-authorization within 1 hour and final discharge within 3 hours; any additional hospital charges due to insurer delay must be borne by the insurer.",
       "impact": "Faster hospital discharge for policyholders and stricter automated claims-processing SLAs for insurers and TPAs.",
       "action_required": "Upgrade hospital-insurer NHCX/API claim workflows to meet 1-hour and 3-hour SLAs before 2025-03-01."
+    }
+  ],
+  "numeric_changes": [
+    {
+      "metric": "Cashless Pre-Authorization Decision TAT",
+      "previous_value": "Unstandardized",
+      "new_value": "1",
+      "unit": "hours",
+      "section_ref": "Chapter II",
+      "effective_date": "2025-03-01"
+    },
+    {
+      "metric": "Cashless Final Discharge Authorization TAT",
+      "previous_value": "6",
+      "new_value": "3",
+      "unit": "hours",
+      "section_ref": "Chapter II",
+      "effective_date": "2025-03-01"
     }
   ]
 }

@@ -281,6 +281,47 @@ export function createPolicyDiffServer(dataDir: string): {
     },
   );
 
+  server.registerTool(
+    "verify_citation",
+    {
+      title: "Verify Regulatory Circular Citation",
+      description:
+        "Anti-hallucination guardrail: verify whether a cited Indian regulatory circular exists in the index and whether it is VERIFIED_ACTIVE, VERIFIED_SUPERSEDED, VERIFIED_AMENDED, or NOT_FOUND_IN_INDEX.",
+      inputSchema: {
+        identifier: z.string().min(1).describe("Circular ID or circular_number to verify"),
+      },
+    },
+    async ({ identifier }) => {
+      const result = await store.verifyCitation(identifier);
+      return {
+        content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+      };
+    },
+  );
+
+  server.registerTool(
+    "get_rule_timeline",
+    {
+      title: "Get Chronological Rule & Numeric Threshold Timeline",
+      description:
+        "Reconstruct the chronological evolution of a rule or topic across supersessions, partial amendments, and numeric threshold changes, optionally evaluated as of a specific date (YYYY-MM-DD).",
+      inputSchema: {
+        query: z.string().min(1).describe("Circular number/ID or topic keyword (e.g. 'NBFC risk weight' or 'RBI/2024-25/18')"),
+        as_of_date: z
+          .string()
+          .regex(/^\d{4}-\d{2}-\d{2}$/)
+          .optional()
+          .describe("Optional date (YYYY-MM-DD) to determine which rule was in effect on that date"),
+      },
+    },
+    async ({ query, as_of_date }) => {
+      const result = await store.getRuleTimeline(query, as_of_date);
+      return {
+        content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+      };
+    },
+  );
+
   // --- MCP Prompts ---
 
   server.registerPrompt(

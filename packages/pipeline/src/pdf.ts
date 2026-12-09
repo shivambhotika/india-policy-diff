@@ -28,8 +28,55 @@ export interface ProcessedDocument {
   ocrConfidence: OcrConfidence;
   ocrWarnings: string[];
   ocrFallbackUsed: boolean;
+  bilingualFiltered: boolean;
   byteLength: number;
   tempDirCleaned: boolean;
+}
+
+/**
+ * Safely filters duplicate Hindi (Devanagari) sections from bilingual Indian government PDFs
+ * ONLY when substantial English operative text (>= 400 Latin chars) is also present.
+ * Never strips content from Hindi-only circulars or mixed-language paragraphs.
+ */
+export function filterBilingualDuplicateSections(text: string): {
+  text: string;
+  bilingualFiltered: boolean;
+} {
+  const totalDevanagari = (text.match(/[\u0900-\u097F]/g) ?? []).length;
+  const totalLatin = (text.match(/[A-Za-z]/g) ?? []).length;
+
+  // Guard: only filter when BOTH substantial Hindi and substantial English coexist
+  if (totalDevanagari < 100 || totalLatin < 400) {
+    return { text, bilingualFiltered: false };
+  }
+
+  const blocks = text.split(/(?:\f|\n\s*\n+)/);
+  const kept: string[] = [];
+  let droppedCount = 0;
+
+  for (const block of blocks) {
+    const trimmed = block.trim();
+    if (!trimmed) continue;
+    const dev = (trimmed.match(/[\u0900-\u097F]/g) ?? []).length;
+    const lat = (trimmed.match(/[A-Za-z]/g) ?? []).length;
+    const scriptTotal = dev + lat;
+
+    // Drop block only if it is predominantly Devanagari (>65%) and has at least 20 Devanagari chars
+    if (scriptTotal > 0 && dev >= 20 && dev / scriptTotal > 0.65) {
+      droppedCount += 1;
+      continue;
+    }
+    kept.push(trimmed);
+  }
+
+  if (droppedCount === 0 || kept.length === 0) {
+    return { text, bilingualFiltered: false };
+  }
+
+  return {
+    text: kept.join("\n\n").trim(),
+    bilingualFiltered: true,
+  };
 }
 
 export function computeSha256(bytes: Uint8Array | Buffer | string): string {
@@ -206,12 +253,16 @@ export async function processDocumentInTemp(
       }
     }
 
+    const bilingual = filterBilingualDuplicateSections(normalizedText);
+    normalizedText = bilingual.text;
+
     return {
       sha256,
       text: normalizedText,
       ocrConfidence: ocr.confidence,
       ocrWarnings: ocr.warnings,
       ocrFallbackUsed,
+      bilingualFiltered: bilingual.bilingualFiltered,
       byteLength: diskBytes.byteLength,
       tempDirCleaned: true,
     };

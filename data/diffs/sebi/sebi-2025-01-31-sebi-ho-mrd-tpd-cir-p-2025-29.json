@@ -16,10 +16,10 @@
     "Equity Investors"
   ],
   "source_url": "https://www.sebi.gov.in/legal/circulars/jan-2025/optional-t0-settlement-expansion_91229.pdf",
-  "sha256": "da267643673832ae67f79ede714f324ef8be7561e5aadd15b8140f6fbfdcd6a3",
+  "sha256": "9362c9cb6378e8f94e19515a16d6c631379823539bc8c3ac5c7c81b543d775d9",
   "ocr_confidence": "high",
   "title": "Expansion of Optional T+0 Rolling Settlement Cycle in Equity Cash Segment",
-  "extracted_at": "2026-12-09T16:48:16.166Z",
+  "extracted_at": "2026-12-09T18:13:30.834Z",
   "extractor": "offline:deterministic",
   "changes": [
     {
@@ -28,6 +28,16 @@
       "new_rule": "Top 500 equity scrips become eligible in phased tranches of 100 scrips per month starting 2025-03-01, with mandatory readiness for Qualified Stock Brokers and custodians.",
       "impact": "Improves instant liquidity and capital efficiency in the Indian equity cash market while requiring real-time clearing readiness.",
       "action_required": "Stock brokers and custodians must complete T+0 block-mechanism API certification with clearing corporations before 2025-03-01."
+    }
+  ],
+  "numeric_changes": [
+    {
+      "metric": "Optional T+0 Eligible Equity Scrips",
+      "previous_value": "25",
+      "new_value": "500",
+      "unit": "scrips",
+      "section_ref": "Paragraph 4",
+      "effective_date": "2025-03-01"
     }
   ]
 }

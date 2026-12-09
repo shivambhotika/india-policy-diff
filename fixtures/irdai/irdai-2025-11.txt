@@ -10,3 +10,5 @@ Previous Rule: Insurers had up to 6 hours for discharge authorization and non-un
 New Rule: Insurers must approve or query pre-authorization within 1 hour and final discharge within 3 hours; any additional hospital charges due to insurer delay must be borne by the insurer.
 Impact: Faster hospital discharge for policyholders and stricter automated claims-processing SLAs for insurers and TPAs.
 Action Required: Upgrade hospital-insurer NHCX/API claim workflows to meet 1-hour and 3-hour SLAs before 2025-03-01.
+Numeric Change: Cashless Pre-Authorization Decision TAT | Unstandardized | 1 | hours | Chapter II
+Numeric Change: Cashless Final Discharge Authorization TAT | 6 | 3 | hours | Chapter II

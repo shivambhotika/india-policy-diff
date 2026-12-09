@@ -118,6 +118,33 @@ describe("@india-policy-diff/mcp-server", () => {
     expect(checklist.items[0]?.actions[0]?.action_required).toContain("Basel III");
   });
 
+  it("verifies citations as VERIFIED_ACTIVE, VERIFIED_SUPERSEDED, or NOT_FOUND_IN_INDEX", async () => {
+    const active = await store.verifyCitation("RBI/2025-26/42");
+    expect(active.status).toBe("VERIFIED_ACTIVE");
+    expect(active.circular?.sha256).toMatch(/^[a-f0-9]{64}$/);
+
+    const superseded = await store.verifyCitation("RBI/2024-25/18");
+    expect(superseded.status).toBe("VERIFIED_SUPERSEDED");
+    expect(superseded.latest_in_chain?.circular_number).toBe("RBI/2025-26/42");
+
+    const missing = await store.verifyCitation("RBI/2099-00/999");
+    expect(missing.status).toBe("NOT_FOUND_IN_INDEX");
+    expect(missing.advisory).toContain("Do not assume non-existence");
+  });
+
+  it("reconstructs chronological rule & numeric threshold timelines as of any date", async () => {
+    const jan2025 = await store.getRuleTimeline("RBI/2024-25/18", "2025-01-01");
+    expect(jan2025.events.map((e) => e.circular_number)).toEqual([
+      "RBI/2024-25/18",
+      "RBI/2025-26/42",
+    ]);
+    expect(jan2025.active_event_as_of?.circular_number).toBe("RBI/2024-25/18");
+    expect(jan2025.active_event_as_of?.numeric_changes.length).toBeGreaterThanOrEqual(1);
+
+    const jun2025 = await store.getRuleTimeline("RBI/2024-25/18", "2025-06-01");
+    expect(jun2025.active_event_as_of?.circular_number).toBe("RBI/2025-26/42");
+  });
+
   it("loads manifest for policy://manifest resource and registers server cleanly", async () => {
     const manifest = await store.loadManifest();
     expect(manifest.entries).toHaveLength(9);
