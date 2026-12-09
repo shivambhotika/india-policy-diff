@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
 import { createPolicyDiffServer } from "./server.js";
 
+export * from "./bm25.js";
 export * from "./store.js";
 export * from "./server.js";
 

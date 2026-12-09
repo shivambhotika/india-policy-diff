@@ -1,6 +1,15 @@
 import { z } from "zod";
 
-export const REGULATORS = ["RBI", "EPFO", "CBDT", "SEBI"] as const;
+export const REGULATORS = [
+  "RBI",
+  "EPFO",
+  "CBDT",
+  "SEBI",
+  "IRDAI",
+  "MCA",
+  "CBIC",
+  "TRAI",
+] as const;
 export const RegulatorSchema = z.enum(REGULATORS);
 export type Regulator = z.infer<typeof RegulatorSchema>;
 

@@ -1,0 +1,33 @@
+{
+  "id": "trai-2025-02-05-f-no-rg-25-6-2025-qos",
+  "regulator": "TRAI",
+  "circular_number": "F. No. RG-25/(6)/2025-QoS",
+  "date": "2025-02-05",
+  "effective_date": "2025-02-15",
+  "what_changed": "Directed all Telecom Service Providers to reject commercial and OTP SMS messages whose Principal Entity (PE) to Telemarketer (TM) delivery chain is not registered and cryptographically bound on DLT portals.",
+  "superseded_circulars": [
+    "F. No. RG-25/(4)/2024-QoS"
+  ],
+  "affected_entities": [
+    "Telecom Service Providers (TSPs)",
+    "Registered Telemarketers",
+    "Banks",
+    "FinTechs",
+    "E-Commerce Principal Entities"
+  ],
+  "source_url": "https://www.trai.gov.in/sites/default/files/2025-02/Direction_PE_TM_Traceability_2025.pdf",
+  "sha256": "7ed04731bf76300d8f37d0c839163dd02a07a12d662c1ff76503e5f3ab985b14",
+  "ocr_confidence": "high",
+  "title": "Direction on Mandatory PE-TM Chain Binding for Commercial SMS Traceability",
+  "extracted_at": "2026-12-09T17:59:17.653Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Direction 4 - Mandatory DLT Chain Traceability Enforcement",
+      "previous_rule": "Commercial SMS with incomplete PE-TM chain registrations were delivered with warning logs during the transition period.",
+      "new_rule": "Effective 2025-02-15, any commercial or OTP SMS without a verified end-to-end PE-TM chain hash on DLT must be blocked at the originating TSP gateway.",
+      "impact": "Curbs phishing and spam SMS while requiring all enterprises sending OTPs to verify their aggregator chains.",
+      "action_required": "Audit and approve all Telemarketer Delivery (TM-D) chains on operator DLT portals before 2025-02-15 to prevent OTP delivery failures."
+    }
+  ]
+}

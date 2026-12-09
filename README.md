@@ -1,6 +1,6 @@
 # india-policy-diff
 
-A lightweight, open-source TypeScript/Node repository that tracks structured policy diffs for Indian regulatory circulars (**RBI**, **EPFO**, **CBDT**, **SEBI**) with strict provenance validation and a local **Model Context Protocol (MCP)** server.
+A lightweight, open-source TypeScript/Node repository that tracks structured policy diffs for Indian regulatory circulars (**RBI**, **EPFO**, **CBDT**, **SEBI**, **IRDAI**, **MCA**, **CBIC**, **TRAI**) with strict provenance validation and a local **Model Context Protocol (MCP)** server.
 
 ## Why This Architecture?
 - **Minimal Disk Usage on Mac**: Binary PDFs are never committed to Git. Documents are processed inside ephemeral `/tmp/india-policy-diff-*` directories, hashed (`sha256`), converted to text, and immediately deleted in `finally` blocks. Only compact JSON + Markdown diffs (`data/diffs/`) and a tiny deduplication manifest (`data/manifest.json`) are stored.
@@ -13,8 +13,8 @@ A lightweight, open-source TypeScript/Node repository that tracks structured pol
 | Package | Purpose |
 | --- | --- |
 | `packages/schema` | Zod schemas (`CircularRecord`, `RuleDiff`, `Manifest`) and Markdown diff renderer |
-| `packages/pipeline` | Ephemeral `/tmp` PDF processor, `OllamaProvider` + `OfflineExtractorProvider`, polite rate-limited adapters (`RBI`, `EPFO`, `CBDT`, `SEBI`), `sha256` deduplication |
-| `packages/mcp-server` | Stdio MCP server exposing `search_circulars`, `get_circular_diff`, `list_recent_changes`, and `check_rule_supersession` |
+| `packages/pipeline` | Ephemeral `/tmp` PDF processor with scanned-PDF OCR detection, `OllamaProvider` (with Zod repair retry) + `OfflineExtractorProvider`, polite rate-limited adapters (`RBI`, `EPFO`, `CBDT`, `SEBI`, `IRDAI`, `MCA`, `CBIC`, `TRAI`), pre-download URL + `sha256` deduplication, and `validate:data` |
+| `packages/mcp-server` | Stdio MCP server with in-memory cached BM25 search, MCP resources (`policy://manifest`, `policy://diff/{id}`), and 4 tools (`search_circulars`, `get_circular_diff`, `list_recent_changes`, `check_rule_supersession`) |
 
 ## Quickstart
 
@@ -92,10 +92,14 @@ Example MCP client configuration (`stdio`):
 ```
 
 ### Available MCP Tools
-1. `search_circulars` — search by keyword, `regulator`, `affected_entity`, date range, and `limit`.
+1. `search_circulars` — field-weighted **BM25-ranked** search across all 8 regulators by keyword, `regulator`, `affected_entity`, date range, and `limit` (returns relevance `score`, `is_superseded`, and `resource_uri` in a single call).
 2. `get_circular_diff` — fetch the full validated `RuleDiff` (and optional Markdown summary) by `id` or `circular_number`.
 3. `list_recent_changes` — list recent policy diffs sorted by `date` or `effective_date`.
 4. `check_rule_supersession` — trace forward (`superseded_by`) and backward (`supersedes`) supersession chains across `data/`.
+
+### Available MCP Resources
+- `policy://manifest` — full `data/manifest.json` provenance & deduplication index (`application/json`).
+- `policy://diff/{id}` — rendered Markdown diff and provenance table for any tracked circular (`text/markdown`), with dynamic resource listing.
 
 ## Contributing
 

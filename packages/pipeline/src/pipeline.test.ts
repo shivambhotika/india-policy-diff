@@ -49,7 +49,7 @@ describe("@india-policy-diff/pipeline", () => {
     expect(remaining).toEqual([]);
   });
 
-  it("replays offline fixtures for RBI, EPFO, CBDT, and SEBI and deduplicates by sha256", async () => {
+  it("replays offline fixtures for all 8 regulators and deduplicates by source_url & sha256", async () => {
     const tempDataDir = await mkdtemp(path.join(os.tmpdir(), "ipd-test-data-"));
     const isolatedTmp = await mkdtemp(path.join(os.tmpdir(), "ipd-test-work-"));
     createdTempDirs.push(tempDataDir, isolatedTmp);
@@ -62,16 +62,16 @@ describe("@india-policy-diff/pipeline", () => {
     });
 
     expect(firstRun.errors).toEqual([]);
-    expect(firstRun.processed).toBe(5);
+    expect(firstRun.processed).toBe(9);
     expect(firstRun.skippedDuplicates).toBe(0);
 
     const manifest = await loadManifest(path.join(tempDataDir, "manifest.json"));
-    expect(manifest.entries).toHaveLength(5);
+    expect(manifest.entries).toHaveLength(9);
     expect(new Set(manifest.entries.map((e) => e.regulator))).toEqual(
-      new Set(["RBI", "EPFO", "CBDT", "SEBI"]),
+      new Set(["RBI", "EPFO", "CBDT", "SEBI", "IRDAI", "MCA", "CBIC", "TRAI"]),
     );
 
-    // Second run must skip every circular because sha256 matches data/manifest.json
+    // Second run must skip every circular via fast source_url / sha256 dedup
     const secondRun = await runSync({
       dataDir: tempDataDir,
       fixturesDir: FIXTURES_DIR,
@@ -81,7 +81,7 @@ describe("@india-policy-diff/pipeline", () => {
 
     expect(secondRun.errors).toEqual([]);
     expect(secondRun.processed).toBe(0);
-    expect(secondRun.skippedDuplicates).toBe(5);
+    expect(secondRun.skippedDuplicates).toBe(9);
 
     // Ensure no temp artifacts leaked
     expect(await readdir(isolatedTmp)).toEqual([]);

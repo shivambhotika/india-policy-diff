@@ -1,11 +1,14 @@
-import { readdir, readFile } from "node:fs/promises";
+import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import {
+  parseManifest,
   parseRuleDiff,
   renderRuleDiffMarkdown,
+  type Manifest,
   type Regulator,
   type RuleDiff,
 } from "@india-policy-diff/schema";
+import { Bm25Index } from "./bm25.js";
 
 export interface SearchCircularsParams {
   query?: string;
@@ -14,6 +17,12 @@ export interface SearchCircularsParams {
   from_date?: string;
   to_date?: string;
   limit?: number;
+}
+
+export interface RankedSearchResult {
+  diff: RuleDiff;
+  score: number;
+  is_superseded: boolean;
 }
 
 export interface ListRecentChangesParams {
@@ -78,10 +87,37 @@ async function collectJsonFiles(dir: string): Promise<string[]> {
   return files;
 }
 
+interface StoreCache {
+  manifestMtimeMs: number;
+  records: RuleDiff[];
+  bm25: Bm25Index;
+  supersededRefs: Set<string>;
+}
+
 export class PolicyDiffStore {
+  private cache: StoreCache | null = null;
+
   constructor(readonly dataDir: string) {}
 
-  async loadAllDiffs(): Promise<RuleDiff[]> {
+  invalidateCache(): void {
+    this.cache = null;
+  }
+
+  private async getManifestMtimeMs(): Promise<number> {
+    try {
+      const s = await stat(path.join(this.dataDir, "manifest.json"));
+      return s.mtimeMs;
+    } catch {
+      return -1;
+    }
+  }
+
+  private async getCache(): Promise<StoreCache> {
+    const mtimeMs = await this.getManifestMtimeMs();
+    if (this.cache && this.cache.manifestMtimeMs === mtimeMs && mtimeMs !== -1) {
+      return this.cache;
+    }
+
     const diffsRoot = path.join(this.dataDir, "diffs");
     const files = await collectJsonFiles(diffsRoot);
     const records: RuleDiff[] = [];
@@ -91,53 +127,78 @@ export class PolicyDiffStore {
       records.push(parseRuleDiff(JSON.parse(raw)));
     }
 
-    return records.sort(
-      (a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id),
-    );
+    records.sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+
+    const supersededRefs = new Set<string>();
+    for (const record of records) {
+      for (const ref of record.superseded_circulars) {
+        supersededRefs.add(normalizeRef(ref));
+      }
+    }
+
+    const built: StoreCache = {
+      manifestMtimeMs: mtimeMs,
+      records,
+      bm25: new Bm25Index(records),
+      supersededRefs,
+    };
+    this.cache = built;
+    return built;
   }
 
-  async searchCirculars(params: SearchCircularsParams = {}): Promise<RuleDiff[]> {
-    const all = await this.loadAllDiffs();
-    const query = params.query?.trim().toLowerCase();
+  async loadManifest(): Promise<Manifest> {
+    const raw = await readFile(path.join(this.dataDir, "manifest.json"), "utf-8");
+    return parseManifest(JSON.parse(raw));
+  }
+
+  async loadAllDiffs(): Promise<RuleDiff[]> {
+    const { records } = await this.getCache();
+    return records;
+  }
+
+  async searchCircularsRanked(params: SearchCircularsParams = {}): Promise<RankedSearchResult[]> {
+    const { records, bm25, supersededRefs } = await this.getCache();
     const entity = params.affected_entity?.trim().toLowerCase();
     const limit = params.limit ?? 20;
 
-    return all
-      .filter((record) => {
-        if (params.regulator && record.regulator !== params.regulator) {
-          return false;
-        }
-        if (params.from_date && record.date < params.from_date) {
-          return false;
-        }
-        if (params.to_date && record.date > params.to_date) {
-          return false;
-        }
-        if (
-          entity &&
-          !record.affected_entities.some((item) => item.toLowerCase().includes(entity))
-        ) {
-          return false;
-        }
-        if (query) {
-          const haystack = [
-            record.id,
-            record.circular_number,
-            record.title,
-            record.what_changed,
-            ...record.affected_entities,
-            ...record.superseded_circulars,
-            ...record.changes.flatMap((c) => [c.clause, c.previous_rule, c.new_rule, c.impact]),
-          ]
-            .join(" ")
-            .toLowerCase();
-          if (!haystack.includes(query)) {
-            return false;
-          }
-        }
-        return true;
-      })
-      .slice(0, limit);
+    const filtered = records.filter((record) => {
+      if (params.regulator && record.regulator !== params.regulator) return false;
+      if (params.from_date && record.date < params.from_date) return false;
+      if (params.to_date && record.date > params.to_date) return false;
+      if (
+        entity &&
+        !record.affected_entities.some((item) => item.toLowerCase().includes(entity))
+      ) {
+        return false;
+      }
+      return true;
+    });
+
+    const isSuperseded = (r: RuleDiff) =>
+      supersededRefs.has(normalizeRef(r.id)) ||
+      supersededRefs.has(normalizeRef(r.circular_number));
+
+    const query = params.query?.trim();
+    if (!query) {
+      return filtered.slice(0, limit).map((diff) => ({
+        diff,
+        score: 0,
+        is_superseded: isSuperseded(diff),
+      }));
+    }
+
+    const candidateIds = new Set(filtered.map((r) => r.id));
+    const scored = bm25.score(query, candidateIds).slice(0, limit);
+    return scored.map(({ diff, score }) => ({
+      diff,
+      score,
+      is_superseded: isSuperseded(diff),
+    }));
+  }
+
+  async searchCirculars(params: SearchCircularsParams = {}): Promise<RuleDiff[]> {
+    const ranked = await this.searchCircularsRanked(params);
+    return ranked.map((r) => r.diff);
   }
 
   async getCircularDiff(

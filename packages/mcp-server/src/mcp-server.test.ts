@@ -76,7 +76,32 @@ describe("@india-policy-diff/mcp-server", () => {
     expect(latest.supersedes).toEqual(["RBI/2024-25/18"]);
   });
 
-  it("constructs the MCP server cleanly with all 4 tools registered", () => {
+  it("ranks search results using BM25 and surfaces is_superseded status", async () => {
+    const cashless = await store.searchCircularsRanked({ query: "cashless hospital discharge" });
+    expect(cashless.length).toBeGreaterThanOrEqual(1);
+    expect(cashless[0]?.diff.regulator).toBe("IRDAI");
+    expect(cashless[0]!.score).toBeGreaterThan(0);
+    expect(cashless[0]?.is_superseded).toBe(false);
+
+    const sms = await store.searchCircularsRanked({ query: "PE-TM SMS DLT" });
+    expect(sms[0]?.diff.regulator).toBe("TRAI");
+
+    const gst = await store.searchCircularsRanked({ query: "GSTR-2B IMS" });
+    expect(gst[0]?.diff.regulator).toBe("CBIC");
+
+    const demat = await store.searchCircularsRanked({ query: "Rule 9B PAS-6 dematerialisation" });
+    expect(demat[0]?.diff.regulator).toBe("MCA");
+
+    // Exact circular_number boost + superseded flag surfaced directly in search
+    const oldRbi = await store.searchCircularsRanked({ query: "RBI/2024-25/18" });
+    expect(oldRbi[0]?.diff.circular_number).toBe("RBI/2024-25/18");
+    expect(oldRbi[0]?.is_superseded).toBe(true);
+  });
+
+  it("loads manifest for policy://manifest resource and registers server cleanly", async () => {
+    const manifest = await store.loadManifest();
+    expect(manifest.entries).toHaveLength(9);
+
     const { server } = createPolicyDiffServer(SEED_DATA_DIR);
     expect(server).toBeDefined();
   });

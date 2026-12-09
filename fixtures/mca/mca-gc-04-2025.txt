@@ -1,0 +1,12 @@
+Circular Number: General Circular No. 04/2025
+Title: Mandatory Dematerialisation of Securities for Non-Small Private Companies
+Date: 2025-02-18
+Effective Date: 2025-06-30
+What Changed: Extended the deadline for non-small private companies (other than producer companies) to issue and facilitate dematerialisation of securities under Rule 9B of Companies (Prospectus and Allotment of Securities) Rules from September 2024 to June 30, 2025.
+Superseded Circulars: General Circular No. 09/2024
+Affected Entities: Private Limited Companies (Non-Small), Company Secretaries, Depositories (NSDL/CDSL), RTAs
+Clause: Rule 9B Compliance Window and Form PAS-6 Filing
+Previous Rule: Non-small private companies were required to complete ISIN onboarding and demat facilitation by 2024-09-30.
+New Rule: Compliance window extended to 2025-06-30; post-deadline, transfers, buybacks, and private placements require dematerialised holdings and half-yearly Form PAS-6 reconciliation.
+Impact: Gives mid-sized private companies and startups additional time to onboard RTAs and obtain ISINs without penalties.
+Action Required: Appoint a SEBI-registered RTA, obtain ISIN from NSDL/CDSL, and dematerialise promoter shares prior to 2025-06-30.

@@ -7,7 +7,7 @@ import {
   type Regulator,
 } from "@india-policy-diff/schema";
 import { createDefaultAdapters, type RegulatorAdapter } from "./adapters/index.js";
-import { hasSha256, loadManifest, saveManifest, upsertManifestEntry } from "./manifest.js";
+import { hasSha256, hasSourceUrl, loadManifest, saveManifest, upsertManifestEntry } from "./manifest.js";
 import { processDocumentInTemp } from "./pdf.js";
 import {
   OfflineExtractorProvider,
@@ -23,6 +23,8 @@ export interface SyncOptions {
   offline?: boolean;
   /** Discover circulars, hash in /tmp, and check deduplication without calling the LLM or writing to data/. */
   dryRun?: boolean;
+  /** Re-download even if source_url is already present in manifest.json (still dedupes by sha256). */
+  force?: boolean;
   provider?: ExtractionProvider;
   adapters?: Partial<Record<Regulator, RegulatorAdapter>>;
   rateLimiter?: PoliteRateLimiter;
@@ -105,6 +107,12 @@ export async function runSync(options: SyncOptions): Promise<SyncReport> {
 
     for (const circular of circulars) {
       try {
+        // Fast pre-download dedup by source_url to avoid unnecessary network & PDF CPU work
+        if (!options.force && !dryRun && hasSourceUrl(manifest, circular.sourceUrl)) {
+          report.skippedDuplicates += 1;
+          continue;
+        }
+
         const fetched = await adapter.fetchDocument(circular, {
           offline,
           fixturesDir: options.fixturesDir,

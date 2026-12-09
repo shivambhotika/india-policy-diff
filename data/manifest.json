@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T16:48:16.167Z",
+  "updated_at": "2026-12-09T17:59:17.653Z",
   "entries": [
     {
       "id": "cbdt-2025-03-10-cbdt-circular-no-03-2025",
@@ -27,6 +27,42 @@
       "processed_at": "2026-12-09T16:48:16.153Z"
     },
     {
+      "id": "mca-2025-02-18-general-circular-no-04-2025",
+      "regulator": "MCA",
+      "circular_number": "General Circular No. 04/2025",
+      "date": "2025-02-18",
+      "source_url": "https://www.mca.gov.in/bin/dms/getdocument?mds=MCA_GC_04_2025.pdf",
+      "sha256": "6823b82c7ae8badd3531bb09936f9b6dbfe6e20e14dc31aa4db07e74e4f54e61",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/mca/mca-2025-02-18-general-circular-no-04-2025.json",
+      "diff_md_path": "diffs/mca/mca-2025-02-18-general-circular-no-04-2025.md",
+      "processed_at": "2026-12-09T17:59:17.648Z"
+    },
+    {
+      "id": "irdai-2025-02-12-irdai-hlt-cir-misc-2025-11",
+      "regulator": "IRDAI",
+      "circular_number": "IRDAI/HLT/CIR/MISC/2025/11",
+      "date": "2025-02-12",
+      "source_url": "https://irdai.gov.in/documents/37343/0/Health_Cashless_TAT_2025.pdf",
+      "sha256": "b9181e07f6e1b9016d5f552efb05ec717e361e65aac2f84f1573c526362d69df",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/irdai/irdai-2025-02-12-irdai-hlt-cir-misc-2025-11.json",
+      "diff_md_path": "diffs/irdai/irdai-2025-02-12-irdai-hlt-cir-misc-2025-11.md",
+      "processed_at": "2026-12-09T17:59:17.644Z"
+    },
+    {
+      "id": "trai-2025-02-05-f-no-rg-25-6-2025-qos",
+      "regulator": "TRAI",
+      "circular_number": "F. No. RG-25/(6)/2025-QoS",
+      "date": "2025-02-05",
+      "source_url": "https://www.trai.gov.in/sites/default/files/2025-02/Direction_PE_TM_Traceability_2025.pdf",
+      "sha256": "7ed04731bf76300d8f37d0c839163dd02a07a12d662c1ff76503e5f3ab985b14",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/trai/trai-2025-02-05-f-no-rg-25-6-2025-qos.json",
+      "diff_md_path": "diffs/trai/trai-2025-02-05-f-no-rg-25-6-2025-qos.md",
+      "processed_at": "2026-12-09T17:59:17.653Z"
+    },
+    {
       "id": "sebi-2025-01-31-sebi-ho-mrd-tpd-cir-p-2025-29",
       "regulator": "SEBI",
       "circular_number": "SEBI/HO/MRD/TPD/CIR/P/2025/29",
@@ -37,6 +73,18 @@
       "diff_json_path": "diffs/sebi/sebi-2025-01-31-sebi-ho-mrd-tpd-cir-p-2025-29.json",
       "diff_md_path": "diffs/sebi/sebi-2025-01-31-sebi-ho-mrd-tpd-cir-p-2025-29.md",
       "processed_at": "2026-12-09T16:48:16.167Z"
+    },
+    {
+      "id": "cbic-2025-01-24-circular-no-241-35-2025-gst",
+      "regulator": "CBIC",
+      "circular_number": "Circular No. 241/35/2025-GST",
+      "date": "2025-01-24",
+      "source_url": "https://taxinformation.cbic.gov.in/view-pdf/1003241/ENG/Circulars/circular-241-35-2025-gst.pdf",
+      "sha256": "fcde61e2d2ceb7fd5accdcbdcbeb76f40a93cd41d52d07481be386c4b6baae59",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/cbic/cbic-2025-01-24-circular-no-241-35-2025-gst.json",
+      "diff_md_path": "diffs/cbic/cbic-2025-01-24-circular-no-241-35-2025-gst.md",
+      "processed_at": "2026-12-09T17:59:17.652Z"
     },
     {
       "id": "epfo-2025-01-16-epfo-wsu-2025-14",

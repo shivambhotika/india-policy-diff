@@ -10,6 +10,7 @@ const REPO_ROOT = path.resolve(__dirname, "../../..");
 function parseArgs(argv: string[]) {
   let offline = false;
   let dryRun = false;
+  let force = false;
   let providerMode: "auto" | "ollama" | "offline" = "auto";
   let regulators: Regulator[] | undefined;
   let dataDir = path.join(REPO_ROOT, "data");
@@ -21,6 +22,8 @@ function parseArgs(argv: string[]) {
       offline = true;
     } else if (arg === "--dry-run") {
       dryRun = true;
+    } else if (arg === "--force") {
+      force = true;
     } else if (arg.startsWith("--provider=")) {
       const value = arg.slice("--provider=".length);
       if (value === "ollama" || value === "offline") {
@@ -42,7 +45,7 @@ function parseArgs(argv: string[]) {
     }
   }
 
-  return { offline, dryRun, providerMode, regulators, dataDir, fixturesDir, limitPerRegulator };
+  return { offline, dryRun, force, providerMode, regulators, dataDir, fixturesDir, limitPerRegulator };
 }
 
 async function main() {
@@ -60,6 +63,7 @@ async function main() {
     regulators: args.regulators,
     offline: args.offline,
     dryRun: args.dryRun,
+    force: args.force,
     provider,
     limitPerRegulator: args.limitPerRegulator,
   });

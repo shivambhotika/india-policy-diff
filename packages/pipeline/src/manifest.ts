@@ -43,6 +43,11 @@ export function hasSha256(manifest: Manifest, sha256: string): boolean {
   return manifest.entries.some((entry) => entry.sha256 === sha256);
 }
 
+export function hasSourceUrl(manifest: Manifest, sourceUrl: string): boolean {
+  const normalized = sourceUrl.trim().toLowerCase();
+  return manifest.entries.some((entry) => entry.source_url.trim().toLowerCase() === normalized);
+}
+
 export function upsertManifestEntry(
   manifest: Manifest,
   entry: ManifestEntry,
