@@ -306,7 +306,9 @@ describe("@india-policy-diff/pipeline", () => {
     const llmsFull = await readFile(path.join(tempSiteDir, "llms-full.txt"), "utf-8");
     expect(llmsFull).toContain("STATUS: ACTIVE");
     const explorerHtml = await readFile(path.join(tempSiteDir, "index.html"), "utf-8");
-    expect(explorerHtml).toContain("Copy Citation");
+    expect(explorerHtml).toContain("Copy for WhatsApp / Client Email");
+    expect(explorerHtml).toContain("Print / Save PDF");
+    expect(explorerHtml).toContain("Income Tax (CBDT)");
     const latestJson = JSON.parse(
       await readFile(path.join(tempSiteDir, "api/v1/latest.json"), "utf-8"),
     );
