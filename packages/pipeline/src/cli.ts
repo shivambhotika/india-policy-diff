@@ -1,7 +1,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { RegulatorSchema, type Regulator } from "@india-policy-diff/schema";
-import { OfflineExtractorProvider, OllamaProvider } from "./providers/index.js";
+import { GeminiProvider, OfflineExtractorProvider, OllamaProvider } from "./providers/index.js";
 import { runSync } from "./sync.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -13,7 +13,7 @@ function parseArgs(argv: string[]) {
   let force = false;
   let enableOcrFallback = false;
   let concurrency: number | undefined;
-  let providerMode: "auto" | "ollama" | "offline" = "auto";
+  let providerMode: "auto" | "ollama" | "gemini" | "offline" = "auto";
   let regulators: Regulator[] | undefined;
   let dataDir = path.join(REPO_ROOT, "data");
   let fixturesDir = path.join(REPO_ROOT, "fixtures");
@@ -32,7 +32,7 @@ function parseArgs(argv: string[]) {
       concurrency = Number.parseInt(arg.slice("--concurrency=".length), 10);
     } else if (arg.startsWith("--provider=")) {
       const value = arg.slice("--provider=".length);
-      if (value === "ollama" || value === "offline") {
+      if (value === "ollama" || value === "gemini" || value === "offline") {
         providerMode = value;
       }
     } else if (arg.startsWith("--regulator=")) {
@@ -67,12 +67,12 @@ function parseArgs(argv: string[]) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const useOfflineProvider =
-    args.providerMode === "offline" || (args.providerMode === "auto" && args.offline);
-
-  const provider = useOfflineProvider
-    ? new OfflineExtractorProvider()
-    : new OllamaProvider();
+  const provider =
+    args.providerMode === "offline" || (args.providerMode === "auto" && args.offline)
+      ? new OfflineExtractorProvider()
+      : args.providerMode === "gemini" || (args.providerMode === "auto" && Boolean(process.env.GEMINI_API_KEY))
+        ? new GeminiProvider()
+        : new OllamaProvider();
 
   const report = await runSync({
     dataDir: args.dataDir,

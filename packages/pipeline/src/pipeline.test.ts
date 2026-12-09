@@ -12,6 +12,7 @@ import {
   filterBilingualDuplicateSections,
   processDocumentInTemp,
 } from "./pdf.js";
+import { GeminiProvider } from "./providers/gemini.js";
 import { OfflineExtractorProvider } from "./providers/offline.js";
 import { OllamaProvider } from "./providers/ollama.js";
 import { PoliteRateLimiter } from "./rate-limiter.js";
@@ -313,5 +314,66 @@ describe("@india-policy-diff/pipeline", () => {
       await readFile(path.join(tempSiteDir, "api/v1/latest.json"), "utf-8"),
     );
     expect(latestJson.count).toBe(1);
+  });
+
+  it("extracts structured RuleDiff via zero-disk GeminiProvider with Zod validation", async () => {
+    const mockFetch = vi.fn(async () => {
+      return new Response(
+        JSON.stringify({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  {
+                    text: JSON.stringify({
+                      title: "Foreign Exchange Management (Debt Instruments) Fifth Amendment",
+                      circular_number: "No. FEMA.396(5)/2026-RB",
+                      date: "2026-12-08",
+                      effective_date: "2026-12-08",
+                      what_changed:
+                        "Amended FEMA Debt Instruments Regulations to streamline non-resident investment limits.",
+                      superseded_circulars: [],
+                      affected_entities: ["Authorised Dealer Banks", "Foreign Portfolio Investors"],
+                      domains: ["fema/debt", "markets/fpi"],
+                      changes: [
+                        {
+                          clause: "Regulation 3",
+                          previous_rule: "Prior sub-limit restrictions applied to debt instruments.",
+                          new_rule: "Revised debt instrument investment eligibility under Fifth Amendment.",
+                          impact: "Simplifies foreign investor participation in Indian debt markets.",
+                        },
+                      ],
+                    }),
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+        { status: 200, headers: { "content-type": "application/json" } },
+      );
+    });
+
+    const provider = new GeminiProvider({
+      apiKey: "test-key",
+      model: "gemini-2.5-flash",
+      fetchImpl: mockFetch as typeof globalThis.fetch,
+    });
+
+    const diff = await provider.extract({
+      regulator: "RBI",
+      sourceUrl: "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13780&Mode=0",
+      sha256: "e".repeat(64),
+      ocrConfidence: "high",
+      rawText: "Sample FEMA debt instruments notification text.",
+    });
+
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+    const [url, init] = mockFetch.mock.calls[0]!;
+    expect(String(url)).toContain("models/gemini-2.5-flash:generateContent");
+    const headers = new Headers(init?.headers);
+    expect(headers.get("x-goog-api-key")).toBe("test-key");
+    expect(diff.extractor).toBe("gemini:gemini-2.5-flash");
+    expect(diff.domains).toEqual(["fema/debt", "markets/fpi"]);
   });
 });

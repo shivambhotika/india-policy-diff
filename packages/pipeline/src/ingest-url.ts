@@ -12,6 +12,7 @@ import { resolveEmbeddedPdfUrl, stripHtmlTags } from "./adapters/base.js";
 import { hasSha256, loadManifest, saveManifest, upsertManifestEntry } from "./manifest.js";
 import { processDocumentInTemp } from "./pdf.js";
 import {
+  GeminiProvider,
   OfflineExtractorProvider,
   OllamaProvider,
   type ExtractionProvider,
@@ -173,9 +174,13 @@ async function runCli() {
   }
 
   const regulator = RegulatorSchema.parse(regulatorRaw.toUpperCase());
-  const providerName = getFlag("--provider=") ?? "ollama";
+  const providerName = getFlag("--provider=") ?? (process.env.GEMINI_API_KEY ? "gemini" : "ollama");
   const provider =
-    providerName === "offline" ? new OfflineExtractorProvider() : new OllamaProvider();
+    providerName === "offline"
+      ? new OfflineExtractorProvider()
+      : providerName === "gemini"
+        ? new GeminiProvider()
+        : new OllamaProvider();
 
   const result = await ingestSingleCircular({
     regulator,
