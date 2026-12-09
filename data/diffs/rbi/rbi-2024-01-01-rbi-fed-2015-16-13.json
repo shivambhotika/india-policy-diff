@@ -15,10 +15,10 @@
     "Chartered Accountants"
   ],
   "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11200",
-  "sha256": "c93c020b7f02b9970cf35cf592ca16cba41ea913399275662136a2515ac6c54d",
+  "sha256": "8b2916f4b705594b781a2cffc5e723fdc09b8cd81a11b8fbdc4eb4eb6cb9b5c5",
   "ocr_confidence": "high",
   "title": "Master Direction — Reporting under FEMA (FC-GPR 30 Days, FC-TRS 60 Days, FLA Annual Return July 15)",
-  "extracted_at": "2026-12-09T19:11:14.512Z",
+  "extracted_at": "2026-12-09T19:24:50.729Z",
   "extractor": "offline:deterministic",
   "changes": [
     {
@@ -59,5 +59,14 @@
     "vc/aif",
     "fema/fdi",
     "startups/fundraising"
-  ]
+  ],
+  "forms": [
+    "FC-GPR",
+    "FC-TRS",
+    "FLA",
+    "Form InVi",
+    "Form CN"
+  ],
+  "penalty_for_non_compliance": "Late Submission Fee (LSF) of INR 7,500 + (0.025% x amount x years delayed) for reporting delays up to 3 years; delays beyond 3 years require formal RBI compounding under FEMA Section 13.",
+  "review_status": "community_verified"
 }

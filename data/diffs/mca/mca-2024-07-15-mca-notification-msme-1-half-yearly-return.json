@@ -13,10 +13,10 @@
     "Chartered Accountants"
   ],
   "source_url": "https://www.mca.gov.in/content/mca/global/en/acts-rules/ebooks/notifications.html",
-  "sha256": "79998bf135b540decff43467375007caaf42dbbddcd0ca4c9b592d5934dca2de",
+  "sha256": "ed16fc582c74cd2a11b6bcaff22f41e056991bca14afd06bcaae66d868bcb8e1",
   "ocr_confidence": "high",
   "title": "Mandatory Half-Yearly MSME-1 Reporting for Payments to Micro & Small Enterprises Exceeding 45 Days",
-  "extracted_at": "2026-12-09T19:00:33.565Z",
+  "extracted_at": "2026-12-09T19:24:50.733Z",
   "extractor": "offline:deterministic",
   "changes": [
     {
@@ -41,5 +41,10 @@
     "corporate/msme-1",
     "startups/vendor-compliance",
     "tax/43bh"
-  ]
+  ],
+  "forms": [
+    "MSME-1"
+  ],
+  "penalty_for_non_compliance": "Section 405(4) Companies Act penalty of INR 20,000 on the company and every officer in default, plus INR 1,000/day for continuing failure up to INR 3,00,000.",
+  "review_status": "community_verified"
 }

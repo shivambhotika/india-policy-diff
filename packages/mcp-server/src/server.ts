@@ -109,6 +109,18 @@ export function createPolicyDiffServer(dataDirOrOptions: string | PolicyDiffStor
           .string()
           .optional()
           .describe("Filter by technical/compliance domain tag (e.g. lending/digital, gst/einvoice, sms/dlt, kyc/v-cip)"),
+        form: z
+          .string()
+          .optional()
+          .describe("Filter by statutory form name (e.g. FC-GPR, FLA, INC-20A, MSME-1, PAS-6, RFD-11)"),
+        fy: z
+          .string()
+          .optional()
+          .describe("Indian Financial Year filter (e.g. '2024-25' or 'FY 2024-25')"),
+        ay: z
+          .string()
+          .optional()
+          .describe("Indian Assessment Year filter (e.g. '2025-26' or 'AY 2025-26')"),
         detail: z
           .enum(["compact", "full"])
           .optional()
@@ -341,7 +353,7 @@ export function createPolicyDiffServer(dataDirOrOptions: string | PolicyDiffStor
     {
       title: "Get Chronological Rule & Numeric Threshold Timeline",
       description:
-        "Reconstruct the chronological evolution of a rule or topic across supersessions, partial amendments, and numeric threshold changes, optionally evaluated as of a specific date (YYYY-MM-DD).",
+        "Reconstruct the chronological evolution of a rule or topic across supersessions, partial amendments, and numeric threshold changes, optionally evaluated as of a date, Indian Financial Year (fy), or Assessment Year (ay).",
       inputSchema: {
         query: z.string().min(1).describe("Circular number/ID or topic keyword (e.g. 'NBFC risk weight' or 'RBI/2024-25/18')"),
         as_of_date: z
@@ -349,10 +361,36 @@ export function createPolicyDiffServer(dataDirOrOptions: string | PolicyDiffStor
           .regex(/^\d{4}-\d{2}-\d{2}$/)
           .optional()
           .describe("Optional date (YYYY-MM-DD) to determine which rule was in effect on that date"),
+        fy: z
+          .string()
+          .optional()
+          .describe("Optional Indian Financial Year (e.g. '2024-25') — evaluates as of March 31 of that FY"),
+        ay: z
+          .string()
+          .optional()
+          .describe("Optional Indian Assessment Year (e.g. '2025-26') — maps to preceding FY"),
       },
     },
-    async ({ query, as_of_date }) => {
-      const result = await store.getRuleTimeline(query, as_of_date);
+    async ({ query, as_of_date, fy, ay }) => {
+      const result = await store.getRuleTimeline(query, as_of_date, fy, ay);
+      return {
+        content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+      };
+    },
+  );
+
+  server.registerTool(
+    "audit_citations",
+    {
+      title: "Batch Audit Circular Citations in Text / Notice / Memo",
+      description:
+        "Deterministically extract every Indian regulatory circular number from raw notice, email, or memo text and verify each against the index (VERIFIED_ACTIVE, VERIFIED_AMENDED, VERIFIED_SUPERSEDED, or NOT_FOUND_IN_INDEX) in <2ms.",
+      inputSchema: {
+        text: z.string().min(5).describe("Raw notice, legal memo, CA email, or AI-generated text to audit"),
+      },
+    },
+    async ({ text }) => {
+      const result = await store.auditCitationsInText(text);
       return {
         content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
       };

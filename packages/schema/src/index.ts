@@ -72,6 +72,10 @@ export const NumericChangeSchema = z.object({
 
 export type NumericChange = z.infer<typeof NumericChangeSchema>;
 
+export const REVIEW_STATUSES = ["ai_extracted", "community_verified"] as const;
+export const ReviewStatusSchema = z.enum(REVIEW_STATUSES);
+export type ReviewStatus = z.infer<typeof ReviewStatusSchema>;
+
 export const RuleDiffSchema = CircularRecordSchema.extend({
   changes: z.array(RuleChangeClauseSchema).min(1),
   /** Circulars partially amended (without full supersession) by this circular. */
@@ -80,6 +84,12 @@ export const RuleDiffSchema = CircularRecordSchema.extend({
   numeric_changes: z.array(NumericChangeSchema).optional(),
   /** Machine-readable technical/compliance domains (e.g. "lending/nbfc", "gst/einvoice", "sms/dlt"). */
   domains: z.array(z.string().min(2)).optional(),
+  /** Statutory filing forms referenced (e.g. ["FC-GPR", "FLA", "INC-20A", "MSME-1"]). */
+  forms: z.array(z.string().min(1)).optional(),
+  /** Statutory penalty, late fee, or disallowance consequence for non-compliance. */
+  penalty_for_non_compliance: z.string().min(3).optional(),
+  /** Trust tier distinguishing unreviewed AI extraction from community/CA verification. */
+  review_status: ReviewStatusSchema.optional(),
   notes: z.string().optional(),
 });
 
@@ -193,10 +203,17 @@ export function renderRuleDiffMarkdown(diff: RuleDiff): string {
     ...(diff.domains && diff.domains.length > 0
       ? [`| **Domains** | ${diff.domains.map((d) => `\`${d}\``).join(", ")} |`]
       : []),
+    ...(diff.forms && diff.forms.length > 0
+      ? [`| **Forms** | ${diff.forms.map((f) => `\`${f}\``).join(", ")} |`]
+      : []),
+    ...(diff.review_status ? [`| **Review Status** | \`${diff.review_status}\` |`] : []),
     "",
     "## What Changed",
     "",
     diff.what_changed,
+    ...(diff.penalty_for_non_compliance
+      ? ["", "## Statutory Penalty / Non-Compliance Consequence", "", diff.penalty_for_non_compliance]
+      : []),
     "",
     "## Detailed Rule Diff",
     "",

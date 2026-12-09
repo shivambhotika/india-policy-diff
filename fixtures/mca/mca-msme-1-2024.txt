@@ -6,6 +6,8 @@ What Changed: Updated Form MSME-1 (Specified Companies Furnishing of Information
 Superseded Circulars: None
 Affected Entities: All Indian Companies Buying from Micro & Small Enterprises, Accounts Payable Teams, Company Secretaries, Chartered Accountants
 Domains: corporate/msme-1, startups/vendor-compliance, tax/43bh
+Forms: MSME-1
+Penalty: Section 405(4) Companies Act penalty of INR 20,000 on the company and every officer in default, plus INR 1,000/day for continuing failure up to INR 3,00,000.
 Clause: Section 405 Companies Act & Revised Form MSME-1
 Previous Rule: Earlier MSME-1 only captured invoices outstanding at the end of the half-year period without granular split of delayed payments already settled within the period.
 New Rule: Companies must report both outstanding dues > 45 days AND invoices paid after 45 days during the half-year period, paired with Section 43B(h) Income Tax disallowance risk for unpaid MSE dues at year-end.

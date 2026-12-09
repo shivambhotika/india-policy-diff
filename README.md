@@ -110,7 +110,12 @@ Example MCP client configuration (`stdio`):
 4. `check_rule_supersession` — trace forward (`superseded_by`) and backward (`supersedes`) supersession chains across `data/`.
 5. `get_compliance_checklist` — return active (non-superseded by default) `action_required` obligations and upcoming `effective_date`s filtered by entity, regulator, or `since_date`.
 6. `verify_citation` — anti-hallucination guardrail returning `VERIFIED_ACTIVE`, `VERIFIED_SUPERSEDED`, `VERIFIED_AMENDED`, or `NOT_FOUND_IN_INDEX`.
-7. `get_rule_timeline` — reconstruct chronological rule evolution and structured `numeric_changes` as of any date (`as_of_date`).
+7. `get_rule_timeline` — reconstruct chronological rule evolution and structured `numeric_changes` as of any date (`as_of_date`), Indian Financial Year (`fy`), or Assessment Year (`ay`).
+8. `audit_citations` — deterministically extract and verify every Indian circular number in any pasted notice, legal memo, or email in <2ms.
+
+## Disclaimer & Non-Affiliation
+
+`india-policy-diff` is an independent open-source informational tool — **not legal, tax, or financial advice**, and **not affiliated** with RBI, SEBI, CBDT, CBIC, MCA, EPFO, IRDAI, or TRAI. See [DISCLAIMER.md](DISCLAIMER.md) for full provenance, copyright (`Section 52(1)(q)`), zero-tracking privacy, and correction details.
 
 ### Available MCP Resources & Prompts
 - **Resources:** `policy://manifest` (`application/json`) and `policy://diff/{id}` (`text/markdown`, dynamically listed).

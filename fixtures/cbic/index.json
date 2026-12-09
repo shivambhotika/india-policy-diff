@@ -1,5 +1,12 @@
 [
   {
+    "circular_number": "CBIC Circular No. 125/44/2019-GST",
+    "title": "Export of Services under LUT (Form RFD-11) at 0% GST and Final Return (GSTR-10) on GST Cancellation",
+    "date": "2019-11-18",
+    "source_url": "https://taxinformation.cbic.gov.in/view-pdf/1003125/ENG/Circulars/circular-125-44-2019-gst.pdf",
+    "file": "cbic-gst-lut-exports-gstr10.txt"
+  },
+  {
     "circular_number": "Notification No. 40/2021-Central Tax",
     "title": "Mandatory 100% GSTR-2B Matching for Input Tax Credit under Rule 36(4)",
     "date": "2021-12-29",

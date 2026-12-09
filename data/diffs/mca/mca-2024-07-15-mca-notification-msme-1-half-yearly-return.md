@@ -8,13 +8,19 @@
 | **Date** | 2024-07-15 |
 | **Effective Date** | 2024-07-15 |
 | **OCR Confidence** | `high` |
-| **SHA-256** | `79998bf135b540decff43467375007caaf42dbbddcd0ca4c9b592d5934dca2de` |
+| **SHA-256** | `ed16fc582c74cd2a11b6bcaff22f41e056991bca14afd06bcaae66d868bcb8e1` |
 | **Source URL** | https://www.mca.gov.in/content/mca/global/en/acts-rules/ebooks/notifications.html |
 | **Domains** | `corporate/msme-1`, `startups/vendor-compliance`, `tax/43bh` |
+| **Forms** | `MSME-1` |
+| **Review Status** | `community_verified` |
 
 ## What Changed
 
 Updated Form MSME-1 (Specified Companies Furnishing of Information about Payment to Micro and Small Enterprise Suppliers) requiring companies to disclose all invoices paid or remaining unpaid beyond 45 days to Udyam-registered Micro and Small Enterprises every half-year (April 30 & October 31).
+
+## Statutory Penalty / Non-Compliance Consequence
+
+Section 405(4) Companies Act penalty of INR 20,000 on the company and every officer in default, plus INR 1,000/day for continuing failure up to INR 3,00,000.
 
 ## Detailed Rule Diff
 

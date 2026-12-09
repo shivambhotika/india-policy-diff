@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T19:11:42.606Z",
+  "updated_at": "2026-12-09T19:24:50.740Z",
   "entries": [
     {
       "id": "sebi-2026-12-09-ho-49-14-15-6-2026-cfd-pod1-i-27406-2026-december-09-2026",
@@ -92,11 +92,11 @@
       "circular_number": "General Circular No. 04/2025",
       "date": "2025-02-18",
       "source_url": "https://www.mca.gov.in/bin/dms/getdocument?mds=MCA_GC_04_2025.pdf",
-      "sha256": "4ac0e1f5b1c08b55b07f8db937d9b8e5319af9ea558d3728497cf0f404c2946d",
+      "sha256": "92ffe8ca4f13b1cf13d2fe8be35649b8d77e12255286dc93285874b25bc60b59",
       "ocr_confidence": "high",
       "diff_json_path": "diffs/mca/mca-2025-02-18-general-circular-no-04-2025.json",
       "diff_md_path": "diffs/mca/mca-2025-02-18-general-circular-no-04-2025.md",
-      "processed_at": "2026-12-09T18:23:22.055Z"
+      "processed_at": "2026-12-09T19:24:50.740Z"
     },
     {
       "id": "irdai-2025-02-12-irdai-hlt-cir-misc-2025-11",
@@ -224,11 +224,11 @@
       "circular_number": "MCA Notification — MSME-1 Half-Yearly Return",
       "date": "2024-07-15",
       "source_url": "https://www.mca.gov.in/content/mca/global/en/acts-rules/ebooks/notifications.html",
-      "sha256": "79998bf135b540decff43467375007caaf42dbbddcd0ca4c9b592d5934dca2de",
+      "sha256": "ed16fc582c74cd2a11b6bcaff22f41e056991bca14afd06bcaae66d868bcb8e1",
       "ocr_confidence": "high",
       "diff_json_path": "diffs/mca/mca-2024-07-15-mca-notification-msme-1-half-yearly-return.json",
       "diff_md_path": "diffs/mca/mca-2024-07-15-mca-notification-msme-1-half-yearly-return.md",
-      "processed_at": "2026-12-09T19:00:33.572Z"
+      "processed_at": "2026-12-09T19:24:50.734Z"
     },
     {
       "id": "sebi-2024-04-26-sebi-ho-afd-angel-fund-norms",
@@ -279,16 +279,28 @@
       "processed_at": "2026-12-09T18:23:22.052Z"
     },
     {
+      "id": "rbi-2024-01-01-rbi-fed-2015-16-11",
+      "regulator": "RBI",
+      "circular_number": "RBI/FED/2015-16/11",
+      "date": "2024-01-01",
+      "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=10395",
+      "sha256": "80513bde26befe698b03331f9e014989a10322a677d61215f356befbd6c164f1",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/rbi/rbi-2024-01-01-rbi-fed-2015-16-11.json",
+      "diff_md_path": "diffs/rbi/rbi-2024-01-01-rbi-fed-2015-16-11.md",
+      "processed_at": "2026-12-09T19:24:50.718Z"
+    },
+    {
       "id": "rbi-2024-01-01-rbi-fed-2015-16-13",
       "regulator": "RBI",
       "circular_number": "RBI/FED/2015-16/13",
       "date": "2024-01-01",
       "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11200",
-      "sha256": "c93c020b7f02b9970cf35cf592ca16cba41ea913399275662136a2515ac6c54d",
+      "sha256": "8b2916f4b705594b781a2cffc5e723fdc09b8cd81a11b8fbdc4eb4eb6cb9b5c5",
       "ocr_confidence": "high",
       "diff_json_path": "diffs/rbi/rbi-2024-01-01-rbi-fed-2015-16-13.json",
       "diff_md_path": "diffs/rbi/rbi-2024-01-01-rbi-fed-2015-16-13.md",
-      "processed_at": "2026-12-09T19:11:14.514Z"
+      "processed_at": "2026-12-09T19:24:50.730Z"
     },
     {
       "id": "rbi-2023-12-08-rbi-2023-24-91",
@@ -375,6 +387,18 @@
       "processed_at": "2026-12-09T18:23:22.057Z"
     },
     {
+      "id": "mca-2023-05-01-mca-companies-act-inc-20a-aoc-4-mgt-7-late-fees-stk-2-strike-off",
+      "regulator": "MCA",
+      "circular_number": "MCA Companies Act — INC-20A, AOC-4/MGT-7 Late Fees & STK-2 Strike-Off",
+      "date": "2023-05-01",
+      "source_url": "https://www.mca.gov.in/content/mca/global/en/acts-rules/ebooks/acts.html",
+      "sha256": "15ad458b76aad7b1a44e0f7ba83844682f896b3e6591f0f224cbd32e1a982b21",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/mca/mca-2023-05-01-mca-companies-act-inc-20a-aoc-4-mgt-7-late-fees-stk-2-strike-off.json",
+      "diff_md_path": "diffs/mca/mca-2023-05-01-mca-companies-act-inc-20a-aoc-4-mgt-7-late-fees-stk-2-strike-off.md",
+      "processed_at": "2026-12-09T19:24:50.731Z"
+    },
+    {
       "id": "cbdt-2023-04-05-cbdt-circular-no-04-2023",
       "regulator": "CBDT",
       "circular_number": "CBDT Circular No. 04/2023",
@@ -385,6 +409,18 @@
       "diff_json_path": "diffs/cbdt/cbdt-2023-04-05-cbdt-circular-no-04-2023.json",
       "diff_md_path": "diffs/cbdt/cbdt-2023-04-05-cbdt-circular-no-04-2023.md",
       "processed_at": "2026-12-09T19:00:33.577Z"
+    },
+    {
+      "id": "cbdt-2023-03-31-cbdt-finance-act-2023-section-43b-h",
+      "regulator": "CBDT",
+      "circular_number": "CBDT Finance Act 2023 — Section 43B(h)",
+      "date": "2023-03-31",
+      "source_url": "https://incometaxindia.gov.in/pages/acts/income-tax-act.aspx#section-43bh",
+      "sha256": "d9d56a7ea4e562b877686edca8d47be2465d3f606b06fda48eb8143319cc0263",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/cbdt/cbdt-2023-03-31-cbdt-finance-act-2023-section-43b-h.json",
+      "diff_md_path": "diffs/cbdt/cbdt-2023-03-31-cbdt-finance-act-2023-section-43b-h.md",
+      "processed_at": "2026-12-09T19:24:50.726Z"
     },
     {
       "id": "rbi-2022-09-02-rbi-2022-23-111",
@@ -447,16 +483,28 @@
       "processed_at": "2026-12-09T19:00:33.571Z"
     },
     {
+      "id": "cbic-2019-11-18-cbic-circular-no-125-44-2019-gst",
+      "regulator": "CBIC",
+      "circular_number": "CBIC Circular No. 125/44/2019-GST",
+      "date": "2019-11-18",
+      "source_url": "https://taxinformation.cbic.gov.in/view-pdf/1003125/ENG/Circulars/circular-125-44-2019-gst.pdf",
+      "sha256": "1e39b9b6e42476d57e37159d24c7dcd1d8c6f6cc13e60c6defa8e49fa772ba91",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/cbic/cbic-2019-11-18-cbic-circular-no-125-44-2019-gst.json",
+      "diff_md_path": "diffs/cbic/cbic-2019-11-18-cbic-circular-no-125-44-2019-gst.md",
+      "processed_at": "2026-12-09T19:24:50.735Z"
+    },
+    {
       "id": "mca-2019-07-25-mca-rule-12a-annual-dir-3-kyc",
       "regulator": "MCA",
       "circular_number": "MCA Rule 12A — Annual DIR-3 KYC",
       "date": "2019-07-25",
       "source_url": "https://www.mca.gov.in/content/mca/global/en/acts-rules/ebooks/rules.html",
-      "sha256": "a284b70c773ae36cfc9092b6bb54f085db097c569a869170feba9e78dad1cc50",
+      "sha256": "89a797bc5b246c695aef8eb5490d6dc9bcb01e823bd57cfbe4cfcb783a8cfa9e",
       "ocr_confidence": "high",
       "diff_json_path": "diffs/mca/mca-2019-07-25-mca-rule-12a-annual-dir-3-kyc.json",
       "diff_md_path": "diffs/mca/mca-2019-07-25-mca-rule-12a-annual-dir-3-kyc.md",
-      "processed_at": "2026-12-09T19:00:33.576Z"
+      "processed_at": "2026-12-09T19:24:50.737Z"
     }
   ]
 }

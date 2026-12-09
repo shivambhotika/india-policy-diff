@@ -114,11 +114,13 @@ export class Bm25Index {
     for (const diff of records) {
       const tokens = [
         ...repeatTokens(diff.circular_number, 4),
+        ...repeatTokens((diff.forms ?? []).join(" "), 4),
         ...repeatTokens(diff.title, 3),
         ...repeatTokens((diff.domains ?? []).join(" "), 3),
         ...repeatTokens(diff.affected_entities.join(" "), 2),
         ...repeatTokens(diff.what_changed, 2),
         ...repeatTokens(diff.regulator, 2),
+        ...repeatTokens(diff.penalty_for_non_compliance ?? "", 1),
         ...repeatTokens(diff.superseded_circulars.join(" "), 1),
         ...repeatTokens(
           diff.changes

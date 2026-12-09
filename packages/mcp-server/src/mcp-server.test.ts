@@ -197,6 +197,26 @@ describe("@india-policy-diff/mcp-server", () => {
 
     const jun2025 = await store.getRuleTimeline("RBI/2024-25/18", "2025-06-01");
     expect(jun2025.active_event_as_of?.circular_number).toBe("RBI/2025-26/42");
+
+    // Indian Financial Year (FY) and Assessment Year (AY) resolution
+    const fy2425 = await store.getRuleTimeline("RBI/2024-25/18", undefined, "2024-25");
+    expect(fy2425.as_of_date).toBe("2025-03-31");
+    expect(fy2425.active_event_as_of?.circular_number).toBe("RBI/2024-25/18");
+  });
+
+  it("audits multiple circular citations in raw notice/memo text and supports form lookup", async () => {
+    const sampleNotice =
+      "Pursuant to RBI/2024-25/18 and RBI/2022-23/111, as well as Notification No. 10/2023-Central Tax and RBI/2099-00/888, please submit compliance proof.";
+    const audit = await store.auditCitationsInText(sampleNotice);
+    expect(audit.total_citations_found).toBe(4);
+    expect(audit.superseded_count).toBe(1);
+    expect(audit.amended_count).toBe(1);
+    expect(audit.active_count).toBe(1);
+    expect(audit.not_found_count).toBe(1);
+
+    const inc20a = await store.searchCircularsRanked({ form: "INC-20A" });
+    expect(inc20a).toHaveLength(1);
+    expect(inc20a[0]?.diff.penalty_for_non_compliance).toContain("50,000");
   });
 
   it("loads manifest for policy://manifest resource and registers server cleanly", async () => {

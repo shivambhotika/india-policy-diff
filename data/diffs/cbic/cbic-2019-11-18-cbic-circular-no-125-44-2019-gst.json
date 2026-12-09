@@ -1,0 +1,61 @@
+{
+  "id": "cbic-2019-11-18-cbic-circular-no-125-44-2019-gst",
+  "regulator": "CBIC",
+  "circular_number": "CBIC Circular No. 125/44/2019-GST",
+  "date": "2019-11-18",
+  "effective_date": "2019-11-18",
+  "what_changed": "Clarified zero-rated export of services/SaaS without payment of IGST by filing annual Letter of Undertaking (Form GST RFD-11) prior to export, and reinforced mandatory filing of Final Return (Form GSTR-10) within 3 months of GST registration cancellation (Form REG-16).",
+  "superseded_circulars": [],
+  "affected_entities": [
+    "Indian SaaS Exporters",
+    "Freelancers Exporting Services",
+    "Shutting-Down Businesses",
+    "Chartered Accountants"
+  ],
+  "source_url": "https://taxinformation.cbic.gov.in/view-pdf/1003125/ENG/Circulars/circular-125-44-2019-gst.pdf",
+  "sha256": "1e39b9b6e42476d57e37159d24c7dcd1d8c6f6cc13e60c6defa8e49fa772ba91",
+  "ocr_confidence": "high",
+  "title": "Export of Services under LUT (Form RFD-11) at 0% GST and Final Return (GSTR-10) on GST Cancellation",
+  "extracted_at": "2026-12-09T19:24:50.734Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Rule 96A (LUT RFD-11) & Section 45 (Final Return GSTR-10)",
+      "previous_rule": "Exporters frequently invoiced overseas clients without filing annual LUT (RFD-11), and shut-down companies stopped filing returns after REG-16 without filing GSTR-10.",
+      "new_rule": "File Form RFD-11 online before April 1 each financial year to export services at 0% GST (substantiated by FIRC/e-FIRA); upon closing a business, apply for cancellation (REG-16) and file Final Return GSTR-10 within 3 months of the cancellation order.",
+      "impact": "Prevents 18% IGST notices on SaaS exports and stops compounding post-shutdown GST notices for closed startups.",
+      "action_required": "Renew GST LUT (RFD-11) every March for the next FY; when closing a GSTIN, always file GSTR-10 within 3 months of the cancellation order."
+    }
+  ],
+  "numeric_changes": [
+    {
+      "metric": "Final Return (GSTR-10) Filing Window after Cancellation",
+      "previous_value": "3",
+      "new_value": "3",
+      "unit": "months",
+      "section_ref": "Section 45",
+      "effective_date": "2019-11-18"
+    },
+    {
+      "metric": "Maximum Late Fee Cap for GSTR-10",
+      "previous_value": "10000",
+      "new_value": "10000",
+      "unit": "INR",
+      "section_ref": "Section 47",
+      "effective_date": "2019-11-18"
+    }
+  ],
+  "domains": [
+    "gst/exports",
+    "gst/shutdown",
+    "startups/saas",
+    "tax/indirect"
+  ],
+  "forms": [
+    "RFD-11",
+    "REG-16",
+    "GSTR-10"
+  ],
+  "penalty_for_non_compliance": "Missing LUT exposes exporter to 18% IGST demand + interest; late GSTR-10 attracts INR 200/day (INR 100 CGST + INR 100 SGST) capped at INR 10,000 plus best-judgment assessment under Section 62.",
+  "review_status": "community_verified"
+}

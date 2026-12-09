@@ -71,11 +71,11 @@ describe("@india-policy-diff/pipeline", () => {
     });
 
     expect(firstRun.errors).toEqual([]);
-    expect(firstRun.processed).toBe(33);
+    expect(firstRun.processed).toBe(37);
     expect(firstRun.skippedDuplicates).toBe(0);
 
     const manifest = await loadManifest(path.join(tempDataDir, "manifest.json"));
-    expect(manifest.entries).toHaveLength(33);
+    expect(manifest.entries).toHaveLength(37);
     expect(new Set(manifest.entries.map((e) => e.regulator))).toEqual(
       new Set(["RBI", "EPFO", "CBDT", "SEBI", "IRDAI", "MCA", "CBIC", "TRAI"]),
     );
@@ -90,7 +90,7 @@ describe("@india-policy-diff/pipeline", () => {
 
     expect(secondRun.errors).toEqual([]);
     expect(secondRun.processed).toBe(0);
-    expect(secondRun.skippedDuplicates).toBe(33);
+    expect(secondRun.skippedDuplicates).toBe(37);
 
     // Ensure no temp artifacts leaked
     expect(await readdir(isolatedTmp)).toEqual([]);

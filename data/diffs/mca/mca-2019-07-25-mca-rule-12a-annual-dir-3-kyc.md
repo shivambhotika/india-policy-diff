@@ -8,13 +8,19 @@
 | **Date** | 2019-07-25 |
 | **Effective Date** | 2019-07-25 |
 | **OCR Confidence** | `high` |
-| **SHA-256** | `a284b70c773ae36cfc9092b6bb54f085db097c569a869170feba9e78dad1cc50` |
+| **SHA-256** | `89a797bc5b246c695aef8eb5490d6dc9bcb01e823bd57cfbe4cfcb783a8cfa9e` |
 | **Source URL** | https://www.mca.gov.in/content/mca/global/en/acts-rules/ebooks/rules.html |
 | **Domains** | `corporate/dir3-kyc`, `startups/governance` |
+| **Forms** | `DIR-3 KYC`, `DIR-3-KYC-WEB` |
+| **Review Status** | `community_verified` |
 
 ## What Changed
 
 Mandated every individual holding a Director Identification Number (DIN) as of March 31 to file annual DIR-3 KYC (or DIR-3-KYC-WEB) by September 30 each year, failing which the DIN is deactivated and attracts a INR 5,000 reactivation fee.
+
+## Statutory Penalty / Non-Compliance Consequence
+
+DIN is marked Deactivated after September 30 and attracts a flat INR 5,000 late reactivation fee.
 
 ## Detailed Rule Diff
 

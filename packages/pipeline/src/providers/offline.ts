@@ -60,6 +60,13 @@ export class OfflineExtractorProvider implements ExtractionProvider {
     const amended = splitCsv(extractHeaderValue(text, "Amended Circulars"));
     const affectedEntities = splitCsv(extractHeaderValue(text, "Affected Entities"));
     const domains = splitCsv(extractHeaderValue(text, "Domains")).map((d) => d.toLowerCase());
+    const forms = splitCsv(extractHeaderValue(text, "Forms"));
+    const penalty = extractHeaderValue(text, "Penalty");
+    const reviewStatusRaw = extractHeaderValue(text, "Review Status");
+    const reviewStatus =
+      reviewStatusRaw === "community_verified" || reviewStatusRaw === "ai_extracted"
+        ? reviewStatusRaw
+        : "community_verified";
 
     // Parse optional lines: "Numeric Change: Metric | Old | New | Unit | Section"
     const numericChanges = [...text.matchAll(/^Numeric Change\s*:\s*(.+)$/gim)]
@@ -113,6 +120,9 @@ export class OfflineExtractorProvider implements ExtractionProvider {
       ],
       ...(numericChanges.length > 0 ? { numeric_changes: numericChanges } : {}),
       ...(domains.length > 0 ? { domains } : {}),
+      ...(forms.length > 0 ? { forms } : {}),
+      ...(penalty ? { penalty_for_non_compliance: penalty } : {}),
+      review_status: reviewStatus,
       ...(notes ? { notes } : {}),
     });
   }

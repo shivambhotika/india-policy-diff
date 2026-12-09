@@ -57,6 +57,8 @@ export class OllamaProvider implements ExtractionProvider {
       '  "changes": [{ "clause": string, "previous_rule": string, "new_rule": string, "impact": string, "action_required"?: string }],',
       '  "numeric_changes"?: [{ "metric": string, "previous_value": string, "new_value": string, "unit": string, "section_ref"?: string, "effective_date"?: "YYYY-MM-DD" }],',
       '  "domains"?: string[] (1-3 lowercase "<sector>/<topic>" tags derived ONLY from this circular; do not invent unrelated tags),',
+      '  "forms"?: string[] (exact statutory filing form names mentioned, e.g. ["FC-GPR", "PAS-6"]),',
+      '  "penalty_for_non_compliance"?: string (statutory penalty, late fee, or disallowance if mentioned),',
       '  "notes"?: string',
       "}",
       "",
@@ -178,6 +180,7 @@ export class OllamaProvider implements ExtractionProvider {
       source_url: input.sourceUrl,
       sha256: input.sha256,
       ocr_confidence: input.ocrConfidence,
+      review_status: "ai_extracted",
       extracted_at: new Date().toISOString(),
       extractor: this.name,
     });

@@ -6,6 +6,8 @@ What Changed: Mandated every individual holding a Director Identification Number
 Superseded Circulars: None
 Affected Entities: Company Directors, Startup Founders, LLP Designated Partners, Company Secretaries, Chartered Accountants
 Domains: corporate/dir3-kyc, startups/governance
+Forms: DIR-3 KYC, DIR-3-KYC-WEB
+Penalty: DIN is marked Deactivated after September 30 and attracts a flat INR 5,000 late reactivation fee.
 Clause: Rule 12A Companies (Appointment and Qualification of Directors) Rules
 Previous Rule: DIN holders were not required to perform annual KYC verification after initial allotment.
 New Rule: Every DIN holder must complete DIR-3 KYC (full form first year, OTP-based DIR-3-KYC-WEB in subsequent years) by September 30 annually; non-compliance marks DIN as "Deactivated due to non-filing of DIR-3 KYC" with INR 5,000 penalty.

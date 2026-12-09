@@ -1,0 +1,71 @@
+{
+  "id": "mca-2023-05-01-mca-companies-act-inc-20a-aoc-4-mgt-7-late-fees-stk-2-strike-off",
+  "regulator": "MCA",
+  "circular_number": "MCA Companies Act — INC-20A, AOC-4/MGT-7 Late Fees & STK-2 Strike-Off",
+  "date": "2023-05-01",
+  "effective_date": "2023-05-01",
+  "what_changed": "Clarified exact statutory ROC late fees and clean strike-off procedure: Form INC-20A (Commencement of Business) is due within 180 days of incorporation, annual AOC-4 & MGT-7 attract INR 100/day additional fee with no upper cap, and inactive companies with nil liabilities can cleanly close via Form STK-2 (centralized C-PACE processing).",
+  "superseded_circulars": [],
+  "affected_entities": [
+    "Private Limited Companies",
+    "Early-Stage Founders",
+    "Dormant/Closing Startups",
+    "Company Secretaries",
+    "Chartered Accountants"
+  ],
+  "source_url": "https://www.mca.gov.in/content/mca/global/en/acts-rules/ebooks/acts.html",
+  "sha256": "15ad458b76aad7b1a44e0f7ba83844682f896b3e6591f0f224cbd32e1a982b21",
+  "ocr_confidence": "high",
+  "title": "Statutory ROC Penalties (INC-20A 180 Days, AOC-4/MGT-7 INR 100/Day) and Clean Shutdown via Form STK-2",
+  "extracted_at": "2026-12-09T19:24:50.730Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Section 10A (INC-20A), Section 137/92 (AOC-4/MGT-7) & Section 248 (STK-2 via C-PACE)",
+      "previous_rule": "Founders often ignored dormant Pvt Ltds or fell for inflated consultant scare quotes without knowing actual statutory caps or centralized C-PACE strike-off timelines.",
+      "new_rule": "Deposit subscription money and file INC-20A within 180 days of incorporation; file AOC-4 (within 30 days of AGM) and MGT-7/7A (within 60 days of AGM) annually; for defunct companies, clear liabilities and file Form STK-2 via C-PACE instead of letting per-day ROC fees compound.",
+      "impact": "Protects founders from ROC adjudication orders and third-party compliance scare tactics while documenting the exact statutory penalty caps.",
+      "action_required": "Verify actual filing status directly on the MCA portal, never miss the 180-day INC-20A window, and file STK-2 via C-PACE promptly when shutting down an inactive company."
+    }
+  ],
+  "numeric_changes": [
+    {
+      "metric": "INC-20A Commencement of Business Filing Window",
+      "previous_value": "180",
+      "new_value": "180",
+      "unit": "days",
+      "section_ref": "Section 10A",
+      "effective_date": "2023-05-01"
+    },
+    {
+      "metric": "Statutory Late Fee for AOC-4 / MGT-7",
+      "previous_value": "100",
+      "new_value": "100",
+      "unit": "INR per day",
+      "section_ref": "Section 403",
+      "effective_date": "2023-05-01"
+    },
+    {
+      "metric": "Maximum Director Penalty Cap for INC-20A Default",
+      "previous_value": "100000",
+      "new_value": "100000",
+      "unit": "INR",
+      "section_ref": "Section 10A",
+      "effective_date": "2023-05-01"
+    }
+  ],
+  "domains": [
+    "corporate/roc-penalties",
+    "corporate/shutdown",
+    "startups/governance"
+  ],
+  "forms": [
+    "INC-20A",
+    "AOC-4",
+    "MGT-7",
+    "MGT-7A",
+    "STK-2"
+  ],
+  "penalty_for_non_compliance": "INC-20A default attracts INR 50,000 company penalty + INR 1,000/day per director (capped at INR 1,00,000 per director under Sec 10A); AOC-4 & MGT-7 attract INR 100/day per form from due date.",
+  "review_status": "community_verified"
+}

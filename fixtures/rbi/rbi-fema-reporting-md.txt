@@ -6,6 +6,8 @@ What Changed: Consolidated mandatory FIRMS portal reporting timelines for Foreig
 Superseded Circulars: None
 Affected Entities: Venture Capital Funds, Foreign Investors, Funded Indian Startups, Authorised Dealer Banks, Company Secretaries, Chartered Accountants
 Domains: vc/aif, fema/fdi, startups/fundraising
+Forms: FC-GPR, FC-TRS, FLA, Form InVi, Form CN
+Penalty: Late Submission Fee (LSF) of INR 7,500 + (0.025% x amount x years delayed) for reporting delays up to 3 years; delays beyond 3 years require formal RBI compounding under FEMA Section 13.
 Clause: Part I - Single Master Form (SMF) & Annual FLA Return Deadlines
 Previous Rule: Legacy e-Biz filings had fragmented forms and required RBI compounding for minor reporting delays.
 New Rule: All FDI allotments (FC-GPR: 30 days), secondary transfers (FC-TRS: 60 days), and AIF downstream/foreign unit issuances (Form InVi: 30 days) must be filed on RBI's FIRMS portal, and every entity with FDI/ODI must file the Annual FLA Return by July 15; delays attract standardized Late Submission Fees (LSF).

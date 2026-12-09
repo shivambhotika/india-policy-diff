@@ -104,6 +104,7 @@ function renderLlmsTxt(baseUrl: string, diffs: RuleDiff[], supersededRefs: Set<s
     "# india-policy-diff",
     "",
     "> Open-source, provenance-verified policy diffs for Indian regulatory circulars (RBI, EPFO, CBDT, SEBI, IRDAI, MCA, CBIC, TRAI).",
+    "> DISCLAIMER: Informational & research tool only — NOT legal, tax, or financial advice. Independent open-source project; not affiliated with any Indian regulator. Always verify against the linked official government PDF and a qualified CA/CS/advocate.",
     "",
     "## Quick Endpoints",
     `- Full corpus (Markdown): ${baseUrl}/llms-full.txt`,
@@ -200,7 +201,15 @@ function renderInteractiveExplorerHtml(baseUrl: string, totalDiffs: number): str
     .badge.active { background: var(--ok-bg); color: var(--ok); }
     .card h2 { margin: 0.2rem 0 0.45rem; font-size: 1.1rem; }
     .summary { margin: 0 0 0.7rem; font-size: 0.95rem; }
-    .action-box { background: #f8fafc; border-left: 3px solid var(--accent); padding: 0.55rem 0.8rem; border-radius: 0 6px 6px 0; font-size: 0.88rem; margin-bottom: 0.7rem; }
+    .action-box { background: #f8fafc; border-left: 3px solid var(--accent); padding: 0.55rem 0.8rem; border-radius: 0 6px 6px 0; font-size: 0.88rem; margin-bottom: 0.55rem; }
+    .penalty-box { background: #fffbeb; border-left: 3px solid #d97706; padding: 0.5rem 0.8rem; border-radius: 0 6px 6px 0; font-size: 0.86rem; margin-bottom: 0.65rem; color: #78350f; }
+    .badge.form { background: #f1f5f9; color: #334155; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .badge.verified { background: #eef2ff; color: #3730a3; }
+    .badge.ai { background: #fef3c7; color: #92400e; }
+    .disclaimer-bar { background: #f1f5f9; border: 1px solid var(--border); border-radius: 8px; padding: 0.55rem 0.85rem; font-size: 0.8rem; color: var(--muted); margin-bottom: 1rem; }
+    .auditor { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; }
+    .auditor textarea { width: 100%; min-height: 76px; padding: 0.55rem; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 0.86rem; margin: 0.5rem 0; }
+    select { padding: 0.62rem 0.75rem; border: 1px solid var(--border); border-radius: 9px; background: var(--card); font-size: 0.86rem; color: var(--text); }
     .meta { font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 0.7rem; }
     details { border-top: 1px solid var(--border); padding-top: 0.6rem; margin-top: 0.55rem; font-size: 0.88rem; }
     summary { cursor: pointer; font-weight: 600; color: var(--accent); }
@@ -227,16 +236,34 @@ function renderInteractiveExplorerHtml(baseUrl: string, totalDiffs: number): str
 <body>
   <header>
     <h1>India Policy Diff</h1>
-    <p class="sub">Plain-English "Before vs. After" updates for Indian Tax, GST, Company Law, Banking, PF &amp; Market circulars (${totalDiffs} tracked circulars).</p>
+    <p class="sub">Plain-English "Before vs. After" updates for Indian Tax, GST, Company Law, Banking, VC/FEMA, PF &amp; Market circulars (${totalDiffs} tracked circulars).</p>
+    <div class="disclaimer-bar">
+      <strong>Independent Public Good — Not Legal or Tax Advice:</strong> Not affiliated with RBI, SEBI, CBDT, CBIC, MCA, EPFO, IRDAI, or TRAI. Always verify filings against the linked official government PDF &amp; a qualified CA/CS/advocate. <a href="https://github.com/shivambhotika/india-policy-diff/issues/new?template=rule-correction.yml" target="_blank" rel="noopener">Report a correction</a>.
+    </div>
   </header>
 
   <div class="controls">
-    <input id="q" type="search" placeholder="Search e.g. TDS, e-invoice, GSTR-2B, Rule 9B, PF, NBFC, KYC, cashless..." aria-label="Search circulars" />
+    <input id="q" type="search" placeholder="Search by form, topic, or circular (e.g. FC-GPR, INC-20A, MSME-1, 43B(h), e-invoice, TDS, NBFC)..." aria-label="Search circulars" />
+    <select id="fySelect" aria-label="Filter by Indian Financial Year">
+      <option value="ALL">All Financial Years</option>
+      <option value="2026-27">FY 2026-27</option>
+      <option value="2025-26">FY 2025-26</option>
+      <option value="2024-25">FY 2024-25</option>
+      <option value="2023-24">FY 2023-24</option>
+      <option value="OLDER">FY 2022-23 &amp; Earlier</option>
+    </select>
     <label style="font-size:0.85rem;display:flex;align-items:center;gap:0.35rem;cursor:pointer;">
       <input id="hideSup" type="checkbox" checked /> Active rules only
     </label>
     <button class="btn no-print" id="printBtn" type="button">Print / Save PDF</button>
   </div>
+
+  <details class="auditor no-print">
+    <summary>Check a Notice, Memo, or Consultant Email for Outdated Circulars (100% Private — Runs Locally in Browser)</summary>
+    <textarea id="auditInput" placeholder="Paste any notice, legal memo, or WhatsApp message mentioning circular numbers (e.g. RBI/2024-25/18, RBI/2022-23/111, Notification No. 10/2023-Central Tax)... Nothing leaves your device."></textarea>
+    <button class="btn" id="auditBtn" type="button">Verify Cited Circulars</button>
+    <div id="auditOut" style="margin-top:0.55rem;font-size:0.85rem;"></div>
+  </details>
   <div id="pills" class="pills"></div>
   <div class="meta-bar"><span id="count">Loading...</span><span>Verified against official government circulars</span></div>
   <main id="list"></main>
@@ -276,10 +303,20 @@ function renderInteractiveExplorerHtml(baseUrl: string, totalDiffs: number): str
 
     function renderList() {
       const q = norm(document.getElementById("q").value);
+      const fy = document.getElementById("fySelect").value;
       const hideSup = document.getElementById("hideSup").checked;
       const filtered = allItems.filter(item => {
         const isSup = supersededSet.has(norm(item.id)) || supersededSet.has(norm(item.circular_number));
         if (hideSup && isSup) return false;
+        if (fy !== "ALL") {
+          const d = item.effective_date || item.date || "";
+          if (fy === "OLDER") {
+            if (d >= "2023-04-01") return false;
+          } else {
+            const startYear = Number(fy.slice(0, 4));
+            if (d < \`\${startYear}-04-01\` || d > \`\${startYear + 1}-03-31\`) return false;
+          }
+        }
         if (activeReg === "VC_AIF") {
           const doms = (item.domains || []).map(d => d.toLowerCase());
           if (!doms.some(d => ["vc/aif", "vc/angel-fund", "fema/fdi", "fema/odi", "startups/fundraising", "corporate/demat"].includes(d))) return false;
@@ -287,7 +324,7 @@ function renderInteractiveExplorerHtml(baseUrl: string, totalDiffs: number): str
           return false;
         }
         if (!q) return true;
-        const hay = norm([item.regulator, REG_LABELS[item.regulator] || "", item.circular_number, item.title, item.what_changed, ...(item.affected_entities || []), ...(item.domains || [])].join(" "));
+        const hay = norm([item.regulator, REG_LABELS[item.regulator] || "", item.circular_number, item.title, item.what_changed, item.penalty_for_non_compliance || "", ...(item.forms || []), ...(item.affected_entities || []), ...(item.domains || [])].join(" "));
         return hay.includes(q);
       });
 
@@ -295,6 +332,12 @@ function renderInteractiveExplorerHtml(baseUrl: string, totalDiffs: number): str
       document.getElementById("list").innerHTML = filtered.map(item => {
         const isSup = supersededSet.has(norm(item.id)) || supersededSet.has(norm(item.circular_number));
         const regLabel = REG_LABELS[item.regulator] || item.regulator;
+        const formBadges = (item.forms || []).map(f => \`<span class="badge form">Form: \${esc(f)}</span>\`).join("");
+        const trustBadge = item.review_status === "community_verified"
+          ? '<span class="badge verified">Verified Summary</span>'
+          : item.review_status === "ai_extracted"
+            ? '<span class="badge ai">AI Extracted</span>'
+            : "";
         const firstAction = (item.changes && item.changes[0] && item.changes[0].action_required) ? item.changes[0].action_required : "";
         const numTable = (item.numeric_changes && item.numeric_changes.length)
           ? \`<table><thead><tr><th>Metric</th><th>Before</th><th>After</th><th>Unit</th></tr></thead><tbody>\${item.numeric_changes.map(n => \`<tr><td>\${esc(n.metric)}</td><td>\${esc(n.previous_value)}</td><td><strong>\${esc(n.new_value)}</strong></td><td>\${esc(n.unit)}</td></tr>\`).join("")}</tbody></table>\`
@@ -306,6 +349,7 @@ function renderInteractiveExplorerHtml(baseUrl: string, totalDiffs: number): str
           \`Circular: \${item.circular_number} (Effective: \${item.effective_date})\`,
           \`Status: \${isSup ? "SUPERSEDED (Replaced by newer circular)" : "Active"}\`,
           \`What Changed: \${item.what_changed}\`,
+          item.penalty_for_non_compliance ? \`Statutory Penalty: \${item.penalty_for_non_compliance}\` : "",
           firstAction ? \`Action Required: \${firstAction}\` : "",
           \`Official Circular: \${item.source_url}\`
         ].filter(Boolean).join("\\n");
@@ -314,11 +358,14 @@ function renderInteractiveExplorerHtml(baseUrl: string, totalDiffs: number): str
           <div class="card-top">
             <span class="badge">\${esc(regLabel)}</span>
             <span class="badge \${isSup ? "sup" : "active"}">\${isSup ? "SUPERSEDED — DO NOT USE" : "ACTIVE"}</span>
+            \${trustBadge}
             <code>\${esc(item.circular_number)}</code>
+            \${formBadges}
           </div>
           <h2>\${esc(item.title)}</h2>
           <p class="summary">\${esc(item.what_changed)}</p>
           \${firstAction ? \`<div class="action-box"><strong>Action Required:</strong> \${esc(firstAction)}</div>\` : ""}
+          \${item.penalty_for_non_compliance ? \`<div class="penalty-box"><strong>Statutory Penalty / Consequence:</strong> \${esc(item.penalty_for_non_compliance)}</div>\` : ""}
           \${numTable}
           <div class="meta">
             <span><strong>Published:</strong> \${esc(item.date)}</span>
@@ -357,7 +404,45 @@ function renderInteractiveExplorerHtml(baseUrl: string, totalDiffs: number): str
       renderList();
     });
     document.getElementById("q").addEventListener("input", renderList);
+    document.getElementById("fySelect").addEventListener("change", renderList);
     document.getElementById("hideSup").addEventListener("change", renderList);
+
+    document.getElementById("auditBtn").addEventListener("click", () => {
+      const txt = document.getElementById("auditInput").value || "";
+      const patterns = [
+        /\\bRBI\\/(?:[A-Z0-9-]+\\/)?\\d{4}-\\d{2}\\/\\d+\\b/gi,
+        /\\bNo\\.\\s*FEMA\\.[A-Z0-9()./-]+\\b/gi,
+        /\\bSEBI\\/HO\\/[A-Z0-9/_-]+\\/\\d+\\b/gi,
+        /\\bIRDAI\\/[A-Z0-9/_-]+\\/\\d{4}(?:-\\d{2})?\\/\\d+\\b/gi,
+        /\\b(?:CBDT|CBIC)?\\s*Circular\\s+No\\.?\\s*\\d+(?:\\/\\d+)?\\/\\d{4}(?:-GST)?\\b/gi,
+        /\\bGeneral\\s+Circular\\s+No\\.?\\s*\\d+\\/\\d{4}\\b/gi,
+        /\\bNotification\\s+No\\.?\\s*\\d+\\/\\d{4}(?:-Central\\s+Tax)?\\b/gi
+      ];
+      const compact = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+      const found = new Map();
+      for (const re of patterns) {
+        let m;
+        while ((m = re.exec(txt)) !== null) {
+          const clean = m[0].replace(/[.,;:)]+$/, "").trim();
+          if (!found.has(compact(clean))) found.set(compact(clean), clean);
+        }
+      }
+      const out = document.getElementById("auditOut");
+      if (found.size === 0) {
+        out.innerHTML = "<em>No standard Indian circular numbers detected in the pasted text.</em>";
+        return;
+      }
+      const rows = Array.from(found.entries()).map(([key, label]) => {
+        const match = allItems.find(i => compact(i.circular_number) === key);
+        const isSup = supersededSet.has(norm(label)) || (match && supersededSet.has(norm(match.circular_number)));
+        const amendedBy = allItems.filter(i => (i.amended_circulars || []).some(a => compact(a) === key));
+        if (isSup) return \`<li><code>\${esc(label)}</code> — <strong style="color:#b91c1c;">SUPERSEDED</strong> (check newer circular before relying on it)</li>\`;
+        if (amendedBy.length) return \`<li><code>\${esc(label)}</code> — <strong style="color:#d97706;">PARTIALLY AMENDED</strong> by \${amendedBy.map(a => \`<code>\${esc(a.circular_number)}</code>\`).join(", ")}</li>\`;
+        if (match) return \`<li><code>\${esc(label)}</code> — <strong style="color:#047857;">VERIFIED ACTIVE</strong> (effective \${esc(match.effective_date)}) — <a href="\${esc(match.source_url)}" target="_blank" rel="noopener">Official PDF</a></li>\`;
+        return \`<li><code>\${esc(label)}</code> — <span>Not in local index yet (verify on official regulator portal)</span></li>\`;
+      }).join("");
+      out.innerHTML = \`<ul style="margin:0.4rem 0;padding-left:1.25rem;">\${rows}</ul>\`;
+    });
   </script>
 </body>
 </html>

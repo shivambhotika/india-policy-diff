@@ -15,6 +15,11 @@ export interface SearchCircularsParams {
   regulator?: Regulator;
   affected_entity?: string;
   domain?: string;
+  form?: string;
+  /** Indian Financial Year e.g. "2024-25" or "FY 2024-25" (Apr 1 – Mar 31). */
+  fy?: string;
+  /** Indian Assessment Year e.g. "2025-26" or "AY 2025-26" (maps to preceding FY). */
+  ay?: string;
   from_date?: string;
   to_date?: string;
   limit?: number;
@@ -49,6 +54,9 @@ export interface ComplianceChecklistItem {
   title: string;
   effective_date: string;
   affected_entities: string[];
+  forms: string[];
+  penalty_for_non_compliance?: string;
+  review_status?: "ai_extracted" | "community_verified";
   is_superseded: boolean;
   ocr_confidence: "high" | "medium" | "low";
   actions: Array<{
@@ -57,6 +65,15 @@ export interface ComplianceChecklistItem {
     impact: string;
   }>;
   source_url: string;
+}
+
+export interface CitationAuditResult {
+  total_citations_found: number;
+  active_count: number;
+  amended_count: number;
+  superseded_count: number;
+  not_found_count: number;
+  results: CitationVerificationResult[];
 }
 
 export interface ComplianceChecklistResult {
@@ -161,6 +178,58 @@ export interface SupersessionResult {
 
 function normalizeRef(value: string): string {
   return value.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+/**
+ * Parses an Indian Financial Year ("2024-25" / "FY 2024-25") or Assessment Year
+ * ("2025-26" / "AY 2025-26", which maps to the preceding FY) into Apr 1 – Mar 31 bounds.
+ */
+export function parseIndianFiscalYear(
+  fy?: string,
+  ay?: string,
+): { start: string; end: string; label: string } | null {
+  const raw = fy?.trim() || ay?.trim();
+  if (!raw) return null;
+  const isAy = !fy && Boolean(ay);
+  const match = raw.match(/(?:FY|AY)?\s*(20\d{2})\s*[-/]\s*(\d{2,4})/i);
+  if (!match?.[1]) return null;
+
+  let startYear = Number.parseInt(match[1], 10);
+  if (isAy) startYear -= 1;
+  const endYear = startYear + 1;
+  return {
+    start: `${startYear}-04-01`,
+    end: `${endYear}-03-31`,
+    label: `FY ${startYear}-${String(endYear).slice(-2)}`,
+  };
+}
+
+const CITATION_EXTRACT_PATTERNS: RegExp[] = [
+  /\bRBI\/(?:[A-Z0-9-]+\/)?\d{4}-\d{2}\/\d+\b/gi,
+  /\bNo\.\s*FEMA\.[A-Z0-9()./-]+\b/gi,
+  /\bSEBI\/HO\/[A-Z0-9/_-]+\/\d+\b/gi,
+  /\bIRDAI\/[A-Z0-9/_-]+\/\d{4}(?:-\d{2})?\/\d+\b/gi,
+  /\bEPFO\/[A-Z0-9/_-]+\/\d+\b/gi,
+  /\b(?:CBDT|CBIC)?\s*Circular\s+No\.?\s*\d+(?:\/\d+)?\/\d{4}(?:-GST)?\b/gi,
+  /\bGeneral\s+Circular\s+No\.?\s*\d+\/\d{4}\b/gi,
+  /\bNotification\s+No\.?\s*\d+\/\d{4}(?:-Central\s+Tax)?\b/gi,
+  /\bF\.\s*No\.?\s*[A-Z0-9()-]+(?:\/[A-Z0-9()-]+)+\b/gi,
+];
+
+export function extractIndianCitations(text: string): string[] {
+  const found = new Map<string, string>();
+  for (const regex of CITATION_EXTRACT_PATTERNS) {
+    regex.lastIndex = 0;
+    let match: RegExpExecArray | null;
+    while ((match = regex.exec(text)) !== null) {
+      const cleaned = match[0].replace(/[.,;:)]+$/, "").replace(/\s+/g, " ").trim();
+      const key = normalizeCircularRef(cleaned);
+      if (key.length >= 6 && !found.has(key)) {
+        found.set(key, cleaned);
+      }
+    }
+  }
+  return Array.from(found.values());
 }
 
 async function collectJsonFiles(dir: string): Promise<string[]> {
@@ -320,12 +389,16 @@ export class PolicyDiffStore {
     const { records, bm25, supersededRefs } = await this.getCache();
     const entity = params.affected_entity?.trim().toLowerCase();
     const domain = params.domain?.trim().toLowerCase();
+    const formNeedle = params.form?.trim().toLowerCase();
+    const fiscal = parseIndianFiscalYear(params.fy, params.ay);
+    const fromDate = params.from_date ?? fiscal?.start;
+    const toDate = params.to_date ?? fiscal?.end;
     const limit = params.limit ?? 20;
 
     const filtered = records.filter((record) => {
       if (params.regulator && record.regulator !== params.regulator) return false;
-      if (params.from_date && record.date < params.from_date) return false;
-      if (params.to_date && record.date > params.to_date) return false;
+      if (fromDate && record.date < fromDate) return false;
+      if (toDate && record.date > toDate) return false;
       if (
         entity &&
         !record.affected_entities.some((item) => item.toLowerCase().includes(entity))
@@ -335,6 +408,12 @@ export class PolicyDiffStore {
       if (
         domain &&
         !(record.domains ?? []).some((item) => item.toLowerCase().includes(domain))
+      ) {
+        return false;
+      }
+      if (
+        formNeedle &&
+        !(record.forms ?? []).some((item) => item.toLowerCase().includes(formNeedle))
       ) {
         return false;
       }
@@ -442,6 +521,11 @@ export class PolicyDiffStore {
         title: record.title,
         effective_date: record.effective_date,
         affected_entities: record.affected_entities,
+        forms: record.forms ?? [],
+        ...(record.penalty_for_non_compliance
+          ? { penalty_for_non_compliance: record.penalty_for_non_compliance }
+          : {}),
+        ...(record.review_status ? { review_status: record.review_status } : {}),
         is_superseded: isSuperseded,
         ocr_confidence: record.ocr_confidence,
         actions,
@@ -661,7 +745,30 @@ export class PolicyDiffStore {
     };
   }
 
-  async getRuleTimeline(queryOrIdentifier: string, asOfDate?: string): Promise<RuleTimelineResult> {
+  async auditCitationsInText(text: string): Promise<CitationAuditResult> {
+    const citations = extractIndianCitations(text);
+    const results: CitationVerificationResult[] = [];
+    for (const cite of citations) {
+      results.push(await this.verifyCitation(cite));
+    }
+    return {
+      total_citations_found: results.length,
+      active_count: results.filter((r) => r.status === "VERIFIED_ACTIVE").length,
+      amended_count: results.filter((r) => r.status === "VERIFIED_AMENDED").length,
+      superseded_count: results.filter((r) => r.status === "VERIFIED_SUPERSEDED").length,
+      not_found_count: results.filter((r) => r.status === "NOT_FOUND_IN_INDEX").length,
+      results,
+    };
+  }
+
+  async getRuleTimeline(
+    queryOrIdentifier: string,
+    asOfDate?: string,
+    fy?: string,
+    ay?: string,
+  ): Promise<RuleTimelineResult> {
+    const fiscal = parseIndianFiscalYear(fy, ay);
+    const effectiveAsOf = asOfDate ?? fiscal?.end;
     const { supersededRefs } = await this.getCache();
     const direct = await this.getCircularDiff(queryOrIdentifier, false);
 
@@ -707,14 +814,14 @@ export class PolicyDiffStore {
       numeric_changes: d.numeric_changes ?? [],
     }));
 
-    const effectiveCutoff = asOfDate ?? new Date().toISOString().slice(0, 10);
+    const effectiveCutoff = effectiveAsOf ?? new Date().toISOString().slice(0, 10);
     const activeEvent = [...events]
       .filter((e) => e.effective_date <= effectiveCutoff)
       .at(-1);
 
     return {
       query: queryOrIdentifier,
-      ...(asOfDate ? { as_of_date: asOfDate } : {}),
+      ...(effectiveAsOf ? { as_of_date: effectiveAsOf } : {}),
       events,
       ...(activeEvent
         ? {
