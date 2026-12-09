@@ -1,0 +1,46 @@
+name: Rule Diff Correction
+description: Report an inaccurate diff, wrong effective date, missed supersession link, or low-confidence OCR extraction.
+title: "[Rule Correction] <Circular ID or Number>"
+labels: ["rule-correction", "data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Spotted an error in a generated JSON/Markdown diff? Let us know so we can correct the record and improve extraction quality.
+  - type: input
+    id: circular_id
+    attributes:
+      label: Circular ID or Circular Number
+      placeholder: e.g. rbi-2025-02-25-rbi-2025-26-42 or RBI/2025-26/42
+    validations:
+      required: true
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Type of Issue
+      options:
+        - Incorrect summary / what_changed
+        - Wrong effective_date or publication date
+        - Missing or wrong superseded_circulars
+        - Missing or wrong affected_entities
+        - OCR / text extraction error
+        - Broken source_url or sha256 mismatch
+    validations:
+      required: true
+  - type: textarea
+    id: current_vs_expected
+    attributes:
+      label: Current Value vs. Expected Correction
+      description: Paste the section that is inaccurate and the exact wording/date from the official circular.
+      placeholder: |
+        Current: ...
+        Expected: ...
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Official Reference URL (and Page/Paragraph Number)
+      placeholder: https://... (Paragraph 3.2)
+    validations:
+      required: true

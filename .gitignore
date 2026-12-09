@@ -1,0 +1,22 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Never commit binary PDFs, archives, or temporary artifacts
+*.pdf
+*.PDF
+*.zip
+*.tar.gz
+*.png
+*.jpg
+*.jpeg
+tmp/
+.tmp/
+
+# Local environment & editor files
+.env
+.env.local
+.DS_Store
+*.log
+coverage/

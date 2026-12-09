@@ -1,0 +1,32 @@
+{
+  "id": "cbdt-2025-03-10-cbdt-circular-no-03-2025",
+  "regulator": "CBDT",
+  "circular_number": "CBDT Circular No. 03/2025",
+  "date": "2025-03-10",
+  "effective_date": "2025-04-01",
+  "what_changed": "Clarified implementation timelines for higher TDS exemption thresholds under Sections 194A, 194I, and 194J and standardized TRACES turnaround timelines for Form 13 lower deduction certificates.",
+  "superseded_circulars": [
+    "CBDT Circular No. 08/2023"
+  ],
+  "affected_entities": [
+    "Corporate Tax Deductors",
+    "Chartered Accountants",
+    "Banks",
+    "Individual Assessees"
+  ],
+  "source_url": "https://incometaxindia.gov.in/communications/circular/circular-03-2025.pdf",
+  "sha256": "6aac33fae870ca15efeecfaba2a623df022375e4fede7ae92953c5f947cbf761",
+  "ocr_confidence": "high",
+  "title": "Guidance on Revised TDS Thresholds and Lower Deduction Certificate Processing",
+  "extracted_at": "2026-12-09T16:48:16.163Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Sections 194A, 194I, 194J & Form 13 Processing",
+      "previous_rule": "Legacy TDS thresholds and non-uniform AO processing windows applied to Form 13 applications across circles.",
+      "new_rule": "Revised Finance Act thresholds apply to credits/payments on or after 2025-04-01, and electronic Form 13 applications must be disposed of within 30 days on TRACES.",
+      "impact": "Reduces excess tax withholding for small vendors and senior citizens while giving deductors predictable compliance timelines.",
+      "action_required": "Reconfigure ERP/payroll TDS master tables prior to FY 2025-26 payment runs."
+    }
+  ]
+}

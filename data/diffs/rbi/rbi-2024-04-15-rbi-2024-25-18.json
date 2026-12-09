@@ -1,0 +1,32 @@
+{
+  "id": "rbi-2024-04-15-rbi-2024-25-18",
+  "regulator": "RBI",
+  "circular_number": "RBI/2024-25/18",
+  "date": "2024-04-15",
+  "effective_date": "2024-05-01",
+  "what_changed": "Increased risk weights by 25 percentage points on unsecured consumer credit exposures of commercial banks and NBFCs, and raised bank exposures to higher-rated NBFCs by 25 percentage points where the external rating risk weight was below 100 percent.",
+  "superseded_circulars": [
+    "RBI/2023-24/85"
+  ],
+  "affected_entities": [
+    "Scheduled Commercial Banks",
+    "Non-Banking Financial Companies (NBFCs)",
+    "Small Finance Banks"
+  ],
+  "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12618",
+  "sha256": "c2ce9983e9d82929129890633836f682ce152eb471720abe7f83f6633e25ae0e",
+  "ocr_confidence": "high",
+  "title": "Review of Risk Weights for Consumer Credit and NBFC Exposures",
+  "extracted_at": "2026-12-09T16:48:16.145Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Capital Adequacy Risk Weights (Consumer Credit & NBFC Exposures)",
+      "previous_rule": "Unsecured consumer credit carried 100% risk weight; bank exposures to AAA/AA/A rated NBFCs followed external rating risk weights below 100%.",
+      "new_rule": "Unsecured consumer credit carries 125% risk weight; bank exposures to NBFCs with external rating risk weight below 100% attract an additional 25 percentage points.",
+      "impact": "Higher Tier-1 capital requirement for banks lending to NBFCs and retail unsecured borrowers.",
+      "action_required": "Recalculate CRAR schedules and update board-approved sectoral exposure limits before 2024-05-01."
+    }
+  ],
+  "notes": "Baseline circular subsequently modified for bank-to-NBFC exposures in February 2025."
+}

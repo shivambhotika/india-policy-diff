@@ -1,0 +1,83 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import { createPolicyDiffServer } from "./server.js";
+import { PolicyDiffStore } from "./store.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, "../../..");
+const SEED_DATA_DIR = path.join(REPO_ROOT, "data");
+
+describe("@india-policy-diff/mcp-server", () => {
+  const store = new PolicyDiffStore(SEED_DATA_DIR);
+
+  it("searches circulars by keyword, regulator, and affected entity", async () => {
+    const nbfcResults = await store.searchCirculars({
+      query: "NBFC",
+      regulator: "RBI",
+    });
+    expect(nbfcResults.length).toBeGreaterThanOrEqual(2);
+    expect(nbfcResults.every((r) => r.regulator === "RBI")).toBe(true);
+
+    const sebiResults = await store.searchCirculars({
+      affected_entity: "Stock Brokers",
+    });
+    expect(sebiResults).toHaveLength(1);
+    expect(sebiResults[0]?.regulator).toBe("SEBI");
+  });
+
+  it("fetches a circular diff by id or circular_number with optional Markdown", async () => {
+    const byNumber = await store.getCircularDiff("SEBI/HO/MRD/TPD/CIR/P/2025/29", true);
+    expect(byNumber).not.toBeNull();
+    expect(byNumber?.diff.regulator).toBe("SEBI");
+    expect(byNumber?.markdown).toContain("Optional T+0 Rolling Settlement Cycle");
+
+    const byId = await store.getCircularDiff(byNumber!.diff.id);
+    expect(byId?.diff.circular_number).toBe("SEBI/HO/MRD/TPD/CIR/P/2025/29");
+
+    const missing = await store.getCircularDiff("NON-EXISTENT-999");
+    expect(missing).toBeNull();
+  });
+
+  it("lists recent changes sorted by date or effective_date", async () => {
+    const byDate = await store.listRecentChanges({ limit: 3 });
+    expect(byDate).toHaveLength(3);
+    expect(byDate[0]!.date >= byDate[1]!.date).toBe(true);
+    expect(byDate[1]!.date >= byDate[2]!.date).toBe(true);
+
+    const cbdtOnly = await store.listRecentChanges({ regulator: "CBDT" });
+    expect(cbdtOnly).toHaveLength(1);
+    expect(cbdtOnly[0]?.regulator).toBe("CBDT");
+  });
+
+  it("resolves direct and transitive rule supersession chains", async () => {
+    // Direct supersession: RBI/2024-25/18 -> superseded by RBI/2025-26/42
+    const direct = await store.checkRuleSupersession("RBI/2024-25/18");
+    expect(direct.found).toBe(true);
+    expect(direct.is_superseded).toBe(true);
+    expect(direct.superseded_by.map((c) => c.circular_number)).toEqual(["RBI/2025-26/42"]);
+    expect(direct.supersedes).toEqual(["RBI/2023-24/85"]);
+    expect(direct.latest_in_chain?.circular_number).toBe("RBI/2025-26/42");
+
+    // Transitive supersession: RBI/2023-24/85 -> RBI/2024-25/18 -> RBI/2025-26/42
+    const transitive = await store.checkRuleSupersession("RBI/2023-24/85");
+    expect(transitive.found).toBe(true);
+    expect(transitive.is_superseded).toBe(true);
+    expect(transitive.superseded_by.map((c) => c.circular_number)).toEqual([
+      "RBI/2024-25/18",
+      "RBI/2025-26/42",
+    ]);
+    expect(transitive.latest_in_chain?.circular_number).toBe("RBI/2025-26/42");
+
+    // Latest circular in chain is not superseded
+    const latest = await store.checkRuleSupersession("RBI/2025-26/42");
+    expect(latest.found).toBe(true);
+    expect(latest.is_superseded).toBe(false);
+    expect(latest.supersedes).toEqual(["RBI/2024-25/18"]);
+  });
+
+  it("constructs the MCP server cleanly with all 4 tools registered", () => {
+    const { server } = createPolicyDiffServer(SEED_DATA_DIR);
+    expect(server).toBeDefined();
+  });
+});

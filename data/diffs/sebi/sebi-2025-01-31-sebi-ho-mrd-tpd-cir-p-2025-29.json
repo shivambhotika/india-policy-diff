@@ -1,0 +1,33 @@
+{
+  "id": "sebi-2025-01-31-sebi-ho-mrd-tpd-cir-p-2025-29",
+  "regulator": "SEBI",
+  "circular_number": "SEBI/HO/MRD/TPD/CIR/P/2025/29",
+  "date": "2025-01-31",
+  "effective_date": "2025-03-01",
+  "what_changed": "Expanded the optional T+0 rolling settlement cycle from the initial top 25 scrips to the top 500 listed equity scrips by market capitalization and permitted all qualified stock brokers and custodians to participate.",
+  "superseded_circulars": [
+    "SEBI/HO/MRD/MRD-PoD-3/P/CIR/2024/20"
+  ],
+  "affected_entities": [
+    "Stock Exchanges",
+    "Clearing Corporations",
+    "Qualified Stock Brokers",
+    "Custodians",
+    "Equity Investors"
+  ],
+  "source_url": "https://www.sebi.gov.in/legal/circulars/jan-2025/optional-t0-settlement-expansion_91229.pdf",
+  "sha256": "da267643673832ae67f79ede714f324ef8be7561e5aadd15b8140f6fbfdcd6a3",
+  "ocr_confidence": "high",
+  "title": "Expansion of Optional T+0 Rolling Settlement Cycle in Equity Cash Segment",
+  "extracted_at": "2026-12-09T16:48:16.166Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Paragraph 4 - Eligible Scrips and Intermediary Participation for Optional T+0",
+      "previous_rule": "Optional T+0 settlement was restricted to a beta phase of 25 scrips with limited broker participation.",
+      "new_rule": "Top 500 equity scrips become eligible in phased tranches of 100 scrips per month starting 2025-03-01, with mandatory readiness for Qualified Stock Brokers and custodians.",
+      "impact": "Improves instant liquidity and capital efficiency in the Indian equity cash market while requiring real-time clearing readiness.",
+      "action_required": "Stock brokers and custodians must complete T+0 block-mechanism API certification with clearing corporations before 2025-03-01."
+    }
+  ]
+}

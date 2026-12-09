@@ -1,0 +1,21 @@
+{
+  "name": "@india-policy-diff/mcp-server",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "india-policy-diff-mcp": "./dist/index.js"
+  },
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@india-policy-diff/schema": "workspace:*",
+    "@modelcontextprotocol/server": "^2.5.0",
+    "zod": "^4.2.0"
+  }
+}

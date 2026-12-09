@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-09T16:48:16.167Z",
+  "entries": [
+    {
+      "id": "cbdt-2025-03-10-cbdt-circular-no-03-2025",
+      "regulator": "CBDT",
+      "circular_number": "CBDT Circular No. 03/2025",
+      "date": "2025-03-10",
+      "source_url": "https://incometaxindia.gov.in/communications/circular/circular-03-2025.pdf",
+      "sha256": "6aac33fae870ca15efeecfaba2a623df022375e4fede7ae92953c5f947cbf761",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/cbdt/cbdt-2025-03-10-cbdt-circular-no-03-2025.json",
+      "diff_md_path": "diffs/cbdt/cbdt-2025-03-10-cbdt-circular-no-03-2025.md",
+      "processed_at": "2026-12-09T16:48:16.163Z"
+    },
+    {
+      "id": "rbi-2025-02-25-rbi-2025-26-42",
+      "regulator": "RBI",
+      "circular_number": "RBI/2025-26/42",
+      "date": "2025-02-25",
+      "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12792",
+      "sha256": "eb227b0b655e37b2ef3cf6c50dae11bb91792601195321d30ce86c8425e02cae",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/rbi/rbi-2025-02-25-rbi-2025-26-42.json",
+      "diff_md_path": "diffs/rbi/rbi-2025-02-25-rbi-2025-26-42.md",
+      "processed_at": "2026-12-09T16:48:16.153Z"
+    },
+    {
+      "id": "sebi-2025-01-31-sebi-ho-mrd-tpd-cir-p-2025-29",
+      "regulator": "SEBI",
+      "circular_number": "SEBI/HO/MRD/TPD/CIR/P/2025/29",
+      "date": "2025-01-31",
+      "source_url": "https://www.sebi.gov.in/legal/circulars/jan-2025/optional-t0-settlement-expansion_91229.pdf",
+      "sha256": "da267643673832ae67f79ede714f324ef8be7561e5aadd15b8140f6fbfdcd6a3",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/sebi/sebi-2025-01-31-sebi-ho-mrd-tpd-cir-p-2025-29.json",
+      "diff_md_path": "diffs/sebi/sebi-2025-01-31-sebi-ho-mrd-tpd-cir-p-2025-29.md",
+      "processed_at": "2026-12-09T16:48:16.167Z"
+    },
+    {
+      "id": "epfo-2025-01-16-epfo-wsu-2025-14",
+      "regulator": "EPFO",
+      "circular_number": "EPFO/WSU/2025/14",
+      "date": "2025-01-16",
+      "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2024-2025/JD_Simplification_2025.pdf",
+      "sha256": "58835c657ced60b36d8cdf7aa6b5c57666157e63397edd4eb3ba024fdea494a4",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/epfo/epfo-2025-01-16-epfo-wsu-2025-14.json",
+      "diff_md_path": "diffs/epfo/epfo-2025-01-16-epfo-wsu-2025-14.md",
+      "processed_at": "2026-12-09T16:48:16.159Z"
+    },
+    {
+      "id": "rbi-2024-04-15-rbi-2024-25-18",
+      "regulator": "RBI",
+      "circular_number": "RBI/2024-25/18",
+      "date": "2024-04-15",
+      "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12618",
+      "sha256": "c2ce9983e9d82929129890633836f682ce152eb471720abe7f83f6633e25ae0e",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/rbi/rbi-2024-04-15-rbi-2024-25-18.json",
+      "diff_md_path": "diffs/rbi/rbi-2024-04-15-rbi-2024-25-18.md",
+      "processed_at": "2026-12-09T16:48:16.150Z"
+    }
+  ]
+}

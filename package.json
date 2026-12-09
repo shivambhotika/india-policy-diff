@@ -1,0 +1,27 @@
+{
+  "name": "india-policy-diff",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lightweight, open-source tracker for structured diffs of Indian regulatory circulars (RBI, EPFO, CBDT, SEBI) with strict provenance and an MCP server.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "sync": "pnpm --filter @india-policy-diff/pipeline sync",
+    "sync:offline": "pnpm --filter @india-policy-diff/pipeline sync -- --offline",
+    "mcp": "pnpm --filter @india-policy-diff/mcp-server start",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "pnpm -r typecheck",
+    "build": "pnpm -r build",
+    "clean": "pnpm -r clean"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "rbi-2025-02-25-rbi-2025-26-42",
+  "regulator": "RBI",
+  "circular_number": "RBI/2025-26/42",
+  "date": "2025-02-25",
+  "effective_date": "2025-04-01",
+  "what_changed": "Restored risk weights on Scheduled Commercial Bank exposures to NBFCs back to their external-rating-based weights and clarified that qualifying microfinance loans are excluded from the 125% consumer credit risk weight bucket.",
+  "superseded_circulars": [
+    "RBI/2024-25/18"
+  ],
+  "affected_entities": [
+    "Scheduled Commercial Banks",
+    "Non-Banking Financial Companies (NBFCs)",
+    "Microfinance Institutions (NBFC-MFIs)"
+  ],
+  "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12792",
+  "sha256": "eb227b0b655e37b2ef3cf6c50dae11bb91792601195321d30ce86c8425e02cae",
+  "ocr_confidence": "high",
+  "title": "Revised Risk Weights on Bank Exposures to NBFCs and Microfinance Loans",
+  "extracted_at": "2026-12-09T16:48:16.152Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Paragraph 3 - Risk Weights on Bank Exposures to NBFCs",
+      "previous_rule": "Bank exposures to NBFCs with external rating risk weights below 100% carried an additional 25 percentage point add-on under RBI/2024-25/18.",
+      "new_rule": "The 25 percentage point add-on is withdrawn; risk weights revert to external credit rating mappings effective 2025-04-01, and qualifying microfinance loans attract 100% risk weight.",
+      "impact": "Frees up bank lending capital toward NBFCs and lowers funding costs for well-rated NBFCs and MFIs.",
+      "action_required": "Update Basel III capital adequacy reporting templates starting Q1 FY2025-26."
+    }
+  ],
+  "notes": "Supersedes the NBFC exposure add-on introduced by RBI/2024-25/18."
+}

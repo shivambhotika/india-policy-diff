@@ -1,0 +1,52 @@
+name: Missed Circular
+description: Report an Indian regulatory circular (RBI, EPFO, CBDT, SEBI, or another regulator) that is missing from data/.
+title: "[Missed Circular] <Regulator>: <Circular Number>"
+labels: ["missed-circular", "data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep `india-policy-diff` up to date!
+        Please provide the official circular link and metadata — **do not attach binary PDFs to Git**.
+  - type: dropdown
+    id: regulator
+    attributes:
+      label: Regulator
+      options:
+        - RBI
+        - EPFO
+        - CBDT
+        - SEBI
+        - Other (specify below)
+    validations:
+      required: true
+  - type: input
+    id: circular_number
+    attributes:
+      label: Circular Number
+      placeholder: e.g. RBI/2025-26/42 or SEBI/HO/MRD/TPD/CIR/P/2025/29
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Publication Date (YYYY-MM-DD)
+      placeholder: "2025-02-25"
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Official Source URL
+      description: Direct URL on the official regulator website.
+      placeholder: https://www.rbi.org.in/...
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Brief Summary of What Changed
+      description: Optional 1-3 sentences describing the policy change or superseded circulars.
+      placeholder: What changed, who is affected, and does it supersede an older circular?
+    validations:
+      required: false

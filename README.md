@@ -1,0 +1,73 @@
+# india-policy-diff
+
+A lightweight, open-source TypeScript/Node repository that tracks structured policy diffs for Indian regulatory circulars (**RBI**, **EPFO**, **CBDT**, **SEBI**) with strict provenance validation and a local **Model Context Protocol (MCP)** server.
+
+## Why This Architecture?
+- **Minimal Disk Usage on Mac**: Binary PDFs are never committed to Git. Documents are processed inside ephemeral `/tmp/india-policy-diff-*` directories, hashed (`sha256`), converted to text, and immediately deleted in `finally` blocks. Only compact JSON + Markdown diffs (`data/diffs/`) and a tiny deduplication manifest (`data/manifest.json`) are stored.
+- **Zero Paid Infrastructure**: Uses a local **Ollama** server (`OLLAMA_BASE_URL`, default `http://localhost:11434`, configurable `OLLAMA_MODEL` like `qwen3.5:2b` or `llama3.2:3b`) for free structured JSON extraction, plus a deterministic **offline/fixture mode** for tests and CI.
+- **Strict Provenance (`@india-policy-diff/schema`)**: Every `CircularRecord` and `RuleDiff` is validated with Zod, requiring `id`, `regulator`, `circular_number`, `date`, `effective_date`, `what_changed`, `superseded_circulars`, `affected_entities`, `source_url`, `sha256`, and `ocr_confidence` (`high` | `medium` | `low`).
+- **Ready-to-Use MCP Server (`@india-policy-diff/mcp-server`)**: Built with `@modelcontextprotocol/server` over `stdio` transport so any MCP-compatible AI assistant can query Indian regulatory changes locally.
+
+## Packages
+
+| Package | Purpose |
+| --- | --- |
+| `packages/schema` | Zod schemas (`CircularRecord`, `RuleDiff`, `Manifest`) and Markdown diff renderer |
+| `packages/pipeline` | Ephemeral `/tmp` PDF processor, `OllamaProvider` + `OfflineExtractorProvider`, polite rate-limited adapters (`RBI`, `EPFO`, `CBDT`, `SEBI`), `sha256` deduplication |
+| `packages/mcp-server` | Stdio MCP server exposing `search_circulars`, `get_circular_diff`, `list_recent_changes`, and `check_rule_supersession` |
+
+## Quickstart
+
+```bash
+pnpm install
+pnpm typecheck
+pnpm test
+```
+
+### Sync Circulars
+- **Offline fixture replay (no network or Ollama required):**
+  ```bash
+  pnpm sync:offline
+  ```
+- **Live sync with local Ollama:**
+  ```bash
+  OLLAMA_BASE_URL=http://localhost:11434 OLLAMA_MODEL=qwen3.5:2b pnpm sync -- --regulator=rbi --limit=5
+  ```
+- **Makefile shortcuts:**
+  ```bash
+  make test
+  make sync-offline
+  make mcp
+  ```
+
+## Running the MCP Server
+
+```bash
+pnpm mcp
+```
+
+Example MCP client configuration (`stdio`):
+
+```json
+{
+  "mcpServers": {
+    "india-policy-diff": {
+      "command": "pnpm",
+      "args": ["--dir", "/path/to/india-policy-diff", "mcp"],
+      "env": {
+        "DATA_DIR": "/path/to/india-policy-diff/data"
+      }
+    }
+  }
+}
+```
+
+### Available MCP Tools
+1. `search_circulars` — search by keyword, `regulator`, `affected_entity`, date range, and `limit`.
+2. `get_circular_diff` — fetch the full validated `RuleDiff` (and optional Markdown summary) by `id` or `circular_number`.
+3. `list_recent_changes` — list recent policy diffs sorted by `date` or `effective_date`.
+4. `check_rule_supersession` — trace forward (`superseded_by`) and backward (`supersedes`) supersession chains across `data/`.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to submit diff corrections, report missed circulars, or add a new regulator adapter in minutes.

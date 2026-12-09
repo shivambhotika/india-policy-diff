@@ -1,0 +1,13 @@
+Circular Number: RBI/2025-26/42
+Title: Revised Risk Weights on Bank Exposures to NBFCs and Microfinance Loans
+Date: 2025-02-25
+Effective Date: 2025-04-01
+What Changed: Restored risk weights on Scheduled Commercial Bank exposures to NBFCs back to their external-rating-based weights and clarified that qualifying microfinance loans are excluded from the 125% consumer credit risk weight bucket.
+Superseded Circulars: RBI/2024-25/18
+Affected Entities: Scheduled Commercial Banks, Non-Banking Financial Companies (NBFCs), Microfinance Institutions (NBFC-MFIs)
+Clause: Paragraph 3 - Risk Weights on Bank Exposures to NBFCs
+Previous Rule: Bank exposures to NBFCs with external rating risk weights below 100% carried an additional 25 percentage point add-on under RBI/2024-25/18.
+New Rule: The 25 percentage point add-on is withdrawn; risk weights revert to external credit rating mappings effective 2025-04-01, and qualifying microfinance loans attract 100% risk weight.
+Impact: Frees up bank lending capital toward NBFCs and lowers funding costs for well-rated NBFCs and MFIs.
+Action Required: Update Basel III capital adequacy reporting templates starting Q1 FY2025-26.
+Notes: Supersedes the NBFC exposure add-on introduced by RBI/2024-25/18.

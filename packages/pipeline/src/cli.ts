@@ -1,0 +1,83 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { RegulatorSchema, type Regulator } from "@india-policy-diff/schema";
+import { OfflineExtractorProvider, OllamaProvider } from "./providers/index.js";
+import { runSync } from "./sync.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, "../../..");
+
+function parseArgs(argv: string[]) {
+  let offline = false;
+  let providerMode: "auto" | "ollama" | "offline" = "auto";
+  let regulators: Regulator[] | undefined;
+  let dataDir = path.join(REPO_ROOT, "data");
+  let fixturesDir = path.join(REPO_ROOT, "fixtures");
+  let limitPerRegulator: number | undefined;
+
+  for (const arg of argv) {
+    if (arg === "--offline") {
+      offline = true;
+    } else if (arg.startsWith("--provider=")) {
+      const value = arg.slice("--provider=".length);
+      if (value === "ollama" || value === "offline") {
+        providerMode = value;
+      }
+    } else if (arg.startsWith("--regulator=")) {
+      const values = arg
+        .slice("--regulator=".length)
+        .split(",")
+        .map((v) => v.trim().toUpperCase())
+        .filter(Boolean);
+      regulators = values.map((v) => RegulatorSchema.parse(v));
+    } else if (arg.startsWith("--data-dir=")) {
+      dataDir = path.resolve(arg.slice("--data-dir=".length));
+    } else if (arg.startsWith("--fixtures-dir=")) {
+      fixturesDir = path.resolve(arg.slice("--fixtures-dir=".length));
+    } else if (arg.startsWith("--limit=")) {
+      limitPerRegulator = Number.parseInt(arg.slice("--limit=".length), 10);
+    }
+  }
+
+  return { offline, providerMode, regulators, dataDir, fixturesDir, limitPerRegulator };
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const useOfflineProvider =
+    args.providerMode === "offline" || (args.providerMode === "auto" && args.offline);
+
+  const provider = useOfflineProvider
+    ? new OfflineExtractorProvider()
+    : new OllamaProvider();
+
+  const report = await runSync({
+    dataDir: args.dataDir,
+    fixturesDir: args.fixturesDir,
+    regulators: args.regulators,
+    offline: args.offline,
+    provider,
+    limitPerRegulator: args.limitPerRegulator,
+  });
+
+  console.log(
+    JSON.stringify(
+      {
+        mode: args.offline ? "offline-fixtures" : "live",
+        provider: provider.name,
+        ...report,
+      },
+      null,
+      2,
+    ),
+  );
+
+  if (report.errors.length > 0) {
+    process.exitCode = 1;
+  }
+}
+
+main().catch((error) => {
+  console.error("[india-policy-diff] Sync failed:", error);
+  process.exitCode = 1;
+});
