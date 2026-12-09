@@ -33,15 +33,15 @@ export class OllamaProvider implements ExtractionProvider {
       process.env.OLLAMA_BASE_URL ??
       "http://localhost:11434"
     ).replace(/\/+$/, "");
-    this.model = options.model ?? process.env.OLLAMA_MODEL ?? "qwen3.5:2b";
-    this.timeoutMs = options.timeoutMs ?? 60_000;
+    this.model = options.model ?? process.env.OLLAMA_MODEL ?? "qwen2.5:1.5b";
+    this.timeoutMs = options.timeoutMs ?? 120_000;
     this.maxRepairRetries = options.maxRepairRetries ?? 1;
     this.fetchImpl = options.fetchImpl ?? globalThis.fetch;
     this.name = `ollama:${this.model}`;
   }
 
   private buildPrompt(input: ExtractionInput): string {
-    const truncatedText = input.rawText.slice(0, 12_000);
+    const truncatedText = input.rawText.slice(0, 6_000);
     return [
       "You are a strict Indian regulatory compliance parser.",
       "Extract a single JSON object matching this exact schema (no markdown fences, no commentary):",
@@ -56,7 +56,7 @@ export class OllamaProvider implements ExtractionProvider {
       '  "affected_entities": string[] (non-empty array, e.g. ["Scheduled Commercial Banks", "NBFCs"]),',
       '  "changes": [{ "clause": string, "previous_rule": string, "new_rule": string, "impact": string, "action_required"?: string }],',
       '  "numeric_changes"?: [{ "metric": string, "previous_value": string, "new_value": string, "unit": string, "section_ref"?: string, "effective_date"?: "YYYY-MM-DD" }],',
-      '  "domains"?: string[] (machine-readable tags like ["lending/nbfc", "kyc/v-cip", "gst/einvoice"]),',
+      '  "domains"?: string[] (1-3 lowercase "<sector>/<topic>" tags derived ONLY from this circular; do not invent unrelated tags),',
       '  "notes"?: string',
       "}",
       "",
@@ -107,6 +107,8 @@ export class OllamaProvider implements ExtractionProvider {
           stream: false,
           options: {
             temperature: 0,
+            num_ctx: 4096,
+            num_predict: 900,
           },
         }),
       });
@@ -157,8 +159,14 @@ export class OllamaProvider implements ExtractionProvider {
         ? parsed.date
         : (input.dateHint ?? new Date().toISOString().slice(0, 10));
 
+    const title =
+      typeof parsed.title === "string" && parsed.title.trim().length >= 3
+        ? parsed.title.trim()
+        : (input.titleHint ?? `${input.regulator} Circular ${circularNumber}`);
+
     const result = RuleDiffSchema.safeParse({
       ...parsed,
+      title,
       id: makeCircularId(input.regulator, circularNumber, date),
       regulator: input.regulator,
       circular_number: circularNumber,

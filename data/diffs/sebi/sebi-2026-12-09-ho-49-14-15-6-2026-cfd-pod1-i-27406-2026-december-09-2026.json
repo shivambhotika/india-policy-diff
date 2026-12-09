@@ -1,0 +1,42 @@
+{
+  "id": "sebi-2026-12-09-ho-49-14-15-6-2026-cfd-pod1-i-27406-2026-december-09-2026",
+  "regulator": "SEBI",
+  "circular_number": "HO/49/14/15(6)2026-CFD-POD1/I/27406/2026 December 09, 2026",
+  "date": "2026-12-09",
+  "effective_date": "2027-06-30",
+  "what_changed": "Extension of timelines for compliance with the implementation of Separate Business Unit and the revised Half Yearly Report submission",
+  "superseded_circulars": [],
+  "affected_entities": [
+    "Scheduled Commercial Banks",
+    "Scheduled Commercial Banks"
+  ],
+  "source_url": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Extension%20of%20timelines%20for%20compliance_p.pdf",
+  "sha256": "eaf730ded57e4097c74c881d72e0a1b6a523bdd44b71115055ef107729ce121e",
+  "ocr_confidence": "high",
+  "title": "Extension of Timelines for Compliance with the Implementation of Separate Business Unit and the Revised Half Yearly Report Submission",
+  "extracted_at": "2026-12-09T18:44:48.911Z",
+  "extractor": "ollama:qwen2.5:1.5b",
+  "changes": [
+    {
+      "clause": "1.1. Implementation of Separate Business Unit (SBU) for activities not regulated by SEBI",
+      "previous_rule": "By December 31, 2026",
+      "new_rule": "By June 30, 2027",
+      "impact": "Extension of timelines for compliance with the implementation of SBU framework",
+      "action_required": "MBs need to comply with the implementation of SBU framework by June 30, 2027"
+    },
+    {
+      "clause": "1.2. Submission of Half Yearly Report (HYR) in the revised format",
+      "previous_rule": "By December 31, 2026",
+      "new_rule": "Continue to submit HYR in the existing format available on the SI portal",
+      "impact": "Defer implementation of the revised HYR format until the revised format is integrated on SI portal",
+      "action_required": "MBs need to continue to submit HYR in the existing format available on the SI portal"
+    }
+  ],
+  "amended_circulars": [],
+  "numeric_changes": [],
+  "domains": [
+    "markets/compliance",
+    "markets/brokers"
+  ],
+  "notes": "This circular is issued in exercise of powers conferred under Section 11(1) of Securities and Exchange Board of India Act, 1992 read with Regulation 45 of SEBI (Merchant Bankers) Regulations, 1992. This circular is available on the website of the Securities and Exchange Board of India at www.sebi.gov.in under the category “Legal” and under the drop down “Circulars”."
+}

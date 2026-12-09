@@ -1,0 +1,36 @@
+{
+  "id": "rbi-2026-12-08-no-fema-396-5-2026-rb",
+  "regulator": "RBI",
+  "circular_number": "No. FEMA.396(5)/2026-RB",
+  "date": "2026-12-08",
+  "effective_date": "2026-12-08",
+  "what_changed": "This field is updated with new details.",
+  "superseded_circulars": [
+    "FEMA.396(5)/2026-RB"
+  ],
+  "affected_entities": [
+    "Regulator",
+    "Circular Number",
+    "Date"
+  ],
+  "source_url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13780&Mode=0",
+  "sha256": "fbcdf323276c64964019fff577eaa2dd9d8d329b317aa032fbb010b159db6690",
+  "ocr_confidence": "high",
+  "title": "Foreign Exchange Management (Debt Instruments) (Fifth Amendment) Regulations, 2026",
+  "extracted_at": "2026-12-09T18:48:49.190Z",
+  "extractor": "ollama:qwen2.5:1.5b",
+  "changes": [
+    {
+      "clause": "Clause 1",
+      "previous_rule": "Old Rule 1",
+      "new_rule": "New Rule 1",
+      "impact": "Positive impact on compliance"
+    },
+    {
+      "clause": "Clause 2",
+      "previous_rule": "Old Rule 2",
+      "new_rule": "New Rule 2",
+      "impact": "Positive impact on compliance"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "rbi-2026-12-04-rbi-2026-27-325",
+  "regulator": "RBI",
+  "circular_number": "RBI/2026-27/325",
+  "date": "2026-12-04",
+  "effective_date": "2026-12-04",
+  "what_changed": "1234567890",
+  "superseded_circulars": [
+    "RBI/2026-27/325"
+  ],
+  "affected_entities": [
+    "Regulator",
+    "Circular Number",
+    "Date"
+  ],
+  "source_url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13778&Mode=0",
+  "sha256": "477182d9e3852e514a0aa61c7bf537c9abd3a442ca0932d019e668286c70bbea",
+  "ocr_confidence": "high",
+  "title": "Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026",
+  "extracted_at": "2026-12-09T18:49:42.567Z",
+  "extractor": "ollama:qwen2.5:1.5b",
+  "changes": [
+    {
+      "clause": "Clause 1",
+      "previous_rule": "Old Rule",
+      "new_rule": "New Rule",
+      "impact": "Impact on Financial Reporting"
+    }
+  ]
+}

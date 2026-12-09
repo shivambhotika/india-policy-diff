@@ -22,7 +22,7 @@ describe("validateDataDirectory", () => {
   it("validates the repository seed data/ directory cleanly", async () => {
     const result = await validateDataDirectory(SEED_DATA_DIR);
     expect(result.valid).toBe(true);
-    expect(result.checkedRecords).toBe(13);
+    expect(result.checkedRecords).toBeGreaterThanOrEqual(13);
     expect(result.errors).toEqual([]);
   });
 

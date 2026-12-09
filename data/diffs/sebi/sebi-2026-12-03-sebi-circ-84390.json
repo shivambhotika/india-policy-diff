@@ -1,0 +1,38 @@
+{
+  "id": "sebi-2026-12-03-sebi-circ-84390",
+  "regulator": "SEBI",
+  "circular_number": "SEBI-CIRC-84390",
+  "date": "2026-12-03",
+  "effective_date": "2026-12-03",
+  "what_changed": "The circular modifies the definition of 'Acquirer' and 'Dissenting Unitholders' and modifies the timelines for activities pertaining to the exit offer.",
+  "superseded_circulars": [],
+  "affected_entities": [
+    "Indian REITs Association",
+    "All Real Estate Investment Trusts (REITs)",
+    "All Parties to REITs",
+    "All Registered Depositories",
+    "All Recognized Stock Exchanges"
+  ],
+  "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2026/review-of-framework-related-to-exit-offer-in-case-of-change-in-sponsor-for-reits-_84390.html",
+  "sha256": "bd3b0204ca11cb10ee16ca70443aa12f421afcc7f2db66bfa0ec8c74b3670d88",
+  "ocr_confidence": "high",
+  "title": "Review of Framework related to exit offer in case of change in sponsor for REITs",
+  "extracted_at": "2026-12-09T18:45:19.503Z",
+  "extractor": "ollama:qwen2.5:1.5b",
+  "changes": [
+    {
+      "clause": "Regulation 22(8) of the REIT Regulations",
+      "previous_rule": "Regulation 22(8) of the REIT Regulations provides for approval of unitholders in case of change in sponsor or inducted sponsor, change in control of sponsor or inducted sponsor, conversion to Self-Sponsored Manager of a REIT, exit of a sponsor in a REIT with multiple sponsors (collectively referred to as ‘Change in Sponsor’).",
+      "new_rule": "Further, in case required approval from unitholders is not received, and the specified parties intend to go ahead with the transaction, an exit option shall be provided to dissenting unitholders in the manner specified in Chapter 13 of the Master Circular for Real Estate Investment Trusts (REITs) dated July 11, 2025 (‘Master Circular’).",
+      "impact": "The circular modifies the definition of 'Change in Sponsor' and provides an exit option to dissenting unitholders in case of failure to receive required approval from unitholders.",
+      "action_required": "The circular requires parties to ensure that the exit option is provided to dissenting unitholders in case of failure to receive required approval from unitholders."
+    }
+  ],
+  "amended_circulars": [],
+  "numeric_changes": [],
+  "domains": [
+    "markets/reits",
+    "corporate/governance"
+  ],
+  "notes": "The circular comes into force with immediate effect and is issued in exercise of the powers conferred under Section 11(1) of the Securities and Exchange Board of India Act, 1992, Regulation 22 and Regulation 33 of the SEBI (Real Estate Investment Trusts) Regulations, 2014 to protect the interests of investors in securities market and to promote the development of and to regulate the securities market."
+}

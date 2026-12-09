@@ -1,7 +1,67 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T18:23:22.058Z",
+  "updated_at": "2026-12-09T18:49:42.569Z",
   "entries": [
+    {
+      "id": "sebi-2026-12-09-ho-49-14-15-6-2026-cfd-pod1-i-27406-2026-december-09-2026",
+      "regulator": "SEBI",
+      "circular_number": "HO/49/14/15(6)2026-CFD-POD1/I/27406/2026 December 09, 2026",
+      "date": "2026-12-09",
+      "source_url": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Extension%20of%20timelines%20for%20compliance_p.pdf",
+      "sha256": "eaf730ded57e4097c74c881d72e0a1b6a523bdd44b71115055ef107729ce121e",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/sebi/sebi-2026-12-09-ho-49-14-15-6-2026-cfd-pod1-i-27406-2026-december-09-2026.json",
+      "diff_md_path": "diffs/sebi/sebi-2026-12-09-ho-49-14-15-6-2026-cfd-pod1-i-27406-2026-december-09-2026.md",
+      "processed_at": "2026-12-09T18:44:48.913Z"
+    },
+    {
+      "id": "rbi-2026-12-08-no-fema-396-5-2026-rb",
+      "regulator": "RBI",
+      "circular_number": "No. FEMA.396(5)/2026-RB",
+      "date": "2026-12-08",
+      "source_url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13780&Mode=0",
+      "sha256": "fbcdf323276c64964019fff577eaa2dd9d8d329b317aa032fbb010b159db6690",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/rbi/rbi-2026-12-08-no-fema-396-5-2026-rb.json",
+      "diff_md_path": "diffs/rbi/rbi-2026-12-08-no-fema-396-5-2026-rb.md",
+      "processed_at": "2026-12-09T18:48:49.193Z"
+    },
+    {
+      "id": "rbi-2026-12-04-rbi-2026-27-325",
+      "regulator": "RBI",
+      "circular_number": "RBI/2026-27/325",
+      "date": "2026-12-04",
+      "source_url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13778&Mode=0",
+      "sha256": "477182d9e3852e514a0aa61c7bf537c9abd3a442ca0932d019e668286c70bbea",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/rbi/rbi-2026-12-04-rbi-2026-27-325.json",
+      "diff_md_path": "diffs/rbi/rbi-2026-12-04-rbi-2026-27-325.md",
+      "processed_at": "2026-12-09T18:49:42.569Z"
+    },
+    {
+      "id": "sebi-2026-12-03-sebi-circ-84285",
+      "regulator": "SEBI",
+      "circular_number": "SEBI-CIRC-84285",
+      "date": "2026-12-03",
+      "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2026/review-of-threshold-for-unitholder-approval-for-conversion-of-private-listed-invit-into-public-invit-and-review-of-framework-related-to-exit-offer-in-case-of-change-in-sponsor-for-invits_84285.html",
+      "sha256": "09da275a270ce98e957f927b1a43ae5b77ef227571c735149d29b58a27e3bd96",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/sebi/sebi-2026-12-03-sebi-circ-84285.json",
+      "diff_md_path": "diffs/sebi/sebi-2026-12-03-sebi-circ-84285.md",
+      "processed_at": "2026-12-09T18:45:51.717Z"
+    },
+    {
+      "id": "sebi-2026-12-03-sebi-circ-84390",
+      "regulator": "SEBI",
+      "circular_number": "SEBI-CIRC-84390",
+      "date": "2026-12-03",
+      "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2026/review-of-framework-related-to-exit-offer-in-case-of-change-in-sponsor-for-reits-_84390.html",
+      "sha256": "bd3b0204ca11cb10ee16ca70443aa12f421afcc7f2db66bfa0ec8c74b3670d88",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/sebi/sebi-2026-12-03-sebi-circ-84390.json",
+      "diff_md_path": "diffs/sebi/sebi-2026-12-03-sebi-circ-84390.md",
+      "processed_at": "2026-12-09T18:45:19.504Z"
+    },
     {
       "id": "cbdt-2025-03-10-cbdt-circular-no-03-2025",
       "regulator": "CBDT",

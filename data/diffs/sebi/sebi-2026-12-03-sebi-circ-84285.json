@@ -1,0 +1,47 @@
+{
+  "id": "sebi-2026-12-03-sebi-circ-84285",
+  "regulator": "SEBI",
+  "circular_number": "SEBI-CIRC-84285",
+  "date": "2026-12-03",
+  "effective_date": "2026-12-03",
+  "what_changed": "The threshold for unitholder approvals for matters requiring seventy five percent approval has been changed from 'the total votes cast for the resolution' to 'the total votes cast for the resolution'.",
+  "superseded_circulars": [
+    "SEBI-CIRC-84284"
+  ],
+  "affected_entities": [
+    "Scheduled Commercial Banks",
+    "NBFCs"
+  ],
+  "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2026/review-of-threshold-for-unitholder-approval-for-conversion-of-private-listed-invit-into-public-invit-and-review-of-framework-related-to-exit-offer-in-case-of-change-in-sponsor-for-invits_84285.html",
+  "sha256": "09da275a270ce98e957f927b1a43ae5b77ef227571c735149d29b58a27e3bd96",
+  "ocr_confidence": "high",
+  "title": "Review of threshold for unitholder approval for conversion of Private Listed InvIT into Public InvIT and Review of Framework related to exit offer in case of change in sponsor for InvITs",
+  "extracted_at": "2026-12-09T18:45:51.716Z",
+  "extractor": "ollama:qwen2.5:1.5b",
+  "changes": [
+    {
+      "clause": "Chapter 14 of the Master Circular for Infrastructure Investment Trusts (InvITs) dated July 11, 2025",
+      "previous_rule": "An InvIT is required to obtain approval from seventy five per cent of the unit holders by value of all outstanding units irrespective of how many unitholders have voted.",
+      "new_rule": "An InvIT is required to obtain approval from seventy five per cent of the unit holders by the total votes cast for the resolution.",
+      "impact": "The threshold for unitholder approvals has been changed from 'the total votes cast for the resolution' to 'the total votes cast for the resolution'.",
+      "action_required": "The circular provides a new rule for the threshold for unitholder approvals for matters requiring seventy five percent approval."
+    },
+    {
+      "clause": "Regulation 22(7) of the InvIT Regulations",
+      "previous_rule": "For the aforesaid conversion, an InvIT is required to obtain approval from seventy five per cent of the unit holders by value of all outstanding units irrespective of how many unitholders have voted.",
+      "new_rule": "For the aforesaid conversion, an InvIT is required to obtain approval from seventy five per cent of the unit holders by the total votes cast for the resolution.",
+      "impact": "The threshold for unitholder approvals has been changed from 'the total votes cast for the resolution' to 'the total votes cast for the resolution'.",
+      "action_required": "The circular provides a new rule for the threshold for unitholder approvals for matters requiring seventy five percent approval."
+    },
+    {
+      "clause": "Chapter 11 of the Master Circular for Infrastructure Investment Trusts (InvITs)",
+      "previous_rule": "A summary of activities pertaining to exit offer/option in case of change in sponsor or inducted sponsor, change in control of sponsor or inducted sponsor, conversion to Self-Sponsored Investment Manager of an InvIT, exit of a sponsor in an InvIT with multiple sponsors (collectively referred to as “Change in Sponsor”)",
+      "new_rule": "A summary of activities pertaining to exit offer/option in case of change of sponsor in terms of Regulation 22(7)(b)(iv) of the InvIT Regulations",
+      "impact": "The threshold for unitholder approvals has been changed from 'the total votes cast for the resolution' to 'the total votes cast for the resolution'.",
+      "action_required": "The circular provides a new rule for the threshold for unitholder approvals for matters requiring seventy five percent approval."
+    }
+  ],
+  "amended_circulars": [
+    "SEBI-CIRC-84284"
+  ]
+}
