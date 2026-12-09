@@ -2,6 +2,12 @@
 node_modules/
 dist/
 dist-site/
+.vercel/
+apps/web/public/api/
+apps/web/public/feeds/
+apps/web/public/feed.xml
+apps/web/public/llms.txt
+apps/web/public/llms-full.txt
 *.tsbuildinfo
 
 # Never commit binary PDFs, archives, or temporary artifacts

@@ -1,0 +1,26 @@
+{
+  "name": "@india-policy-diff/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:data": "tsx scripts/prepare-data.ts",
+    "dev": "pnpm prepare:data && vite",
+    "build": "pnpm prepare:data && tsc -p tsconfig.json --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "rm -rf dist public/api public/feeds public/feed.xml public/llms.txt public/llms-full.txt"
+  },
+  "dependencies": {
+    "@india-policy-diff/schema": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@india-policy-diff/pipeline": "workspace:*",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.2.0"
+  }
+}
