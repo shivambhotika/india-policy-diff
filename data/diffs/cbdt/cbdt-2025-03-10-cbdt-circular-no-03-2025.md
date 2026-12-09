@@ -8,8 +8,9 @@
 | **Date** | 2025-03-10 |
 | **Effective Date** | 2025-04-01 |
 | **OCR Confidence** | `high` |
-| **SHA-256** | `6aac33fae870ca15efeecfaba2a623df022375e4fede7ae92953c5f947cbf761` |
+| **SHA-256** | `78622883f81560e0ea9c13617d9a8a5061ab4c7417e33b527c3327c5e19b6efd` |
 | **Source URL** | https://incometaxindia.gov.in/communications/circular/circular-03-2025.pdf |
+| **Domains** | `tax/tds`, `tax/direct`, `payroll/tds` |
 
 ## What Changed
 

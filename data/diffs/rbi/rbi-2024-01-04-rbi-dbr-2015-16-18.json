@@ -1,0 +1,62 @@
+{
+  "id": "rbi-2024-01-04-rbi-dbr-2015-16-18",
+  "regulator": "RBI",
+  "circular_number": "RBI/DBR/2015-16/18",
+  "date": "2024-01-04",
+  "effective_date": "2024-01-04",
+  "what_changed": "Consolidated Video-based Customer Identification Process (V-CIP) equivalence to face-to-face onboarding, CKYCR upload obligations, and risk-based periodic KYC refresh intervals (2 years high-risk, 8 years medium-risk, 10 years low-risk) for all RBI-regulated entities.",
+  "superseded_circulars": [],
+  "affected_entities": [
+    "Scheduled Commercial Banks",
+    "Non-Banking Financial Companies (NBFCs)",
+    "Payment System Operators",
+    "Prepaid Payment Instrument Issuers"
+  ],
+  "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566",
+  "sha256": "26936ae5fcc5af8ee168bb28cb926792655e47cd4764633334ee8628d90eaf3b",
+  "ocr_confidence": "high",
+  "title": "Master Direction — Know Your Customer (KYC) Direction, 2016 (V-CIP & Risk-Based Periodic Updation)",
+  "extracted_at": "2026-12-09T18:23:22.052Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Section 18 & Section 38 - V-CIP Onboarding and Periodic KYC Updation",
+      "previous_rule": "Remote onboarding without physical verification faced strict balance/transaction caps and non-uniform re-KYC timelines.",
+      "new_rule": "V-CIP with live geo-tagged video, Aadhaar offline XML/DigiLocker verification, and liveness checks grants full KYC status; periodic KYC refresh must occur every 2 years (high risk), 8 years (medium risk), and 10 years (low risk) with mandatory CKYCR reporting within 10 days.",
+      "impact": "Enables fully digital onboarding for Indian banks, NBFCs, and wallets while enforcing strict CKYCR and re-KYC audit trails.",
+      "action_required": "Implement geo-tagged V-CIP with liveness checks, automate CKYCR uploads within 10 days of account opening, and schedule risk-tiered re-KYC workflows."
+    }
+  ],
+  "numeric_changes": [
+    {
+      "metric": "High-Risk Customer Periodic KYC Refresh",
+      "previous_value": "Unstandardized",
+      "new_value": "2",
+      "unit": "years",
+      "section_ref": "Section 38",
+      "effective_date": "2024-01-04"
+    },
+    {
+      "metric": "Low-Risk Customer Periodic KYC Refresh",
+      "previous_value": "Unstandardized",
+      "new_value": "10",
+      "unit": "years",
+      "section_ref": "Section 38",
+      "effective_date": "2024-01-04"
+    },
+    {
+      "metric": "CKYCR Record Upload SLA",
+      "previous_value": "Unstandardized",
+      "new_value": "10",
+      "unit": "days",
+      "section_ref": "Section 56",
+      "effective_date": "2024-01-04"
+    }
+  ],
+  "domains": [
+    "kyc/v-cip",
+    "kyc/aadhaar",
+    "lending/nbfc",
+    "payments/onboarding"
+  ]
+}

@@ -16,10 +16,10 @@
     "Equity Investors"
   ],
   "source_url": "https://www.sebi.gov.in/legal/circulars/jan-2025/optional-t0-settlement-expansion_91229.pdf",
-  "sha256": "9362c9cb6378e8f94e19515a16d6c631379823539bc8c3ac5c7c81b543d775d9",
+  "sha256": "3ec76fad51d1596cdd26239fa9687e2e218af241fd4f40af813c548ba4f9b40e",
   "ocr_confidence": "high",
   "title": "Expansion of Optional T+0 Rolling Settlement Cycle in Equity Cash Segment",
-  "extracted_at": "2026-12-09T18:13:30.834Z",
+  "extracted_at": "2026-12-09T18:23:22.055Z",
   "extractor": "offline:deterministic",
   "changes": [
     {
@@ -39,5 +39,9 @@
       "section_ref": "Paragraph 4",
       "effective_date": "2025-03-01"
     }
+  ],
+  "domains": [
+    "markets/t0",
+    "markets/equity-settlement"
   ]
 }

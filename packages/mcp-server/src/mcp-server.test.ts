@@ -113,9 +113,48 @@ describe("@india-policy-diff/mcp-server", () => {
     // Compliance checklist excludes superseded RBI/2024-25/18 by default
     const checklist = await store.getComplianceChecklist({ entity: "NBFC" });
     expect(checklist.excluded_superseded_count).toBe(1);
-    expect(checklist.active_obligations).toBe(1);
-    expect(checklist.items[0]?.circular_number).toBe("RBI/2025-26/42");
-    expect(checklist.items[0]?.actions[0]?.action_required).toContain("Basel III");
+    expect(checklist.active_obligations).toBeGreaterThanOrEqual(3);
+    expect(checklist.items.some((i) => i.circular_number === "RBI/2025-26/42")).toBe(true);
+    expect(checklist.items.some((i) => i.circular_number === "RBI/2022-23/111")).toBe(true);
+
+    // Domain filtering for codebase compliance checks
+    const digitalLending = await store.searchCircularsRanked({ domain: "lending/digital" });
+    expect(digitalLending).toHaveLength(1);
+    expect(digitalLending[0]?.diff.circular_number).toBe("RBI/2022-23/111");
+
+    const einvoice = await store.getComplianceChecklist({ domain: "gst/einvoice" });
+    expect(einvoice.active_obligations).toBe(1);
+    expect(einvoice.items[0]?.circular_number).toBe("Notification No. 10/2023-Central Tax");
+  });
+
+  it("supports zero-clone remote snapshot mode via remoteBaseUrl", async () => {
+    const localAll = await store.loadAllDiffs();
+    const localManifest = await store.loadManifest();
+    const mockFetch = async (url: string | URL | Request) => {
+      const s = String(url);
+      if (s.endsWith("/api/v1/latest.json")) {
+        return new Response(JSON.stringify({ count: localAll.length, items: localAll }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      }
+      if (s.endsWith("/api/v1/manifest.json")) {
+        return new Response(JSON.stringify(localManifest), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      }
+      return new Response("Not Found", { status: 404 });
+    };
+
+    const remoteStore = new PolicyDiffStore({
+      remoteBaseUrl: "https://example.github.io/india-policy-diff",
+      fetchImpl: mockFetch as typeof globalThis.fetch,
+    });
+    const remoteResults = await remoteStore.searchCircularsRanked({ query: "V-CIP" });
+    expect(remoteResults[0]?.diff.circular_number).toBe("RBI/DBR/2015-16/18");
+    const remoteManifest = await remoteStore.loadManifest();
+    expect(remoteManifest.entries).toHaveLength(13);
   });
 
   it("verifies citations as VERIFIED_ACTIVE, VERIFIED_SUPERSEDED, or NOT_FOUND_IN_INDEX", async () => {
@@ -147,7 +186,7 @@ describe("@india-policy-diff/mcp-server", () => {
 
   it("loads manifest for policy://manifest resource and registers server cleanly", async () => {
     const manifest = await store.loadManifest();
-    expect(manifest.entries).toHaveLength(9);
+    expect(manifest.entries).toHaveLength(13);
 
     const { server } = createPolicyDiffServer(SEED_DATA_DIR);
     expect(server).toBeDefined();

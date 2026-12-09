@@ -5,6 +5,7 @@ Effective Date: 2025-02-01
 What Changed: Clarified recipient action rules (Accept, Reject, Pending) in the GST Invoice Management System (IMS) and confirmed that unactioned invoices default to Deemed Accepted when generating GSTR-2B.
 Superseded Circulars: Circular No. 183/15/2022-GST
 Affected Entities: GST Registered Taxpayers, Tax Consultants, ERP & Accounting Software Vendors
+Domains: gst/ims, gst/itc, tax/indirect
 Clause: Paragraph 3 - IMS Actioning and GSTR-2B Auto-Population
 Previous Rule: Recipients reconciled supplier invoices manually against GSTR-2B without an invoice-level accept/reject workflow on the GST portal.
 New Rule: Recipients may accept, reject, or keep supplier invoices pending on IMS prior to GSTR-3B filing; credit notes rejected by recipients trigger automatic supplier liability adjustment.

@@ -1,0 +1,15 @@
+Circular Number: SEBI/HO/CFD/CFD-PoD-1/P/CIR/2023/123
+Title: Disclosure of Material Events / Information by Listed Entities under SEBI (LODR) Regulations
+Date: 2023-07-13
+Effective Date: 2023-07-15
+What Changed: Tightened stock-exchange disclosure timelines under Regulation 30 of SEBI (LODR) Regulations to 30 minutes for Board meeting outcomes, 12 hours for events emanating within the listed entity, and 24 hours for external events, alongside quantitative materiality thresholds.
+Superseded Circulars: CIR/CFD/CMD/4/2015
+Affected Entities: Listed Companies, Company Secretaries, Stock Exchanges, Institutional Investors
+Domains: markets/lodr, corporate/disclosure
+Clause: Regulation 30 & Annexure II - Material Event Disclosure Timelines
+Previous Rule: Listed entities had a uniform 24-hour window for most material events with largely qualitative materiality criteria.
+New Rule: Board meeting decisions must be disclosed within 30 minutes, internal material events within 12 hours, and external events within 24 hours; quantitative materiality triggers apply at the lowest of 2% turnover, 2% net worth, or 5% of 3-year average PAT.
+Impact: Requires automated compliance escalation workflows and tighter legal/secretarial sign-off for listed Indian companies.
+Action Required: Update board-approved Materiality Policy and exchange filing SOPs to meet 30-minute and 12-hour disclosure SLAs.
+Numeric Change: Board Meeting Outcome Disclosure SLA | 30 | 30 | minutes | Regulation 30
+Numeric Change: Internal Material Event Disclosure SLA | 24 | 12 | hours | Regulation 30

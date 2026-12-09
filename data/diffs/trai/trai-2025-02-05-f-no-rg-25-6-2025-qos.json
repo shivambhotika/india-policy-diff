@@ -16,10 +16,10 @@
     "E-Commerce Principal Entities"
   ],
   "source_url": "https://www.trai.gov.in/sites/default/files/2025-02/Direction_PE_TM_Traceability_2025.pdf",
-  "sha256": "7ed04731bf76300d8f37d0c839163dd02a07a12d662c1ff76503e5f3ab985b14",
+  "sha256": "325a0c24d22afc1868d0cf8f5d0fadef1a01f6db11da529bb421e82b3c1f2c2c",
   "ocr_confidence": "high",
   "title": "Direction on Mandatory PE-TM Chain Binding for Commercial SMS Traceability",
-  "extracted_at": "2026-12-09T17:59:17.653Z",
+  "extracted_at": "2026-12-09T18:23:22.057Z",
   "extractor": "offline:deterministic",
   "changes": [
     {
@@ -29,5 +29,10 @@
       "impact": "Curbs phishing and spam SMS while requiring all enterprises sending OTPs to verify their aggregator chains.",
       "action_required": "Audit and approve all Telemarketer Delivery (TM-D) chains on operator DLT portals before 2025-02-15 to prevent OTP delivery failures."
     }
+  ],
+  "domains": [
+    "sms/dlt",
+    "payments/otp",
+    "telecom/compliance"
   ]
 }

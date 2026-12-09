@@ -8,8 +8,9 @@
 | **Date** | 2025-02-12 |
 | **Effective Date** | 2025-03-01 |
 | **OCR Confidence** | `high` |
-| **SHA-256** | `63039b30c8e36bf6d6a1c4bb2725472c0927a8659f640f2b794b76be95839c3f` |
+| **SHA-256** | `0d86c82017b535fa319a15080d2b1840d39f2ba105ea0159216c9de120b94b35` |
 | **Source URL** | https://irdai.gov.in/documents/37343/0/Health_Cashless_TAT_2025.pdf |
+| **Domains** | `insurance/health`, `health/nhcx`, `insurance/claims` |
 
 ## What Changed
 

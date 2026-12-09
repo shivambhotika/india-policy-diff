@@ -14,10 +14,10 @@
     "ERP & Accounting Software Vendors"
   ],
   "source_url": "https://taxinformation.cbic.gov.in/view-pdf/1003241/ENG/Circulars/circular-241-35-2025-gst.pdf",
-  "sha256": "fcde61e2d2ceb7fd5accdcbdcbeb76f40a93cd41d52d07481be386c4b6baae59",
+  "sha256": "6a22b13edd67dfcf59f8183dd95e2c388ab1f9fdde3bfd0b20f08663d6c6509d",
   "ocr_confidence": "high",
   "title": "Clarification on Invoice Management System (IMS) and Input Tax Credit Reconciliation",
-  "extracted_at": "2026-12-09T17:59:17.651Z",
+  "extracted_at": "2026-12-09T18:23:22.058Z",
   "extractor": "offline:deterministic",
   "changes": [
     {
@@ -27,5 +27,10 @@
       "impact": "Reduces ITC mismatch notices and streamlines monthly GST return reconciliation for B2B businesses.",
       "action_required": "Integrate GSTN IMS APIs into ERP tax modules and review pending supplier invoices before the 14th of each month."
     }
+  ],
+  "domains": [
+    "gst/ims",
+    "gst/itc",
+    "tax/indirect"
   ]
 }

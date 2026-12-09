@@ -14,6 +14,7 @@ export interface SearchCircularsParams {
   query?: string;
   regulator?: Regulator;
   affected_entity?: string;
+  domain?: string;
   from_date?: string;
   to_date?: string;
   limit?: number;
@@ -34,6 +35,7 @@ export interface ListRecentChangesParams {
 export interface ComplianceChecklistParams {
   entity?: string;
   regulator?: Regulator;
+  domain?: string;
   since_date?: string;
   include_superseded?: boolean;
   limit?: number;
@@ -184,23 +186,50 @@ async function collectJsonFiles(dir: string): Promise<string[]> {
   return files;
 }
 
+export interface PolicyDiffStoreOptions {
+  dataDir?: string;
+  /** Optional remote static API base URL (e.g. GitHub Pages URL) for zero-clone MCP mode. */
+  remoteBaseUrl?: string;
+  /** In-memory TTL in milliseconds for remote snapshot mode (default: 15 minutes). */
+  cacheTtlMs?: number;
+  fetchImpl?: typeof globalThis.fetch;
+}
+
 interface StoreCache {
   manifestMtimeMs: number;
+  fetchedAtMs: number;
   records: RuleDiff[];
+  manifest?: Manifest;
   bm25: Bm25Index;
   supersededRefs: Set<string>;
 }
 
 export class PolicyDiffStore {
+  readonly dataDir?: string;
+  readonly remoteBaseUrl?: string;
+  readonly cacheTtlMs: number;
+  private readonly fetchImpl: typeof globalThis.fetch;
   private cache: StoreCache | null = null;
 
-  constructor(readonly dataDir: string) {}
+  constructor(dataDirOrOptions: string | PolicyDiffStoreOptions) {
+    if (typeof dataDirOrOptions === "string") {
+      this.dataDir = dataDirOrOptions;
+      this.cacheTtlMs = 15 * 60 * 1000;
+      this.fetchImpl = globalThis.fetch;
+    } else {
+      this.dataDir = dataDirOrOptions.dataDir;
+      this.remoteBaseUrl = dataDirOrOptions.remoteBaseUrl?.replace(/\/+$/, "");
+      this.cacheTtlMs = dataDirOrOptions.cacheTtlMs ?? 15 * 60 * 1000;
+      this.fetchImpl = dataDirOrOptions.fetchImpl ?? globalThis.fetch;
+    }
+  }
 
   invalidateCache(): void {
     this.cache = null;
   }
 
   private async getManifestMtimeMs(): Promise<number> {
+    if (!this.dataDir) return -1;
     try {
       const s = await stat(path.join(this.dataDir, "manifest.json"));
       return s.mtimeMs;
@@ -209,13 +238,54 @@ export class PolicyDiffStore {
     }
   }
 
+  private buildCacheFromRecords(
+    records: RuleDiff[],
+    manifestMtimeMs: number,
+    manifest?: Manifest,
+  ): StoreCache {
+    const sorted = [...records].sort(
+      (a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id),
+    );
+    const supersededRefs = new Set<string>();
+    for (const record of sorted) {
+      for (const ref of record.superseded_circulars) {
+        supersededRefs.add(normalizeRef(ref));
+      }
+    }
+    const built: StoreCache = {
+      manifestMtimeMs,
+      fetchedAtMs: Date.now(),
+      records: sorted,
+      manifest,
+      bm25: new Bm25Index(sorted),
+      supersededRefs,
+    };
+    this.cache = built;
+    return built;
+  }
+
   private async getCache(): Promise<StoreCache> {
+    if (this.remoteBaseUrl) {
+      if (this.cache && Date.now() - this.cache.fetchedAtMs < this.cacheTtlMs) {
+        return this.cache;
+      }
+      const res = await this.fetchImpl(`${this.remoteBaseUrl}/api/v1/latest.json`);
+      if (!res.ok) {
+        throw new Error(
+          `Failed to fetch remote policy snapshot from ${this.remoteBaseUrl}/api/v1/latest.json: HTTP ${res.status}`,
+        );
+      }
+      const payload = (await res.json()) as { items?: unknown[] };
+      const records = (payload.items ?? []).map((item) => parseRuleDiff(item));
+      return this.buildCacheFromRecords(records, -1);
+    }
+
     const mtimeMs = await this.getManifestMtimeMs();
     if (this.cache && this.cache.manifestMtimeMs === mtimeMs && mtimeMs !== -1) {
       return this.cache;
     }
 
-    const diffsRoot = path.join(this.dataDir, "diffs");
+    const diffsRoot = path.join(this.dataDir ?? "data", "diffs");
     const files = await collectJsonFiles(diffsRoot);
     const records: RuleDiff[] = [];
 
@@ -224,27 +294,20 @@ export class PolicyDiffStore {
       records.push(parseRuleDiff(JSON.parse(raw)));
     }
 
-    records.sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
-
-    const supersededRefs = new Set<string>();
-    for (const record of records) {
-      for (const ref of record.superseded_circulars) {
-        supersededRefs.add(normalizeRef(ref));
-      }
-    }
-
-    const built: StoreCache = {
-      manifestMtimeMs: mtimeMs,
-      records,
-      bm25: new Bm25Index(records),
-      supersededRefs,
-    };
-    this.cache = built;
-    return built;
+    return this.buildCacheFromRecords(records, mtimeMs);
   }
 
   async loadManifest(): Promise<Manifest> {
-    const raw = await readFile(path.join(this.dataDir, "manifest.json"), "utf-8");
+    if (this.remoteBaseUrl) {
+      const res = await this.fetchImpl(`${this.remoteBaseUrl}/api/v1/manifest.json`);
+      if (!res.ok) {
+        throw new Error(
+          `Failed to fetch remote manifest from ${this.remoteBaseUrl}/api/v1/manifest.json: HTTP ${res.status}`,
+        );
+      }
+      return parseManifest(await res.json());
+    }
+    const raw = await readFile(path.join(this.dataDir ?? "data", "manifest.json"), "utf-8");
     return parseManifest(JSON.parse(raw));
   }
 
@@ -256,6 +319,7 @@ export class PolicyDiffStore {
   async searchCircularsRanked(params: SearchCircularsParams = {}): Promise<RankedSearchResult[]> {
     const { records, bm25, supersededRefs } = await this.getCache();
     const entity = params.affected_entity?.trim().toLowerCase();
+    const domain = params.domain?.trim().toLowerCase();
     const limit = params.limit ?? 20;
 
     const filtered = records.filter((record) => {
@@ -265,6 +329,12 @@ export class PolicyDiffStore {
       if (
         entity &&
         !record.affected_entities.some((item) => item.toLowerCase().includes(entity))
+      ) {
+        return false;
+      }
+      if (
+        domain &&
+        !(record.domains ?? []).some((item) => item.toLowerCase().includes(domain))
       ) {
         return false;
       }
@@ -326,6 +396,7 @@ export class PolicyDiffStore {
   ): Promise<ComplianceChecklistResult> {
     const { records, supersededRefs } = await this.getCache();
     const entityNeedle = params.entity?.trim().toLowerCase();
+    const domainNeedle = params.domain?.trim().toLowerCase();
     const includeSuperseded = params.include_superseded ?? false;
     const limit = params.limit ?? 25;
 
@@ -338,6 +409,12 @@ export class PolicyDiffStore {
       if (
         entityNeedle &&
         !record.affected_entities.some((e) => e.toLowerCase().includes(entityNeedle))
+      ) {
+        continue;
+      }
+      if (
+        domainNeedle &&
+        !(record.domains ?? []).some((d) => d.toLowerCase().includes(domainNeedle))
       ) {
         continue;
       }

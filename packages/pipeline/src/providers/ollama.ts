@@ -56,6 +56,7 @@ export class OllamaProvider implements ExtractionProvider {
       '  "affected_entities": string[] (non-empty array, e.g. ["Scheduled Commercial Banks", "NBFCs"]),',
       '  "changes": [{ "clause": string, "previous_rule": string, "new_rule": string, "impact": string, "action_required"?: string }],',
       '  "numeric_changes"?: [{ "metric": string, "previous_value": string, "new_value": string, "unit": string, "section_ref"?: string, "effective_date"?: "YYYY-MM-DD" }],',
+      '  "domains"?: string[] (machine-readable tags like ["lending/nbfc", "kyc/v-cip", "gst/einvoice"]),',
       '  "notes"?: string',
       "}",
       "",

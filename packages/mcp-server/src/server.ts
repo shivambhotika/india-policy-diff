@@ -1,16 +1,16 @@
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/server";
 import { RegulatorSchema, renderRuleDiffMarkdown } from "@india-policy-diff/schema";
 import { z } from "zod";
-import { PolicyDiffStore } from "./store.js";
+import { PolicyDiffStore, type PolicyDiffStoreOptions } from "./store.js";
 
-export function createPolicyDiffServer(dataDir: string): {
+export function createPolicyDiffServer(dataDirOrOptions: string | PolicyDiffStoreOptions): {
   server: McpServer;
   store: PolicyDiffStore;
 } {
-  const store = new PolicyDiffStore(dataDir);
+  const store = new PolicyDiffStore(dataDirOrOptions);
   const server = new McpServer({
     name: "india-policy-diff",
-    version: "0.2.0",
+    version: "0.3.0",
   });
 
   // --- MCP Resources ---
@@ -105,6 +105,14 @@ export function createPolicyDiffServer(dataDir: string): {
           .string()
           .optional()
           .describe("Filter by affected entity substring (e.g. NBFC, Banks, Insurers, GST)"),
+        domain: z
+          .string()
+          .optional()
+          .describe("Filter by technical/compliance domain tag (e.g. lending/digital, gst/einvoice, sms/dlt, kyc/v-cip)"),
+        detail: z
+          .enum(["compact", "full"])
+          .optional()
+          .describe("Response verbosity for token budgeting (default: compact)"),
         from_date: z
           .string()
           .regex(/^\d{4}-\d{2}-\d{2}$/)
@@ -126,26 +134,33 @@ export function createPolicyDiffServer(dataDir: string): {
     },
     async (args) => {
       const ranked = await store.searchCircularsRanked(args);
-      const compact = ranked.map(({ diff, score, is_superseded }) => ({
-        id: diff.id,
-        resource_uri: `policy://diff/${diff.id}`,
-        regulator: diff.regulator,
-        circular_number: diff.circular_number,
-        title: diff.title,
-        date: diff.date,
-        effective_date: diff.effective_date,
-        what_changed: diff.what_changed,
-        affected_entities: diff.affected_entities,
-        ocr_confidence: diff.ocr_confidence,
-        is_superseded,
-        score,
-        source_url: diff.source_url,
-      }));
+      const isFull = args.detail === "full";
+      const results = ranked.map(({ diff, score, is_superseded }) =>
+        isFull
+          ? {
+              ...diff,
+              resource_uri: `policy://diff/${diff.id}`,
+              is_superseded,
+              score,
+            }
+          : {
+              id: diff.id,
+              resource_uri: `policy://diff/${diff.id}`,
+              regulator: diff.regulator,
+              circular_number: diff.circular_number,
+              title: diff.title,
+              effective_date: diff.effective_date,
+              what_changed: diff.what_changed,
+              domains: diff.domains ?? [],
+              is_superseded,
+              score,
+            },
+      );
       return {
         content: [
           {
             type: "text",
-            text: JSON.stringify({ count: compact.length, results: compact }, null, 2),
+            text: JSON.stringify({ count: results.length, results }, null, 2),
           },
         ],
       };
@@ -255,6 +270,14 @@ export function createPolicyDiffServer(dataDir: string): {
           .optional()
           .describe("Affected entity substring (e.g. NBFC, Banks, Stock Brokers, Insurers, GST)"),
         regulator: RegulatorSchema.optional().describe("Optional regulator filter"),
+        domain: z
+          .string()
+          .optional()
+          .describe("Optional domain tag filter (e.g. lending/digital, gst/einvoice, sms/dlt)"),
+        detail: z
+          .enum(["compact", "full"])
+          .optional()
+          .describe("Response verbosity for token budgeting (default: full)"),
         since_date: z
           .string()
           .regex(/^\d{4}-\d{2}-\d{2}$/)
@@ -275,8 +298,22 @@ export function createPolicyDiffServer(dataDir: string): {
     },
     async (args) => {
       const result = await store.getComplianceChecklist(args);
+      const payload =
+        args.detail === "compact"
+          ? {
+              active_obligations: result.active_obligations,
+              excluded_superseded_count: result.excluded_superseded_count,
+              items: result.items.map((item) => ({
+                id: item.id,
+                regulator: item.regulator,
+                circular_number: item.circular_number,
+                effective_date: item.effective_date,
+                actions: item.actions.map((a) => a.action_required),
+              })),
+            }
+          : result;
       return {
-        content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+        content: [{ type: "text", text: JSON.stringify(payload, null, 2) }],
       };
     },
   );
@@ -380,6 +417,37 @@ export function createPolicyDiffServer(dataDir: string): {
               "1. Call `check_rule_supersession` first to verify whether it is still active or superseded.",
               "2. Call `get_circular_diff` (with `include_markdown: true`) for the circular — and if superseded, also inspect the latest circular in the chain.",
               "3. Produce a structured table: Clause | Previous Rule | New Rule | Action Required | Provenance (`sha256` & `source_url`).",
+            ].join("\n"),
+          },
+        },
+      ],
+    }),
+  );
+
+  server.registerPrompt(
+    "check-codebase-compliance",
+    {
+      title: "Check Codebase Against Active Indian Regulation",
+      description:
+        "Scan a software product or PR stack (e.g. digital lending, V-CIP KYC, OTP SMS, GST e-invoicing) against active Indian regulatory requirements.",
+      argsSchema: {
+        stack_or_domain: z
+          .string()
+          .min(2)
+          .describe("Product domain or feature area (e.g. 'digital lending app + OTP SMS + KYC')"),
+      },
+    },
+    ({ stack_or_domain }) => ({
+      messages: [
+        {
+          role: "user" as const,
+          content: {
+            type: "text" as const,
+            text: [
+              `Review this codebase/feature area for Indian regulatory compliance: "${stack_or_domain}".`,
+              "1. Call `search_circulars` (with `detail: \"compact\"`) and `get_compliance_checklist` for relevant domain tags (`lending/digital`, `kyc/v-cip`, `sms/dlt`, `gst/einvoice`, `markets/t0`, `insurance/health`, `corporate/demat`, `tax/tds`).",
+              "2. Verify every cited circular with `verify_citation` so no superseded rules are flagged.",
+              "3. List concrete engineering action items (API integrations, data localization, UI disclosures, SLA timers) citing exact `circular_number`, `effective_date`, and `source_url`.",
             ].join("\n"),
           },
         },

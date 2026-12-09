@@ -59,6 +59,7 @@ export class OfflineExtractorProvider implements ExtractionProvider {
     const superseded = splitCsv(extractHeaderValue(text, "Superseded Circulars"));
     const amended = splitCsv(extractHeaderValue(text, "Amended Circulars"));
     const affectedEntities = splitCsv(extractHeaderValue(text, "Affected Entities"));
+    const domains = splitCsv(extractHeaderValue(text, "Domains")).map((d) => d.toLowerCase());
 
     // Parse optional lines: "Numeric Change: Metric | Old | New | Unit | Section"
     const numericChanges = [...text.matchAll(/^Numeric Change\s*:\s*(.+)$/gim)]
@@ -111,6 +112,7 @@ export class OfflineExtractorProvider implements ExtractionProvider {
         },
       ],
       ...(numericChanges.length > 0 ? { numeric_changes: numericChanges } : {}),
+      ...(domains.length > 0 ? { domains } : {}),
       ...(notes ? { notes } : {}),
     });
   }

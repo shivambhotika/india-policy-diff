@@ -5,6 +5,7 @@ Effective Date: 2025-04-01
 What Changed: Clarified implementation timelines for higher TDS exemption thresholds under Sections 194A, 194I, and 194J and standardized TRACES turnaround timelines for Form 13 lower deduction certificates.
 Superseded Circulars: CBDT Circular No. 08/2023
 Affected Entities: Corporate Tax Deductors, Chartered Accountants, Banks, Individual Assessees
+Domains: tax/tds, tax/direct, payroll/tds
 Clause: Sections 194A, 194I, 194J & Form 13 Processing
 Previous Rule: Legacy TDS thresholds and non-uniform AO processing windows applied to Form 13 applications across circles.
 New Rule: Revised Finance Act thresholds apply to credits/payments on or after 2025-04-01, and electronic Form 13 applications must be disposed of within 30 days on TRACES.

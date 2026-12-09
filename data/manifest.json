@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T18:13:30.838Z",
+  "updated_at": "2026-12-09T18:23:22.058Z",
   "entries": [
     {
       "id": "cbdt-2025-03-10-cbdt-circular-no-03-2025",
@@ -8,11 +8,11 @@
       "circular_number": "CBDT Circular No. 03/2025",
       "date": "2025-03-10",
       "source_url": "https://incometaxindia.gov.in/communications/circular/circular-03-2025.pdf",
-      "sha256": "6aac33fae870ca15efeecfaba2a623df022375e4fede7ae92953c5f947cbf761",
+      "sha256": "78622883f81560e0ea9c13617d9a8a5061ab4c7417e33b527c3327c5e19b6efd",
       "ocr_confidence": "high",
       "diff_json_path": "diffs/cbdt/cbdt-2025-03-10-cbdt-circular-no-03-2025.json",
       "diff_md_path": "diffs/cbdt/cbdt-2025-03-10-cbdt-circular-no-03-2025.md",
-      "processed_at": "2026-12-09T16:48:16.163Z"
+      "processed_at": "2026-12-09T18:23:22.053Z"
     },
     {
       "id": "rbi-2025-02-25-rbi-2025-26-42",
@@ -20,11 +20,11 @@
       "circular_number": "RBI/2025-26/42",
       "date": "2025-02-25",
       "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12792",
-      "sha256": "32e830f2d5b52eab5fc91b5ce9fcc2b4aa85437290a5034a785dc1dd9d4cb36e",
+      "sha256": "b7ca10adf99948cefe9e37cdcf8bb65e783e159b06a3898fac7322a4b7dc4f30",
       "ocr_confidence": "high",
       "diff_json_path": "diffs/rbi/rbi-2025-02-25-rbi-2025-26-42.json",
       "diff_md_path": "diffs/rbi/rbi-2025-02-25-rbi-2025-26-42.md",
-      "processed_at": "2026-12-09T18:13:30.838Z"
+      "processed_at": "2026-12-09T18:23:22.058Z"
     },
     {
       "id": "mca-2025-02-18-general-circular-no-04-2025",
@@ -32,11 +32,11 @@
       "circular_number": "General Circular No. 04/2025",
       "date": "2025-02-18",
       "source_url": "https://www.mca.gov.in/bin/dms/getdocument?mds=MCA_GC_04_2025.pdf",
-      "sha256": "6823b82c7ae8badd3531bb09936f9b6dbfe6e20e14dc31aa4db07e74e4f54e61",
+      "sha256": "4ac0e1f5b1c08b55b07f8db937d9b8e5319af9ea558d3728497cf0f404c2946d",
       "ocr_confidence": "high",
       "diff_json_path": "diffs/mca/mca-2025-02-18-general-circular-no-04-2025.json",
       "diff_md_path": "diffs/mca/mca-2025-02-18-general-circular-no-04-2025.md",
-      "processed_at": "2026-12-09T17:59:17.648Z"
+      "processed_at": "2026-12-09T18:23:22.055Z"
     },
     {
       "id": "irdai-2025-02-12-irdai-hlt-cir-misc-2025-11",
@@ -44,11 +44,11 @@
       "circular_number": "IRDAI/HLT/CIR/MISC/2025/11",
       "date": "2025-02-12",
       "source_url": "https://irdai.gov.in/documents/37343/0/Health_Cashless_TAT_2025.pdf",
-      "sha256": "63039b30c8e36bf6d6a1c4bb2725472c0927a8659f640f2b794b76be95839c3f",
+      "sha256": "0d86c82017b535fa319a15080d2b1840d39f2ba105ea0159216c9de120b94b35",
       "ocr_confidence": "high",
       "diff_json_path": "diffs/irdai/irdai-2025-02-12-irdai-hlt-cir-misc-2025-11.json",
       "diff_md_path": "diffs/irdai/irdai-2025-02-12-irdai-hlt-cir-misc-2025-11.md",
-      "processed_at": "2026-12-09T18:13:30.837Z"
+      "processed_at": "2026-12-09T18:23:22.055Z"
     },
     {
       "id": "trai-2025-02-05-f-no-rg-25-6-2025-qos",
@@ -56,11 +56,11 @@
       "circular_number": "F. No. RG-25/(6)/2025-QoS",
       "date": "2025-02-05",
       "source_url": "https://www.trai.gov.in/sites/default/files/2025-02/Direction_PE_TM_Traceability_2025.pdf",
-      "sha256": "7ed04731bf76300d8f37d0c839163dd02a07a12d662c1ff76503e5f3ab985b14",
+      "sha256": "325a0c24d22afc1868d0cf8f5d0fadef1a01f6db11da529bb421e82b3c1f2c2c",
       "ocr_confidence": "high",
       "diff_json_path": "diffs/trai/trai-2025-02-05-f-no-rg-25-6-2025-qos.json",
       "diff_md_path": "diffs/trai/trai-2025-02-05-f-no-rg-25-6-2025-qos.md",
-      "processed_at": "2026-12-09T17:59:17.653Z"
+      "processed_at": "2026-12-09T18:23:22.057Z"
     },
     {
       "id": "sebi-2025-01-31-sebi-ho-mrd-tpd-cir-p-2025-29",
@@ -68,11 +68,11 @@
       "circular_number": "SEBI/HO/MRD/TPD/CIR/P/2025/29",
       "date": "2025-01-31",
       "source_url": "https://www.sebi.gov.in/legal/circulars/jan-2025/optional-t0-settlement-expansion_91229.pdf",
-      "sha256": "9362c9cb6378e8f94e19515a16d6c631379823539bc8c3ac5c7c81b543d775d9",
+      "sha256": "3ec76fad51d1596cdd26239fa9687e2e218af241fd4f40af813c548ba4f9b40e",
       "ocr_confidence": "high",
       "diff_json_path": "diffs/sebi/sebi-2025-01-31-sebi-ho-mrd-tpd-cir-p-2025-29.json",
       "diff_md_path": "diffs/sebi/sebi-2025-01-31-sebi-ho-mrd-tpd-cir-p-2025-29.md",
-      "processed_at": "2026-12-09T18:13:30.835Z"
+      "processed_at": "2026-12-09T18:23:22.055Z"
     },
     {
       "id": "cbic-2025-01-24-circular-no-241-35-2025-gst",
@@ -80,11 +80,11 @@
       "circular_number": "Circular No. 241/35/2025-GST",
       "date": "2025-01-24",
       "source_url": "https://taxinformation.cbic.gov.in/view-pdf/1003241/ENG/Circulars/circular-241-35-2025-gst.pdf",
-      "sha256": "fcde61e2d2ceb7fd5accdcbdcbeb76f40a93cd41d52d07481be386c4b6baae59",
+      "sha256": "6a22b13edd67dfcf59f8183dd95e2c388ab1f9fdde3bfd0b20f08663d6c6509d",
       "ocr_confidence": "high",
       "diff_json_path": "diffs/cbic/cbic-2025-01-24-circular-no-241-35-2025-gst.json",
       "diff_md_path": "diffs/cbic/cbic-2025-01-24-circular-no-241-35-2025-gst.md",
-      "processed_at": "2026-12-09T17:59:17.652Z"
+      "processed_at": "2026-12-09T18:23:22.058Z"
     },
     {
       "id": "epfo-2025-01-16-epfo-wsu-2025-14",
@@ -92,11 +92,11 @@
       "circular_number": "EPFO/WSU/2025/14",
       "date": "2025-01-16",
       "source_url": "https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2024-2025/JD_Simplification_2025.pdf",
-      "sha256": "58835c657ced60b36d8cdf7aa6b5c57666157e63397edd4eb3ba024fdea494a4",
+      "sha256": "9a3e811c17f10a32fcb7f41c938f86150b045c1e628cccf7b556baed0e34c0d3",
       "ocr_confidence": "high",
       "diff_json_path": "diffs/epfo/epfo-2025-01-16-epfo-wsu-2025-14.json",
       "diff_md_path": "diffs/epfo/epfo-2025-01-16-epfo-wsu-2025-14.md",
-      "processed_at": "2026-12-09T16:48:16.159Z"
+      "processed_at": "2026-12-09T18:23:22.052Z"
     },
     {
       "id": "rbi-2024-04-15-rbi-2024-25-18",
@@ -104,11 +104,59 @@
       "circular_number": "RBI/2024-25/18",
       "date": "2024-04-15",
       "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12618",
-      "sha256": "90467fdd83303f2113f242ec705b24806d476b0d66da40a0561102ef840ea36c",
+      "sha256": "ee62ae971bf68a7efc52e01a82b152534de5827db91ec7a81636ca8bf4af095e",
       "ocr_confidence": "high",
       "diff_json_path": "diffs/rbi/rbi-2024-04-15-rbi-2024-25-18.json",
       "diff_md_path": "diffs/rbi/rbi-2024-04-15-rbi-2024-25-18.md",
-      "processed_at": "2026-12-09T18:13:30.835Z"
+      "processed_at": "2026-12-09T18:23:22.057Z"
+    },
+    {
+      "id": "rbi-2024-01-04-rbi-dbr-2015-16-18",
+      "regulator": "RBI",
+      "circular_number": "RBI/DBR/2015-16/18",
+      "date": "2024-01-04",
+      "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566",
+      "sha256": "26936ae5fcc5af8ee168bb28cb926792655e47cd4764633334ee8628d90eaf3b",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/rbi/rbi-2024-01-04-rbi-dbr-2015-16-18.json",
+      "diff_md_path": "diffs/rbi/rbi-2024-01-04-rbi-dbr-2015-16-18.md",
+      "processed_at": "2026-12-09T18:23:22.052Z"
+    },
+    {
+      "id": "sebi-2023-07-13-sebi-ho-cfd-cfd-pod-1-p-cir-2023-123",
+      "regulator": "SEBI",
+      "circular_number": "SEBI/HO/CFD/CFD-PoD-1/P/CIR/2023/123",
+      "date": "2023-07-13",
+      "source_url": "https://www.sebi.gov.in/legal/circulars/jul-2023/disclosure-of-material-events-or-information-by-listed-entities-under-regulations-30-and-30a-of-sebi-lodr-regulations-2015_73910.html",
+      "sha256": "08cd9d969317d1b4fe6f47817e985cd0f7812ad485ffbfc22045d882e9b18ecf",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/sebi/sebi-2023-07-13-sebi-ho-cfd-cfd-pod-1-p-cir-2023-123.json",
+      "diff_md_path": "diffs/sebi/sebi-2023-07-13-sebi-ho-cfd-cfd-pod-1-p-cir-2023-123.md",
+      "processed_at": "2026-12-09T18:23:22.053Z"
+    },
+    {
+      "id": "cbic-2023-05-10-notification-no-10-2023-central-tax",
+      "regulator": "CBIC",
+      "circular_number": "Notification No. 10/2023-Central Tax",
+      "date": "2023-05-10",
+      "source_url": "https://taxinformation.cbic.gov.in/view-pdf/1009732/ENG/Notifications/notfctn-10-central-tax-english-2023.pdf",
+      "sha256": "2fbbc4bf3a6212cb11d857bee6c2a6fe14e7b5bcb5dc609ae0d57ce71c0ff87f",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/cbic/cbic-2023-05-10-notification-no-10-2023-central-tax.json",
+      "diff_md_path": "diffs/cbic/cbic-2023-05-10-notification-no-10-2023-central-tax.md",
+      "processed_at": "2026-12-09T18:23:22.057Z"
+    },
+    {
+      "id": "rbi-2022-09-02-rbi-2022-23-111",
+      "regulator": "RBI",
+      "circular_number": "RBI/2022-23/111",
+      "date": "2022-09-02",
+      "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12382",
+      "sha256": "6fb44bebc6d09753a3add9d1ccd994f1183e4147e4a9123c8ee0cdec41a8d744",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/rbi/rbi-2022-09-02-rbi-2022-23-111.json",
+      "diff_md_path": "diffs/rbi/rbi-2022-09-02-rbi-2022-23-111.md",
+      "processed_at": "2026-12-09T18:23:22.055Z"
     }
   ]
 }

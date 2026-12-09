@@ -5,6 +5,7 @@ Effective Date: 2025-02-15
 What Changed: Directed all Telecom Service Providers to reject commercial and OTP SMS messages whose Principal Entity (PE) to Telemarketer (TM) delivery chain is not registered and cryptographically bound on DLT portals.
 Superseded Circulars: F. No. RG-25/(4)/2024-QoS
 Affected Entities: Telecom Service Providers (TSPs), Registered Telemarketers, Banks, FinTechs, E-Commerce Principal Entities
+Domains: sms/dlt, payments/otp, telecom/compliance
 Clause: Direction 4 - Mandatory DLT Chain Traceability Enforcement
 Previous Rule: Commercial SMS with incomplete PE-TM chain registrations were delivered with warning logs during the transition period.
 New Rule: Effective 2025-02-15, any commercial or OTP SMS without a verified end-to-end PE-TM chain hash on DLT must be blocked at the originating TSP gateway.

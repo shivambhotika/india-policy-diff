@@ -14,10 +14,10 @@
     "Microfinance Institutions (NBFC-MFIs)"
   ],
   "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12792",
-  "sha256": "32e830f2d5b52eab5fc91b5ce9fcc2b4aa85437290a5034a785dc1dd9d4cb36e",
+  "sha256": "b7ca10adf99948cefe9e37cdcf8bb65e783e159b06a3898fac7322a4b7dc4f30",
   "ocr_confidence": "high",
   "title": "Revised Risk Weights on Bank Exposures to NBFCs and Microfinance Loans",
-  "extracted_at": "2026-12-09T18:13:30.837Z",
+  "extracted_at": "2026-12-09T18:23:22.058Z",
   "extractor": "offline:deterministic",
   "changes": [
     {
@@ -45,6 +45,11 @@
       "section_ref": "Paragraph 4",
       "effective_date": "2025-04-01"
     }
+  ],
+  "domains": [
+    "lending/nbfc",
+    "lending/microfinance",
+    "banking/capital-adequacy"
   ],
   "notes": "Supersedes the NBFC exposure add-on introduced by RBI/2024-25/18."
 }

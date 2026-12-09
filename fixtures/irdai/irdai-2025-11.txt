@@ -5,6 +5,7 @@ Effective Date: 2025-03-01
 What Changed: Mandated health insurers to decide on cashless pre-authorization requests within 1 hour and final discharge authorization within 3 hours of receiving hospital discharge papers, with mandatory 100% cashless claim settlement readiness.
 Superseded Circulars: IRDAI/HLT/REG/CIR/2020/148
 Affected Entities: General Insurers, Standalone Health Insurers (SAHI), Third Party Administrators (TPAs), Empanelled Hospitals
+Domains: insurance/health, health/nhcx, insurance/claims
 Clause: Chapter II - Cashless Authorization Service Level Timelines
 Previous Rule: Insurers had up to 6 hours for discharge authorization and non-uniform pre-authorization SLAs across TPAs.
 New Rule: Insurers must approve or query pre-authorization within 1 hour and final discharge within 3 hours; any additional hospital charges due to insurer delay must be borne by the insurer.

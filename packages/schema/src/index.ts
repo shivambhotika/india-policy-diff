@@ -78,6 +78,8 @@ export const RuleDiffSchema = CircularRecordSchema.extend({
   amended_circulars: z.array(z.string().min(1)).optional(),
   /** Structured numeric thresholds, limits, rates, or timelines changed by this circular. */
   numeric_changes: z.array(NumericChangeSchema).optional(),
+  /** Machine-readable technical/compliance domains (e.g. "lending/nbfc", "gst/einvoice", "sms/dlt"). */
+  domains: z.array(z.string().min(2)).optional(),
   notes: z.string().optional(),
 });
 
@@ -188,6 +190,9 @@ export function renderRuleDiffMarkdown(diff: RuleDiff): string {
     `| **OCR Confidence** | \`${diff.ocr_confidence}\` |`,
     `| **SHA-256** | \`${diff.sha256}\` |`,
     `| **Source URL** | ${diff.source_url} |`,
+    ...(diff.domains && diff.domains.length > 0
+      ? [`| **Domains** | ${diff.domains.map((d) => `\`${d}\``).join(", ")} |`]
+      : []),
     "",
     "## What Changed",
     "",

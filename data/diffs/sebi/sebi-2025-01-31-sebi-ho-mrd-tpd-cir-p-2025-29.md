@@ -8,8 +8,9 @@
 | **Date** | 2025-01-31 |
 | **Effective Date** | 2025-03-01 |
 | **OCR Confidence** | `high` |
-| **SHA-256** | `9362c9cb6378e8f94e19515a16d6c631379823539bc8c3ac5c7c81b543d775d9` |
+| **SHA-256** | `3ec76fad51d1596cdd26239fa9687e2e218af241fd4f40af813c548ba4f9b40e` |
 | **Source URL** | https://www.sebi.gov.in/legal/circulars/jan-2025/optional-t0-settlement-expansion_91229.pdf |
+| **Domains** | `markets/t0`, `markets/equity-settlement` |
 
 ## What Changed
 

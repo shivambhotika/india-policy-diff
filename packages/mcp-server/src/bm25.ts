@@ -108,6 +108,7 @@ export class Bm25Index {
       const tokens = [
         ...repeatTokens(diff.circular_number, 4),
         ...repeatTokens(diff.title, 3),
+        ...repeatTokens((diff.domains ?? []).join(" "), 3),
         ...repeatTokens(diff.affected_entities.join(" "), 2),
         ...repeatTokens(diff.what_changed, 2),
         ...repeatTokens(diff.regulator, 2),

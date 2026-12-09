@@ -15,10 +15,10 @@
     "Individual Assessees"
   ],
   "source_url": "https://incometaxindia.gov.in/communications/circular/circular-03-2025.pdf",
-  "sha256": "6aac33fae870ca15efeecfaba2a623df022375e4fede7ae92953c5f947cbf761",
+  "sha256": "78622883f81560e0ea9c13617d9a8a5061ab4c7417e33b527c3327c5e19b6efd",
   "ocr_confidence": "high",
   "title": "Guidance on Revised TDS Thresholds and Lower Deduction Certificate Processing",
-  "extracted_at": "2026-12-09T16:48:16.163Z",
+  "extracted_at": "2026-12-09T18:23:22.050Z",
   "extractor": "offline:deterministic",
   "changes": [
     {
@@ -28,5 +28,10 @@
       "impact": "Reduces excess tax withholding for small vendors and senior citizens while giving deductors predictable compliance timelines.",
       "action_required": "Reconfigure ERP/payroll TDS master tables prior to FY 2025-26 payment runs."
     }
+  ],
+  "domains": [
+    "tax/tds",
+    "tax/direct",
+    "payroll/tds"
   ]
 }

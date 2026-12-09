@@ -1,0 +1,15 @@
+Circular Number: RBI/2022-23/111
+Title: Guidelines on Digital Lending (Direct Disbursal, KFS, Cooling-Off Period & Data Privacy)
+Date: 2022-09-02
+Effective Date: 2022-12-01
+What Changed: Mandated that all digital loan disbursals and repayments must flow directly between the Regulated Entity's bank account and the borrower without any Lending Service Provider (LSP) pass-through pool account, required an upfront Key Fact Statement (KFS) with APR, enforced a cooling-off period, and banned mobile app scraping of contacts/call logs/media.
+Superseded Circulars: None
+Affected Entities: Scheduled Commercial Banks, Non-Banking Financial Companies (NBFCs), Lending Service Providers (LSPs), Digital Lending Apps (DLAs)
+Domains: lending/digital, lending/nbfc, privacy/data, payments/disbursal
+Clause: Annex I - Direct Fund Flow, KFS, Cooling-Off & Data Localization
+Previous Rule: Fintech LSPs frequently routed loan disbursals/repayments through nodal/pool accounts and collected broad mobile device permissions without standardized APR disclosure.
+New Rule: Direct bank-to-borrower fund flow is mandatory, KFS must disclose all-in APR upfront, borrowers get a board-approved cooling-off period (minimum 3 days for loans >= 7 days), and DLAs may only access camera/microphone/location with one-time explicit consent and store all data in India.
+Impact: Fundamentally reshaped Indian fintech lending architecture, mobile app permissions, and LSP-RE commercial agreements.
+Action Required: Remove LSP pool accounts, implement standardized KFS/APR generation, enforce Indian data localization, and strip contact/gallery/call-log permissions from Digital Lending Apps.
+Numeric Change: Minimum Cooling-Off Period (Loans >= 7 days) | None | 3 | days | Paragraph 8
+Numeric Change: Direct RE-to-Borrower Disbursal Flow | Optional | 100 | % | Paragraph 3

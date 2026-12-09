@@ -70,11 +70,11 @@ describe("@india-policy-diff/pipeline", () => {
     });
 
     expect(firstRun.errors).toEqual([]);
-    expect(firstRun.processed).toBe(9);
+    expect(firstRun.processed).toBe(13);
     expect(firstRun.skippedDuplicates).toBe(0);
 
     const manifest = await loadManifest(path.join(tempDataDir, "manifest.json"));
-    expect(manifest.entries).toHaveLength(9);
+    expect(manifest.entries).toHaveLength(13);
     expect(new Set(manifest.entries.map((e) => e.regulator))).toEqual(
       new Set(["RBI", "EPFO", "CBDT", "SEBI", "IRDAI", "MCA", "CBIC", "TRAI"]),
     );
@@ -89,7 +89,7 @@ describe("@india-policy-diff/pipeline", () => {
 
     expect(secondRun.errors).toEqual([]);
     expect(secondRun.processed).toBe(0);
-    expect(secondRun.skippedDuplicates).toBe(9);
+    expect(secondRun.skippedDuplicates).toBe(13);
 
     // Ensure no temp artifacts leaked
     expect(await readdir(isolatedTmp)).toEqual([]);
@@ -296,8 +296,17 @@ describe("@india-policy-diff/pipeline", () => {
     const site = await buildStaticSite(tempDataDir, tempSiteDir);
     expect(site.totalDiffs).toBe(1);
     const feedXml = await readFile(path.join(tempSiteDir, "feed.xml"), "utf-8");
-    expect(feedXml).toContain("<rss version=\"2.0\">");
+    expect(feedXml).toContain('<rss version="2.0">');
     expect(feedXml).toContain("CBDT");
+    const sectorFeed = await readFile(path.join(tempSiteDir, "feeds/gst-tax.xml"), "utf-8");
+    expect(sectorFeed).toContain("CBDT");
+    const llmsTxt = await readFile(path.join(tempSiteDir, "llms.txt"), "utf-8");
+    expect(llmsTxt).toContain("# india-policy-diff");
+    expect(llmsTxt).toContain("CBDT Circular No. 03/2025");
+    const llmsFull = await readFile(path.join(tempSiteDir, "llms-full.txt"), "utf-8");
+    expect(llmsFull).toContain("STATUS: ACTIVE");
+    const explorerHtml = await readFile(path.join(tempSiteDir, "index.html"), "utf-8");
+    expect(explorerHtml).toContain("Copy Citation");
     const latestJson = JSON.parse(
       await readFile(path.join(tempSiteDir, "api/v1/latest.json"), "utf-8"),
     );

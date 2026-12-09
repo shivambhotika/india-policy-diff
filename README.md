@@ -41,9 +41,13 @@ pnpm test
   ```bash
   pnpm ingest-url -- --regulator=cbdt --url=https://incometaxindia.gov.in/.../circular.pdf --file=/tmp/circular.pdf
   ```
-- **Build public static JSON API + RSS feed (`dist-site/`, deployed via GitHub Pages):**
+- **Build public static Web Explorer + JSON API + Sector RSS + `llms.txt` (`dist-site/`, deployed via GitHub Pages):**
   ```bash
   pnpm build:site
+  ```
+- **Zero-clone remote MCP mode (reads from GitHub Pages static API instead of a local clone):**
+  ```bash
+  REMOTE_API_URL=https://shivambhotika.github.io/india-policy-diff pnpm mcp
   ```
 - **Validate all `data/` records & `manifest.json` integrity:**
   ```bash
@@ -110,7 +114,8 @@ Example MCP client configuration (`stdio`):
 
 ### Available MCP Resources & Prompts
 - **Resources:** `policy://manifest` (`application/json`) and `policy://diff/{id}` (`text/markdown`, dynamically listed).
-- **Prompts:** `weekly-compliance-brief` and `audit-circular-impact`.
+- **Prompts:** `weekly-compliance-brief`, `audit-circular-impact`, and `check-codebase-compliance`.
+- **Token Budgeting & Domains:** Pass `detail: "compact"` (or `"full"`) and `domain: "lending/digital"` / `"gst/einvoice"` / `"sms/dlt"` on `search_circulars` and `get_compliance_checklist`.
 - **Fast Startup:** After `pnpm build`, `pnpm mcp` launches pre-built `node dist/index.js` directly (~40ms cold start) instead of `tsx`.
 
 ## Contributing

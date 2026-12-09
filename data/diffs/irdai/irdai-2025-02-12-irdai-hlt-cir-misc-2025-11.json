@@ -15,10 +15,10 @@
     "Empanelled Hospitals"
   ],
   "source_url": "https://irdai.gov.in/documents/37343/0/Health_Cashless_TAT_2025.pdf",
-  "sha256": "63039b30c8e36bf6d6a1c4bb2725472c0927a8659f640f2b794b76be95839c3f",
+  "sha256": "0d86c82017b535fa319a15080d2b1840d39f2ba105ea0159216c9de120b94b35",
   "ocr_confidence": "high",
   "title": "Master Circular on Health Insurance Cashless Claim Turnaround Timelines",
-  "extracted_at": "2026-12-09T18:13:30.836Z",
+  "extracted_at": "2026-12-09T18:23:22.055Z",
   "extractor": "offline:deterministic",
   "changes": [
     {
@@ -46,5 +46,10 @@
       "section_ref": "Chapter II",
       "effective_date": "2025-03-01"
     }
+  ],
+  "domains": [
+    "insurance/health",
+    "health/nhcx",
+    "insurance/claims"
   ]
 }

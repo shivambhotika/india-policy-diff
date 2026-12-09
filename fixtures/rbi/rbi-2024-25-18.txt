@@ -5,6 +5,7 @@ Effective Date: 2024-05-01
 What Changed: Increased risk weights by 25 percentage points on unsecured consumer credit exposures of commercial banks and NBFCs, and raised bank exposures to higher-rated NBFCs by 25 percentage points where the external rating risk weight was below 100 percent.
 Superseded Circulars: RBI/2023-24/85
 Affected Entities: Scheduled Commercial Banks, Non-Banking Financial Companies (NBFCs), Small Finance Banks
+Domains: lending/nbfc, lending/consumer-credit, banking/capital-adequacy
 Clause: Capital Adequacy Risk Weights (Consumer Credit & NBFC Exposures)
 Previous Rule: Unsecured consumer credit carried 100% risk weight; bank exposures to AAA/AA/A rated NBFCs followed external rating risk weights below 100%.
 New Rule: Unsecured consumer credit carries 125% risk weight; bank exposures to NBFCs with external rating risk weight below 100% attract an additional 25 percentage points.

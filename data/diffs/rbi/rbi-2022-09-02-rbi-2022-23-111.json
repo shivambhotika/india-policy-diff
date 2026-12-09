@@ -1,0 +1,54 @@
+{
+  "id": "rbi-2022-09-02-rbi-2022-23-111",
+  "regulator": "RBI",
+  "circular_number": "RBI/2022-23/111",
+  "date": "2022-09-02",
+  "effective_date": "2022-12-01",
+  "what_changed": "Mandated that all digital loan disbursals and repayments must flow directly between the Regulated Entity's bank account and the borrower without any Lending Service Provider (LSP) pass-through pool account, required an upfront Key Fact Statement (KFS) with APR, enforced a cooling-off period, and banned mobile app scraping of contacts/call logs/media.",
+  "superseded_circulars": [],
+  "affected_entities": [
+    "Scheduled Commercial Banks",
+    "Non-Banking Financial Companies (NBFCs)",
+    "Lending Service Providers (LSPs)",
+    "Digital Lending Apps (DLAs)"
+  ],
+  "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12382",
+  "sha256": "6fb44bebc6d09753a3add9d1ccd994f1183e4147e4a9123c8ee0cdec41a8d744",
+  "ocr_confidence": "high",
+  "title": "Guidelines on Digital Lending (Direct Disbursal, KFS, Cooling-Off Period & Data Privacy)",
+  "extracted_at": "2026-12-09T18:23:22.055Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Annex I - Direct Fund Flow, KFS, Cooling-Off & Data Localization",
+      "previous_rule": "Fintech LSPs frequently routed loan disbursals/repayments through nodal/pool accounts and collected broad mobile device permissions without standardized APR disclosure.",
+      "new_rule": "Direct bank-to-borrower fund flow is mandatory, KFS must disclose all-in APR upfront, borrowers get a board-approved cooling-off period (minimum 3 days for loans >= 7 days), and DLAs may only access camera/microphone/location with one-time explicit consent and store all data in India.",
+      "impact": "Fundamentally reshaped Indian fintech lending architecture, mobile app permissions, and LSP-RE commercial agreements.",
+      "action_required": "Remove LSP pool accounts, implement standardized KFS/APR generation, enforce Indian data localization, and strip contact/gallery/call-log permissions from Digital Lending Apps."
+    }
+  ],
+  "numeric_changes": [
+    {
+      "metric": "Minimum Cooling-Off Period (Loans >= 7 days)",
+      "previous_value": "None",
+      "new_value": "3",
+      "unit": "days",
+      "section_ref": "Paragraph 8",
+      "effective_date": "2022-12-01"
+    },
+    {
+      "metric": "Direct RE-to-Borrower Disbursal Flow",
+      "previous_value": "Optional",
+      "new_value": "100",
+      "unit": "%",
+      "section_ref": "Paragraph 3",
+      "effective_date": "2022-12-01"
+    }
+  ],
+  "domains": [
+    "lending/digital",
+    "lending/nbfc",
+    "privacy/data",
+    "payments/disbursal"
+  ]
+}

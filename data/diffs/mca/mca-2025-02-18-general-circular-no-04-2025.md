@@ -8,8 +8,9 @@
 | **Date** | 2025-02-18 |
 | **Effective Date** | 2025-06-30 |
 | **OCR Confidence** | `high` |
-| **SHA-256** | `6823b82c7ae8badd3531bb09936f9b6dbfe6e20e14dc31aa4db07e74e4f54e61` |
+| **SHA-256** | `4ac0e1f5b1c08b55b07f8db937d9b8e5319af9ea558d3728497cf0f404c2946d` |
 | **Source URL** | https://www.mca.gov.in/bin/dms/getdocument?mds=MCA_GC_04_2025.pdf |
+| **Domains** | `corporate/demat`, `demat/isin`, `startups/cap-table` |
 
 ## What Changed
 

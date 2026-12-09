@@ -5,6 +5,7 @@ Effective Date: 2025-01-16
 What Changed: Allowed Aadhaar-validated UAN holders to self-correct basic profile parameters online without employer or EPFO field-office approval, reducing Joint Declaration processing bottlenecks.
 Superseded Circulars: EPFO/WSU/2024/03
 Affected Entities: EPF Subscribers, Covered Employers, Payroll & HR Compliance Teams
+Domains: payroll/epf, kyc/aadhaar, hr/onboarding
 Clause: Section 2 - Member Profile Correction & Joint Declaration
 Previous Rule: Every correction to member name, date of birth, or parent details required a Joint Declaration verified by both the employer and the jurisdictional EPFO office.
 New Rule: Members with Aadhaar-validated UANs issued on or after 2017-10-01 can update core KYC fields online directly without uploading supporting documents or awaiting employer approval.

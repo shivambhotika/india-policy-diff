@@ -1,0 +1,47 @@
+{
+  "id": "cbic-2023-05-10-notification-no-10-2023-central-tax",
+  "regulator": "CBIC",
+  "circular_number": "Notification No. 10/2023-Central Tax",
+  "date": "2023-05-10",
+  "effective_date": "2023-08-01",
+  "what_changed": "Lowered the mandatory B2B GST e-Invoicing (IRN generation via IRP) aggregate annual turnover threshold from INR 10 Crore to INR 5 Crore in any preceding financial year from FY 2017-18 onwards.",
+  "superseded_circulars": [],
+  "affected_entities": [
+    "GST Registered Taxpayers (AATO >= 5 Crore)",
+    "B2B Startups",
+    "ERP & Billing Software Vendors",
+    "Chartered Accountants"
+  ],
+  "source_url": "https://taxinformation.cbic.gov.in/view-pdf/1009732/ENG/Notifications/notfctn-10-central-tax-english-2023.pdf",
+  "sha256": "2fbbc4bf3a6212cb11d857bee6c2a6fe14e7b5bcb5dc609ae0d57ce71c0ff87f",
+  "ocr_confidence": "high",
+  "title": "Reduction of Mandatory GST E-Invoicing Aggregate Annual Turnover Threshold to INR 5 Crore",
+  "extracted_at": "2026-12-09T18:23:22.057Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Rule 48(4) CGST Rules - E-Invoicing Applicability Threshold",
+      "previous_rule": "Mandatory B2B e-Invoicing applied to registered persons with aggregate annual turnover exceeding INR 10 Crore.",
+      "new_rule": "Effective 2023-08-01, every GST-registered business whose aggregate turnover exceeded INR 5 Crore in any financial year since 2017-18 must generate an IRN and QR code on the Invoice Registration Portal (IRP) for all B2B and export invoices.",
+      "impact": "Expanded mandatory real-time GST invoice reporting to hundreds of thousands of mid-sized businesses and B2B startups; invoices without IRN are invalid for buyer ITC.",
+      "action_required": "Integrate ERP/invoicing systems with an approved GST IRP (NIC/GSP) to generate IRN and signed QR codes on all B2B invoices."
+    }
+  ],
+  "amended_circulars": [
+    "Notification No. 13/2020-Central Tax"
+  ],
+  "numeric_changes": [
+    {
+      "metric": "Mandatory GST E-Invoicing Turnover Threshold",
+      "previous_value": "10",
+      "new_value": "5",
+      "unit": "INR Crore",
+      "section_ref": "Rule 48(4)",
+      "effective_date": "2023-08-01"
+    }
+  ],
+  "domains": [
+    "gst/einvoice",
+    "tax/indirect"
+  ]
+}
