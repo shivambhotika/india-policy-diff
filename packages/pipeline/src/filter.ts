@@ -17,7 +17,7 @@ const NOISE_PATTERNS: Array<{ reason: string; regex: RegExp }> = [
   },
   {
     reason: "individual_adjudication_order",
-    regex: /\b(appeal no\.|adjudication order|settlement order in the matter of|recovery certificate|confirmatory order in the matter of|in the matter of m\/s)\b/i,
+    regex: /\b(appeal\s+no\.?\s*\d+|adjudication order|settlement order in the matter of|recovery certificate|confirmatory order in the matter of|in the matter of m\/s)\b/i,
   },
   {
     reason: "routine_market_data",

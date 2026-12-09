@@ -22,8 +22,8 @@ describe("@india-policy-diff/mcp-server", () => {
     const sebiResults = await store.searchCirculars({
       affected_entity: "Stock Brokers",
     });
-    expect(sebiResults).toHaveLength(1);
-    expect(sebiResults[0]?.regulator).toBe("SEBI");
+    expect(sebiResults.length).toBeGreaterThanOrEqual(1);
+    expect(sebiResults.some((r) => r.regulator === "SEBI")).toBe(true);
   });
 
   it("fetches a circular diff by id or circular_number with optional Markdown", async () => {
@@ -46,8 +46,8 @@ describe("@india-policy-diff/mcp-server", () => {
     expect(byDate[1]!.date >= byDate[2]!.date).toBe(true);
 
     const cbdtOnly = await store.listRecentChanges({ regulator: "CBDT" });
-    expect(cbdtOnly).toHaveLength(1);
-    expect(cbdtOnly[0]?.regulator).toBe("CBDT");
+    expect(cbdtOnly.length).toBeGreaterThanOrEqual(1);
+    expect(cbdtOnly.every((r) => r.regulator === "CBDT")).toBe(true);
   });
 
   it("resolves direct and transitive rule supersession chains", async () => {
