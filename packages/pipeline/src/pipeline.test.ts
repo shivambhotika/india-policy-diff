@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFile } from "node:fs/promises";
 import { buildStaticSite } from "./build-site.js";
+import { classifyCircularSignal } from "./filter.js";
 import { ingestSingleCircular } from "./ingest-url.js";
 import { loadManifest } from "./manifest.js";
 import {
@@ -70,11 +71,11 @@ describe("@india-policy-diff/pipeline", () => {
     });
 
     expect(firstRun.errors).toEqual([]);
-    expect(firstRun.processed).toBe(13);
+    expect(firstRun.processed).toBe(27);
     expect(firstRun.skippedDuplicates).toBe(0);
 
     const manifest = await loadManifest(path.join(tempDataDir, "manifest.json"));
-    expect(manifest.entries).toHaveLength(13);
+    expect(manifest.entries).toHaveLength(27);
     expect(new Set(manifest.entries.map((e) => e.regulator))).toEqual(
       new Set(["RBI", "EPFO", "CBDT", "SEBI", "IRDAI", "MCA", "CBIC", "TRAI"]),
     );
@@ -89,7 +90,7 @@ describe("@india-policy-diff/pipeline", () => {
 
     expect(secondRun.errors).toEqual([]);
     expect(secondRun.processed).toBe(0);
-    expect(secondRun.skippedDuplicates).toBe(13);
+    expect(secondRun.skippedDuplicates).toBe(27);
 
     // Ensure no temp artifacts leaked
     expect(await readdir(isolatedTmp)).toEqual([]);
@@ -313,5 +314,31 @@ describe("@india-policy-diff/pipeline", () => {
       await readFile(path.join(tempSiteDir, "api/v1/latest.json"), "utf-8"),
     );
     expect(latestJson.count).toBe(1);
+  });
+
+  it("filters routine auctions, internal transfers, and individual appeals before LLM extraction", () => {
+    expect(
+      classifyCircularSignal({
+        title: "Auction of State Government Securities — Cut-off Yield",
+        circularNumber: "RBI/2026-27/101",
+        sourceUrl: "https://www.rbi.org.in/auction",
+      }).keep,
+    ).toBe(false);
+
+    expect(
+      classifyCircularSignal({
+        title: "Appeal No. 7176 of 2026 filed by Amit Jain",
+        circularNumber: "SEBI-7176",
+        sourceUrl: "https://www.sebi.gov.in/appeal",
+      }).keep,
+    ).toBe(false);
+
+    expect(
+      classifyCircularSignal({
+        title: "Guidelines on Default Loss Guarantee (DLG) in Digital Lending",
+        circularNumber: "RBI/2023-24/41",
+        sourceUrl: "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12514",
+      }).keep,
+    ).toBe(true);
   });
 });

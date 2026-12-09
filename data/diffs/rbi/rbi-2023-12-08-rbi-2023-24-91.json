@@ -1,0 +1,51 @@
+{
+  "id": "rbi-2023-12-08-rbi-2023-24-91",
+  "regulator": "RBI",
+  "circular_number": "RBI/2023-24/91",
+  "date": "2023-12-08",
+  "effective_date": "2023-12-08",
+  "what_changed": "Raised the recurring e-Mandate / UPI AutoPay per-transaction limit without Additional Factor Authentication (OTP/PIN) from INR 15,000 to INR 1,00,000 for mutual fund subscriptions, insurance premium payments, and credit card bill repayments.",
+  "superseded_circulars": [],
+  "affected_entities": [
+    "Scheduled Commercial Banks",
+    "UPI Apps",
+    "Payment Aggregators",
+    "Mutual Fund Platforms",
+    "Insurers",
+    "Credit Card Issuers"
+  ],
+  "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12569",
+  "sha256": "30954ec1352d5b33053c269d37ed0bd3b3e5864971a52fbf1639878d3cef5587",
+  "ocr_confidence": "high",
+  "title": "Enhancement of e-Mandate / UPI AutoPay Limit Without Additional Factor Authentication (AFA) to INR 1 Lakh",
+  "extracted_at": "2026-12-09T19:00:33.579Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Paragraph 2 - Recurring e-Mandate AFA Exemption Threshold",
+      "previous_rule": "Recurring e-Mandates and UPI AutoPay debits without OTP/AFA were capped at INR 15,000 per transaction across all categories.",
+      "new_rule": "Per-transaction AFA-free recurring mandate limit is increased to INR 1,00,000 for Mutual Fund SIPs, Insurance premiums, and Credit Card bill payments (other categories remain at INR 15,000), while retaining mandatory 24-hour pre-debit notifications.",
+      "impact": "Enables high-value SIPs, insurance renewals, and credit card auto-pay without OTP drop-offs.",
+      "action_required": "Update UPI AutoPay / e-Mandate checkout limits to INR 1,00,000 for eligible MCC codes and keep 24-hour pre-debit alerts active."
+    }
+  ],
+  "amended_circulars": [
+    "RBI/2022-23/73"
+  ],
+  "numeric_changes": [
+    {
+      "metric": "e-Mandate / UPI AutoPay AFA-Free Limit (MF/Insurance/CC)",
+      "previous_value": "15000",
+      "new_value": "100000",
+      "unit": "INR",
+      "section_ref": "Paragraph 2",
+      "effective_date": "2023-12-08"
+    }
+  ],
+  "domains": [
+    "payments/upi",
+    "payments/emandate",
+    "markets/mutual-funds",
+    "insurance/payments"
+  ]
+}

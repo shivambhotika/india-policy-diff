@@ -44,7 +44,7 @@ export class OllamaProvider implements ExtractionProvider {
     const truncatedText = input.rawText.slice(0, 6_000);
     return [
       "You are a strict Indian regulatory compliance parser.",
-      "Extract a single JSON object matching this exact schema (no markdown fences, no commentary):",
+      "Extract a single concise JSON object matching this exact schema (no markdown fences, no commentary, max 2 sentences per string field):",
       "{",
       '  "title": string,',
       '  "circular_number": string,',
@@ -108,7 +108,7 @@ export class OllamaProvider implements ExtractionProvider {
           options: {
             temperature: 0,
             num_ctx: 4096,
-            num_predict: 900,
+            num_predict: 1400,
           },
         }),
       });

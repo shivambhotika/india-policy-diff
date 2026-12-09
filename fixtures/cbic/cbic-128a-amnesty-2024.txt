@@ -1,0 +1,14 @@
+Circular Number: Circular No. 238/32/2024-GST
+Title: GST Amnesty Scheme under Section 128A for Interest and Penalty Waiver (FY 2017-18 to 2019-20)
+Date: 2024-10-15
+Effective Date: 2024-11-01
+What Changed: Operationalized the Section 128A GST Amnesty Scheme waiving 100% of interest and penalty on non-fraud Section 73 tax demands for FY 2017-18, 2018-19, and 2019-20 if full principal tax is paid by 2025-03-31 and Form GST SPL-01/SPL-02 is filed by 2025-06-30.
+Superseded Circulars: None
+Affected Entities: GST Registered Taxpayers with FY18-20 Notices, Chartered Accountants, Indirect Tax Litigators
+Domains: gst/amnesty, gst/litigation, tax/indirect
+Clause: Section 128A & Rule 164 - Interest & Penalty Waiver Scheme
+Previous Rule: Taxpayers facing non-fraud Section 73 GST demand orders for FY 2017-18 to 2019-20 owed full 18% p.a. interest and 10% penalty in addition to principal tax.
+New Rule: Paying 100% of principal tax demand by 2025-03-31 and withdrawing pending appeals waives 100% of associated interest and penalty upon filing SPL-01/SPL-02.
+Impact: Major litigation closure opportunity for Indian businesses with legacy FY18–20 GST mismatch demands.
+Action Required: Audit all pending Section 73 notices/orders for FY 2017-18 to 2019-20 and file Form GST SPL-01/SPL-02 before the statutory cut-off.
+Numeric Change: Interest & Penalty Waiver under Sec 128A | 0 | 100 | % | Section 128A

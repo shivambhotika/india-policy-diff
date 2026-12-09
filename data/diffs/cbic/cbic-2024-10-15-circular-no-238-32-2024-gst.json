@@ -1,0 +1,44 @@
+{
+  "id": "cbic-2024-10-15-circular-no-238-32-2024-gst",
+  "regulator": "CBIC",
+  "circular_number": "Circular No. 238/32/2024-GST",
+  "date": "2024-10-15",
+  "effective_date": "2024-11-01",
+  "what_changed": "Operationalized the Section 128A GST Amnesty Scheme waiving 100% of interest and penalty on non-fraud Section 73 tax demands for FY 2017-18, 2018-19, and 2019-20 if full principal tax is paid by 2025-03-31 and Form GST SPL-01/SPL-02 is filed by 2025-06-30.",
+  "superseded_circulars": [],
+  "affected_entities": [
+    "GST Registered Taxpayers with FY18-20 Notices",
+    "Chartered Accountants",
+    "Indirect Tax Litigators"
+  ],
+  "source_url": "https://taxinformation.cbic.gov.in/view-pdf/1003238/ENG/Circulars/circular-238-32-2024-gst.pdf",
+  "sha256": "5fa02aece4af2d9bf792338fe3123dcb584b200c699c7e3fc35ec0ffc62b2e74",
+  "ocr_confidence": "high",
+  "title": "GST Amnesty Scheme under Section 128A for Interest and Penalty Waiver (FY 2017-18 to 2019-20)",
+  "extracted_at": "2026-12-09T19:00:33.579Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Section 128A & Rule 164 - Interest & Penalty Waiver Scheme",
+      "previous_rule": "Taxpayers facing non-fraud Section 73 GST demand orders for FY 2017-18 to 2019-20 owed full 18% p.a. interest and 10% penalty in addition to principal tax.",
+      "new_rule": "Paying 100% of principal tax demand by 2025-03-31 and withdrawing pending appeals waives 100% of associated interest and penalty upon filing SPL-01/SPL-02.",
+      "impact": "Major litigation closure opportunity for Indian businesses with legacy FY18–20 GST mismatch demands.",
+      "action_required": "Audit all pending Section 73 notices/orders for FY 2017-18 to 2019-20 and file Form GST SPL-01/SPL-02 before the statutory cut-off."
+    }
+  ],
+  "numeric_changes": [
+    {
+      "metric": "Interest & Penalty Waiver under Sec 128A",
+      "previous_value": "0",
+      "new_value": "100",
+      "unit": "%",
+      "section_ref": "Section 128A",
+      "effective_date": "2024-11-01"
+    }
+  ],
+  "domains": [
+    "gst/amnesty",
+    "gst/litigation",
+    "tax/indirect"
+  ]
+}

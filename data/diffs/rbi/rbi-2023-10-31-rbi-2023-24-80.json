@@ -1,0 +1,54 @@
+{
+  "id": "rbi-2023-10-31-rbi-2023-24-80",
+  "regulator": "RBI",
+  "circular_number": "RBI/2023-24/80",
+  "date": "2023-10-31",
+  "effective_date": "2023-10-31",
+  "what_changed": "Brought Cross-Border Payment Aggregators (PA-CBs) facilitating import/export online payments directly under RBI authorization with INR 15 Crore minimum net worth at application (INR 25 Crore by Year 3), per-transaction cap of INR 25 lakh, and mandatory FIU-IND registration.",
+  "superseded_circulars": [
+    "RBI/2015-16/247"
+  ],
+  "affected_entities": [
+    "Cross-Border Payment Aggregators (PA-CB)",
+    "Authorised Dealer Banks",
+    "SaaS & Export/Import Merchants"
+  ],
+  "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12553",
+  "sha256": "b15d195bdd2db9a2929b9cd5c12123513cd676f237660852f22894a20e7dc6da",
+  "ocr_confidence": "high",
+  "title": "Regulation of Payment Aggregators — Cross Border (PA-CB) Framework",
+  "extracted_at": "2026-12-09T19:00:33.577Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Annex - Net Worth, Per-Transaction Cap & Escrow Segregation",
+      "previous_rule": "Cross-border online payment gateways operated under the legacy OPGSP framework with lower per-transaction limits (USD 10,000 exports / USD 3,000 imports) and lighter oversight.",
+      "new_rule": "PA-CBs require direct RBI authorization across Import-only, Export-only, or Import+Export categories, minimum INR 15 Crore net worth (INR 25 Crore by Year 3), INR 25 lakh per-unit goods/services transaction cap, and FIU-IND registration.",
+      "impact": "Raises capital and compliance bar for cross-border fintechs while expanding per-transaction limits for Indian SaaS exporters.",
+      "action_required": "Obtain RBI PA-CB authorization, register with FIU-IND, and enforce INR 25 lakh per-transaction caps and separate Import/Export Collection Accounts."
+    }
+  ],
+  "numeric_changes": [
+    {
+      "metric": "PA-CB Minimum Net Worth at Application",
+      "previous_value": "Unspecified",
+      "new_value": "15",
+      "unit": "INR Crore",
+      "section_ref": "Paragraph 4",
+      "effective_date": "2023-10-31"
+    },
+    {
+      "metric": "PA-CB Per-Transaction Value Cap",
+      "previous_value": "3000 USD",
+      "new_value": "25",
+      "unit": "INR Lakh",
+      "section_ref": "Paragraph 6",
+      "effective_date": "2023-10-31"
+    }
+  ],
+  "domains": [
+    "payments/cross-border",
+    "payments/pa-cb",
+    "fema/exports"
+  ]
+}

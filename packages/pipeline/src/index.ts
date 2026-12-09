@@ -1,4 +1,5 @@
 export * from "./rate-limiter.js";
+export * from "./filter.js";
 export * from "./pdf.js";
 export * from "./manifest.js";
 export * from "./providers/index.js";

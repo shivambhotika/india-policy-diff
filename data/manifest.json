@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T18:49:42.569Z",
+  "updated_at": "2026-12-09T19:00:33.580Z",
   "entries": [
     {
       "id": "sebi-2026-12-09-ho-49-14-15-6-2026-cfd-pod1-i-27406-2026-december-09-2026",
@@ -159,6 +159,66 @@
       "processed_at": "2026-12-09T18:23:22.052Z"
     },
     {
+      "id": "cbic-2024-11-05-gstn-advisory-30-day-e-invoice-reporting-limit",
+      "regulator": "CBIC",
+      "circular_number": "GSTN Advisory — 30-Day e-Invoice Reporting Limit",
+      "date": "2024-11-05",
+      "source_url": "https://www.gst.gov.in/newsandupdates/read/548",
+      "sha256": "e2ef343265864c8f1c5404e958fcc5350a78e1f20009a7332af0b9bb58d9382a",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/cbic/cbic-2024-11-05-gstn-advisory-30-day-e-invoice-reporting-limit.json",
+      "diff_md_path": "diffs/cbic/cbic-2024-11-05-gstn-advisory-30-day-e-invoice-reporting-limit.md",
+      "processed_at": "2026-12-09T19:00:33.578Z"
+    },
+    {
+      "id": "cbic-2024-10-15-circular-no-238-32-2024-gst",
+      "regulator": "CBIC",
+      "circular_number": "Circular No. 238/32/2024-GST",
+      "date": "2024-10-15",
+      "source_url": "https://taxinformation.cbic.gov.in/view-pdf/1003238/ENG/Circulars/circular-238-32-2024-gst.pdf",
+      "sha256": "5fa02aece4af2d9bf792338fe3123dcb584b200c699c7e3fc35ec0ffc62b2e74",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/cbic/cbic-2024-10-15-circular-no-238-32-2024-gst.json",
+      "diff_md_path": "diffs/cbic/cbic-2024-10-15-circular-no-238-32-2024-gst.md",
+      "processed_at": "2026-12-09T19:00:33.580Z"
+    },
+    {
+      "id": "cbdt-2024-07-23-cbdt-finance-no-2-act-2024-guidance",
+      "regulator": "CBDT",
+      "circular_number": "CBDT Finance (No. 2) Act 2024 Guidance",
+      "date": "2024-07-23",
+      "source_url": "https://incometaxindia.gov.in/pages/budget-and-bills/finance-bill.aspx",
+      "sha256": "981d52732af5ec8a2e2c89253f6fc6af6ee2e2aa8879f2dff7999ad6abf6e8ac",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/cbdt/cbdt-2024-07-23-cbdt-finance-no-2-act-2024-guidance.json",
+      "diff_md_path": "diffs/cbdt/cbdt-2024-07-23-cbdt-finance-no-2-act-2024-guidance.md",
+      "processed_at": "2026-12-09T19:00:33.579Z"
+    },
+    {
+      "id": "mca-2024-07-15-mca-notification-msme-1-half-yearly-return",
+      "regulator": "MCA",
+      "circular_number": "MCA Notification — MSME-1 Half-Yearly Return",
+      "date": "2024-07-15",
+      "source_url": "https://www.mca.gov.in/content/mca/global/en/acts-rules/ebooks/notifications.html",
+      "sha256": "79998bf135b540decff43467375007caaf42dbbddcd0ca4c9b592d5934dca2de",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/mca/mca-2024-07-15-mca-notification-msme-1-half-yearly-return.json",
+      "diff_md_path": "diffs/mca/mca-2024-07-15-mca-notification-msme-1-half-yearly-return.md",
+      "processed_at": "2026-12-09T19:00:33.572Z"
+    },
+    {
+      "id": "epfo-2024-04-16-epfo-ho-2024-auto-settlement-1l",
+      "regulator": "EPFO",
+      "circular_number": "EPFO/HO/2024/Auto-Settlement-1L",
+      "date": "2024-04-16",
+      "source_url": "https://www.epfindia.gov.in/circulars/",
+      "sha256": "89b2c7e145057e592ba1de98aa63d0b16b7cebb9304b870bfa731e9e47b3e6a3",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/epfo/epfo-2024-04-16-epfo-ho-2024-auto-settlement-1l.json",
+      "diff_md_path": "diffs/epfo/epfo-2024-04-16-epfo-ho-2024-auto-settlement-1l.md",
+      "processed_at": "2026-12-09T19:00:33.566Z"
+    },
+    {
       "id": "rbi-2024-04-15-rbi-2024-25-18",
       "regulator": "RBI",
       "circular_number": "RBI/2024-25/18",
@@ -183,6 +243,30 @@
       "processed_at": "2026-12-09T18:23:22.052Z"
     },
     {
+      "id": "rbi-2023-12-08-rbi-2023-24-91",
+      "regulator": "RBI",
+      "circular_number": "RBI/2023-24/91",
+      "date": "2023-12-08",
+      "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12569",
+      "sha256": "30954ec1352d5b33053c269d37ed0bd3b3e5864971a52fbf1639878d3cef5587",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/rbi/rbi-2023-12-08-rbi-2023-24-91.json",
+      "diff_md_path": "diffs/rbi/rbi-2023-12-08-rbi-2023-24-91.md",
+      "processed_at": "2026-12-09T19:00:33.579Z"
+    },
+    {
+      "id": "rbi-2023-10-31-rbi-2023-24-80",
+      "regulator": "RBI",
+      "circular_number": "RBI/2023-24/80",
+      "date": "2023-10-31",
+      "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12553",
+      "sha256": "b15d195bdd2db9a2929b9cd5c12123513cd676f237660852f22894a20e7dc6da",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/rbi/rbi-2023-10-31-rbi-2023-24-80.json",
+      "diff_md_path": "diffs/rbi/rbi-2023-10-31-rbi-2023-24-80.md",
+      "processed_at": "2026-12-09T19:00:33.577Z"
+    },
+    {
       "id": "sebi-2023-07-13-sebi-ho-cfd-cfd-pod-1-p-cir-2023-123",
       "regulator": "SEBI",
       "circular_number": "SEBI/HO/CFD/CFD-PoD-1/P/CIR/2023/123",
@@ -193,6 +277,30 @@
       "diff_json_path": "diffs/sebi/sebi-2023-07-13-sebi-ho-cfd-cfd-pod-1-p-cir-2023-123.json",
       "diff_md_path": "diffs/sebi/sebi-2023-07-13-sebi-ho-cfd-cfd-pod-1-p-cir-2023-123.md",
       "processed_at": "2026-12-09T18:23:22.053Z"
+    },
+    {
+      "id": "cbdt-2023-06-30-cbdt-circular-no-10-2023",
+      "regulator": "CBDT",
+      "circular_number": "CBDT Circular No. 10/2023",
+      "date": "2023-06-30",
+      "source_url": "https://incometaxindia.gov.in/communications/circular/circular-10-2023.pdf",
+      "sha256": "540929fc6ce87f4baea68b474bc313d85e95558ce1af6fd449121590878c6598",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/cbdt/cbdt-2023-06-30-cbdt-circular-no-10-2023.json",
+      "diff_md_path": "diffs/cbdt/cbdt-2023-06-30-cbdt-circular-no-10-2023.md",
+      "processed_at": "2026-12-09T19:00:33.574Z"
+    },
+    {
+      "id": "rbi-2023-06-08-rbi-2023-24-41",
+      "regulator": "RBI",
+      "circular_number": "RBI/2023-24/41",
+      "date": "2023-06-08",
+      "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12514",
+      "sha256": "16e8edf4fbed902a0ce139160d59fcb07bf028085c5d74e74e58a88cef5a9d73",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/rbi/rbi-2023-06-08-rbi-2023-24-41.json",
+      "diff_md_path": "diffs/rbi/rbi-2023-06-08-rbi-2023-24-41.md",
+      "processed_at": "2026-12-09T19:00:33.575Z"
     },
     {
       "id": "cbic-2023-05-10-notification-no-10-2023-central-tax",
@@ -207,6 +315,18 @@
       "processed_at": "2026-12-09T18:23:22.057Z"
     },
     {
+      "id": "cbdt-2023-04-05-cbdt-circular-no-04-2023",
+      "regulator": "CBDT",
+      "circular_number": "CBDT Circular No. 04/2023",
+      "date": "2023-04-05",
+      "source_url": "https://incometaxindia.gov.in/communications/circular/circular-04-2023.pdf",
+      "sha256": "0edda9b3cba9a86fdd4ffda4a8e27686418c04f5fa2baa928ca0f6f4433b614d",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/cbdt/cbdt-2023-04-05-cbdt-circular-no-04-2023.json",
+      "diff_md_path": "diffs/cbdt/cbdt-2023-04-05-cbdt-circular-no-04-2023.md",
+      "processed_at": "2026-12-09T19:00:33.577Z"
+    },
+    {
       "id": "rbi-2022-09-02-rbi-2022-23-111",
       "regulator": "RBI",
       "circular_number": "RBI/2022-23/111",
@@ -217,6 +337,54 @@
       "diff_json_path": "diffs/rbi/rbi-2022-09-02-rbi-2022-23-111.json",
       "diff_md_path": "diffs/rbi/rbi-2022-09-02-rbi-2022-23-111.md",
       "processed_at": "2026-12-09T18:23:22.055Z"
+    },
+    {
+      "id": "cbdt-2022-06-22-cbdt-circular-no-13-2022",
+      "regulator": "CBDT",
+      "circular_number": "CBDT Circular No. 13/2022",
+      "date": "2022-06-22",
+      "source_url": "https://incometaxindia.gov.in/communications/circular/circular-no-13-2022.pdf",
+      "sha256": "3a462c075cf285e789643ec3fd21153e01175143a8e57b52353d0ec5da5f1cf5",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/cbdt/cbdt-2022-06-22-cbdt-circular-no-13-2022.json",
+      "diff_md_path": "diffs/cbdt/cbdt-2022-06-22-cbdt-circular-no-13-2022.md",
+      "processed_at": "2026-12-09T19:00:33.565Z"
+    },
+    {
+      "id": "cbic-2021-12-29-notification-no-40-2021-central-tax",
+      "regulator": "CBIC",
+      "circular_number": "Notification No. 40/2021-Central Tax",
+      "date": "2021-12-29",
+      "source_url": "https://taxinformation.cbic.gov.in/view-pdf/1003084/ENG/Notifications/notfctn-40-central-tax-english-2021.pdf",
+      "sha256": "3f71dfc7723ab17ebc58b22d4d4596c3565071d89211426385649e32b278dce3",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/cbic/cbic-2021-12-29-notification-no-40-2021-central-tax.json",
+      "diff_md_path": "diffs/cbic/cbic-2021-12-29-notification-no-40-2021-central-tax.md",
+      "processed_at": "2026-12-09T19:00:33.575Z"
+    },
+    {
+      "id": "rbi-2021-09-07-rbi-2021-22-96",
+      "regulator": "RBI",
+      "circular_number": "RBI/2021-22/96",
+      "date": "2021-09-07",
+      "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12159",
+      "sha256": "2037253c824816a7440310766d9f738e67bebf21215cbbe21315b8fb970c9fa9",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/rbi/rbi-2021-09-07-rbi-2021-22-96.json",
+      "diff_md_path": "diffs/rbi/rbi-2021-09-07-rbi-2021-22-96.md",
+      "processed_at": "2026-12-09T19:00:33.571Z"
+    },
+    {
+      "id": "mca-2019-07-25-mca-rule-12a-annual-dir-3-kyc",
+      "regulator": "MCA",
+      "circular_number": "MCA Rule 12A — Annual DIR-3 KYC",
+      "date": "2019-07-25",
+      "source_url": "https://www.mca.gov.in/content/mca/global/en/acts-rules/ebooks/rules.html",
+      "sha256": "a284b70c773ae36cfc9092b6bb54f085db097c569a869170feba9e78dad1cc50",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/mca/mca-2019-07-25-mca-rule-12a-annual-dir-3-kyc.json",
+      "diff_md_path": "diffs/mca/mca-2019-07-25-mca-rule-12a-annual-dir-3-kyc.md",
+      "processed_at": "2026-12-09T19:00:33.576Z"
     }
   ]
 }

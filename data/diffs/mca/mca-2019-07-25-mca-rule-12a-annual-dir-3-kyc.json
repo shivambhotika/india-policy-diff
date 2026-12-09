@@ -1,0 +1,45 @@
+{
+  "id": "mca-2019-07-25-mca-rule-12a-annual-dir-3-kyc",
+  "regulator": "MCA",
+  "circular_number": "MCA Rule 12A — Annual DIR-3 KYC",
+  "date": "2019-07-25",
+  "effective_date": "2019-07-25",
+  "what_changed": "Mandated every individual holding a Director Identification Number (DIN) as of March 31 to file annual DIR-3 KYC (or DIR-3-KYC-WEB) by September 30 each year, failing which the DIN is deactivated and attracts a INR 5,000 reactivation fee.",
+  "superseded_circulars": [],
+  "affected_entities": [
+    "Company Directors",
+    "Startup Founders",
+    "LLP Designated Partners",
+    "Company Secretaries",
+    "Chartered Accountants"
+  ],
+  "source_url": "https://www.mca.gov.in/content/mca/global/en/acts-rules/ebooks/rules.html",
+  "sha256": "a284b70c773ae36cfc9092b6bb54f085db097c569a869170feba9e78dad1cc50",
+  "ocr_confidence": "high",
+  "title": "Mandatory Annual DIR-3 KYC Filing for All DIN Holders by September 30",
+  "extracted_at": "2026-12-09T19:00:33.575Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Rule 12A Companies (Appointment and Qualification of Directors) Rules",
+      "previous_rule": "DIN holders were not required to perform annual KYC verification after initial allotment.",
+      "new_rule": "Every DIN holder must complete DIR-3 KYC (full form first year, OTP-based DIR-3-KYC-WEB in subsequent years) by September 30 annually; non-compliance marks DIN as \"Deactivated due to non-filing of DIR-3 KYC\" with INR 5,000 penalty.",
+      "impact": "Deactivated DIN blocks signing of MCA filings, annual returns, and board resolutions.",
+      "action_required": "Track all founder/director DINs and complete DIR-3-KYC-WEB verification before September 30 every year."
+    }
+  ],
+  "numeric_changes": [
+    {
+      "metric": "Late Reactivation Fee for Deactivated DIN",
+      "previous_value": "0",
+      "new_value": "5000",
+      "unit": "INR",
+      "section_ref": "Rule 12A",
+      "effective_date": "2019-07-25"
+    }
+  ],
+  "domains": [
+    "corporate/dir3-kyc",
+    "startups/governance"
+  ]
+}

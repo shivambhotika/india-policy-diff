@@ -1,0 +1,15 @@
+Circular Number: GSTN Advisory — 30-Day e-Invoice Reporting Limit
+Title: 30-Day Time Limit for Reporting e-Invoices on IRP for Taxpayers with AATO >= INR 10 Crore
+Date: 2024-11-05
+Effective Date: 2025-04-01
+What Changed: Extended the mandatory 30-day IRP reporting window for e-Invoices (previously applicable only to INR 100 Crore+ taxpayers) to all GST taxpayers with Aggregate Annual Turnover (AATO) of INR 10 Crore and above starting 2025-04-01.
+Superseded Circulars: None
+Affected Entities: GST Taxpayers (AATO >= 10 Crore), ERP & Billing Teams, Chartered Accountants
+Domains: gst/einvoice, tax/indirect
+Clause: IRP Validation Rule - 30-Day Invoice Age Cap
+Previous Rule: The 30-day reporting cap on IRP applied only to businesses with AATO >= INR 100 Crore; INR 10–100 Crore taxpayers had no hard age limit.
+New Rule: Effective 2025-04-01, IRP portals reject any e-Invoice, credit note, or debit note dated more than 30 days prior to reporting for taxpayers with AATO >= INR 10 Crore.
+Impact: Late-reported B2B invoices cannot get an IRN, risking ITC denial for buyers and Section 122 penalties.
+Action Required: Configure real-time or daily automated IRP invoice generation in ERP/billing systems for all entities with turnover >= INR 10 Crore.
+Numeric Change: 30-Day e-Invoice IRP Applicability Threshold | 100 | 10 | INR Crore | IRP Validation Rule
+Numeric Change: Maximum Delay to Report e-Invoice on IRP | Unlimited | 30 | days | IRP Validation Rule

@@ -1,0 +1,14 @@
+Circular Number: EPFO/HO/2024/Auto-Settlement-1L
+Title: Enhancement of EPF Auto-Settlement Limit for Advance Claims (Illness, Housing, Education, Marriage) to INR 1 Lakh
+Date: 2024-04-16
+Effective Date: 2024-04-16
+What Changed: Doubled the automated IT-system settlement limit (no manual field-officer intervention) for EPF partial withdrawal advance claims under Para 68J (illness), 68K (education/marriage), and 68B (housing) from INR 50,000 to INR 1,00,000, targeting 3-day payout turnaround.
+Superseded Circulars: None
+Affected Entities: EPF Subscribers, Covered Employers, HR & Payroll Teams
+Domains: payroll/epf, hr/benefits
+Clause: Para 68J, 68K & 68B - Automated Claim Settlement Threshold
+Previous Rule: Auto-mode EPF advance claim settlement was restricted to illness advances up to INR 50,000; higher claims required manual field-office approval.
+New Rule: Auto-mode settlement now covers advances up to INR 1,00,000 across illness, housing, education, and marriage for KYC-verified UANs with seeded Aadhaar and bank accounts.
+Impact: Cuts PF advance payout wait times from weeks down to ~3 working days for employees.
+Action Required: Ensure employee UANs have verified Aadhaar and bank KYC seeded so subscribers qualify for 3-day auto-settlement.
+Numeric Change: EPF Auto-Settlement Advance Claim Limit | 50000 | 100000 | INR | Para 68J/68K/68B

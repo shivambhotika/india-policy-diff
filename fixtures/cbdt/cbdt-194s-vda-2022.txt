@@ -1,0 +1,15 @@
+Circular Number: CBDT Circular No. 13/2022
+Title: Guidelines for 1% TDS on Transfer of Virtual Digital Assets (VDA / Crypto) under Section 194S
+Date: 2022-06-22
+Effective Date: 2022-07-01
+What Changed: Clarified that buyers or crypto exchanges must deduct 1% TDS under Section 194S on transfer of Virtual Digital Assets (crypto/NFTs) exceeding INR 10,000 (or INR 50,000 for specified persons) in a financial year, with exchanges permitted to deduct TDS on behalf of buyers via written agreement.
+Superseded Circulars: None
+Affected Entities: Crypto Exchanges, Web3 Platforms, Individual & Corporate Crypto Traders, Chartered Accountants
+Domains: tax/tds, tax/crypto-vda, tax/direct
+Clause: Section 194S - Responsibility for TDS Deduction on VDA Transfers
+Previous Rule: No dedicated transaction-level TDS existed for Virtual Digital Asset transfers.
+New Rule: 1% TDS applies on consideration paid for VDA transfers above INR 10,000/year (INR 50,000 for individuals/HUFs without business income); exchanges can withhold and deposit TDS via Form 26QE/26Q.
+Impact: Creates mandatory transaction-level tax tracking on every crypto buy/sell/swap in India.
+Action Required: Enable 1% automated TDS deduction on VDA order matching engines and reconcile quarterly Form 26Q/26QE filings.
+Numeric Change: TDS Rate on Virtual Digital Assets (Sec 194S) | 0 | 1 | % | Section 194S
+Numeric Change: Annual VDA TDS Exemption Threshold (General) | None | 10000 | INR | Section 194S

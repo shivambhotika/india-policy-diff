@@ -7,6 +7,7 @@ import {
   type Regulator,
 } from "@india-policy-diff/schema";
 import { createDefaultAdapters, type RegulatorAdapter } from "./adapters/index.js";
+import { classifyCircularSignal } from "./filter.js";
 import {
   hasSha256,
   hasSourceUrl,
@@ -31,6 +32,8 @@ export interface SyncOptions {
   dryRun?: boolean;
   /** Re-download even if source_url is already present in manifest.json (still dedupes by sha256). */
   force?: boolean;
+  /** Disable pre-download noise filter (auctions, internal transfers, individual adjudication orders). Default: false. */
+  includeAll?: boolean;
   /** Attempt local pdftoppm + tesseract OCR fallback when a scanned PDF is detected. */
   enableOcrFallback?: boolean;
   /** Maximum regulators processed in parallel (per-host rate limiting still applies). Default: 4. */
@@ -66,6 +69,7 @@ export interface SyncReport {
   dryRun: boolean;
   processed: number;
   skippedDuplicates: number;
+  skippedNoise: number;
   writtenIds: string[];
   lowConfidenceIds: string[];
   dryRunItems: DryRunItem[];
@@ -110,10 +114,19 @@ export async function runSync(options: SyncOptions): Promise<SyncReport> {
     dryRun,
     processed: 0,
     skippedDuplicates: 0,
+    skippedNoise: 0,
     writtenIds: [],
     lowConfidenceIds: [],
     dryRunItems: [],
     errors: [],
+  };
+
+  // Serialize manifest disk writes so concurrent regulators never clobber each other
+  let manifestWriteChain = Promise.resolve();
+  const checkpointManifest = () => {
+    const snapshot = manifest;
+    manifestWriteChain = manifestWriteChain.then(() => saveManifest(manifestPath, snapshot));
+    return manifestWriteChain;
   };
 
   await runWithConcurrency(regulators, concurrency, async (regulator) => {
@@ -138,6 +151,15 @@ export async function runSync(options: SyncOptions): Promise<SyncReport> {
 
     for (const circular of circulars) {
       try {
+        // Pre-download signal filter: skip routine HR/auctions/individual orders in live mode
+        if (!offline && !options.includeAll) {
+          const signal = classifyCircularSignal(circular);
+          if (!signal.keep) {
+            report.skippedNoise += 1;
+            continue;
+          }
+        }
+
         // Fast pre-download dedup by source_url to avoid unnecessary network & PDF CPU work
         if (!options.force && !dryRun && hasSourceUrl(manifest, circular.sourceUrl)) {
           report.skippedDuplicates += 1;
@@ -221,6 +243,8 @@ export async function runSync(options: SyncOptions): Promise<SyncReport> {
           diff_md_path: mdRelPath,
           processed_at: new Date().toISOString(),
         });
+        // Incremental checkpoint so partial batches never leave orphan files or repeat work
+        await checkpointManifest();
 
         report.processed += 1;
         report.writtenIds.push(diff.id);

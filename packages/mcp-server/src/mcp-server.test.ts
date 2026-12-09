@@ -119,12 +119,15 @@ describe("@india-policy-diff/mcp-server", () => {
 
     // Domain filtering for codebase compliance checks
     const digitalLending = await store.searchCircularsRanked({ domain: "lending/digital" });
-    expect(digitalLending).toHaveLength(1);
-    expect(digitalLending[0]?.diff.circular_number).toBe("RBI/2022-23/111");
+    expect(digitalLending.length).toBeGreaterThanOrEqual(2);
+    expect(digitalLending.some((r) => r.diff.circular_number === "RBI/2022-23/111")).toBe(true);
+    expect(digitalLending.some((r) => r.diff.circular_number === "RBI/2023-24/41")).toBe(true);
 
     const einvoice = await store.getComplianceChecklist({ domain: "gst/einvoice" });
-    expect(einvoice.active_obligations).toBe(1);
-    expect(einvoice.items[0]?.circular_number).toBe("Notification No. 10/2023-Central Tax");
+    expect(einvoice.active_obligations).toBeGreaterThanOrEqual(2);
+    expect(
+      einvoice.items.some((i) => i.circular_number === "Notification No. 10/2023-Central Tax"),
+    ).toBe(true);
   });
 
   it("supports zero-clone remote snapshot mode via remoteBaseUrl", async () => {
@@ -165,6 +168,10 @@ describe("@india-policy-diff/mcp-server", () => {
     const superseded = await store.verifyCitation("RBI/2024-25/18");
     expect(superseded.status).toBe("VERIFIED_SUPERSEDED");
     expect(superseded.latest_in_chain?.circular_number).toBe("RBI/2025-26/42");
+
+    const amended = await store.verifyCitation("RBI/2022-23/111");
+    expect(amended.status).toBe("VERIFIED_AMENDED");
+    expect(amended.amended_by.map((a) => a.circular_number)).toContain("RBI/2023-24/41");
 
     const missing = await store.verifyCitation("RBI/2099-00/999");
     expect(missing.status).toBe("NOT_FOUND_IN_INDEX");

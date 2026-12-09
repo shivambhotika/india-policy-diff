@@ -7,11 +7,39 @@
     "file": "rbi-kyc-master-direction.txt"
   },
   {
+    "circular_number": "RBI/2021-22/96",
+    "title": "Card-on-File Tokenisation (CoFT) — Ban on Merchant Storage of Actual Card Data",
+    "date": "2021-09-07",
+    "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12159",
+    "file": "rbi-coft-tokenisation.txt"
+  },
+  {
     "circular_number": "RBI/2022-23/111",
     "title": "Guidelines on Digital Lending (Direct Disbursal, KFS, Cooling-Off Period & Data Privacy)",
     "date": "2022-09-02",
     "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12382",
     "file": "rbi-digital-lending-2022.txt"
+  },
+  {
+    "circular_number": "RBI/2023-24/41",
+    "title": "Guidelines on Default Loss Guarantee (DLG / FLDG) in Digital Lending — 5% Cap",
+    "date": "2023-06-08",
+    "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12514",
+    "file": "rbi-fldg-2023.txt"
+  },
+  {
+    "circular_number": "RBI/2023-24/80",
+    "title": "Regulation of Payment Aggregators — Cross Border (PA-CB) Framework",
+    "date": "2023-10-31",
+    "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12553",
+    "file": "rbi-pa-cb-2023.txt"
+  },
+  {
+    "circular_number": "RBI/2023-24/91",
+    "title": "Enhancement of e-Mandate / UPI AutoPay Limit Without Additional Factor Authentication (AFA) to INR 1 Lakh",
+    "date": "2023-12-08",
+    "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12569",
+    "file": "rbi-emandate-1lakh-2023.txt"
   },
   {
     "circular_number": "RBI/2024-25/18",

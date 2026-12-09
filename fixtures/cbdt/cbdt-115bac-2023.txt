@@ -1,0 +1,14 @@
+Circular Number: CBDT Circular No. 04/2023
+Title: New Tax Regime under Section 115BAC as Default Regime and Employer TDS Deduction Choice
+Date: 2023-04-05
+Effective Date: 2023-04-01
+What Changed: Made the New Tax Regime under Section 115BAC(1A) the default personal income tax regime for salaried employees and directed employers to obtain an explicit intimation from employees who wish to opt out into the Old Tax Regime before computing monthly salary TDS under Section 192.
+Superseded Circulars: CBDT Circular No. C1 of 2020
+Affected Entities: Employers, Payroll & HR Teams, Salaried Employees, Chartered Accountants
+Domains: tax/direct, payroll/tds, tax/income-tax
+Clause: Section 192 & Section 115BAC(1A) - Default Salary TDS Regime
+Previous Rule: Employers defaulted to the Old Tax Regime unless an employee actively opted into Section 115BAC.
+New Rule: Employers must compute monthly TDS under the New Tax Regime (Section 115BAC) by default unless the employee submits an explicit opt-out declaration for the Old Tax Regime at the start of the financial year.
+Impact: Simplifies default payroll withholding while requiring employees claiming HRA/80C/80D deductions to proactively declare Old Regime.
+Action Required: Collect annual tax-regime declarations in payroll portals every April and default non-responders to Section 115BAC slabs.
+Numeric Change: Section 87A Full Tax Rebate Income Cap (New Regime) | 5 | 7 | INR Lakh | Section 115BAC

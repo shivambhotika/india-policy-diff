@@ -1,0 +1,14 @@
+Circular Number: MCA Rule 12A — Annual DIR-3 KYC
+Title: Mandatory Annual DIR-3 KYC Filing for All DIN Holders by September 30
+Date: 2019-07-25
+Effective Date: 2019-07-25
+What Changed: Mandated every individual holding a Director Identification Number (DIN) as of March 31 to file annual DIR-3 KYC (or DIR-3-KYC-WEB) by September 30 each year, failing which the DIN is deactivated and attracts a INR 5,000 reactivation fee.
+Superseded Circulars: None
+Affected Entities: Company Directors, Startup Founders, LLP Designated Partners, Company Secretaries, Chartered Accountants
+Domains: corporate/dir3-kyc, startups/governance
+Clause: Rule 12A Companies (Appointment and Qualification of Directors) Rules
+Previous Rule: DIN holders were not required to perform annual KYC verification after initial allotment.
+New Rule: Every DIN holder must complete DIR-3 KYC (full form first year, OTP-based DIR-3-KYC-WEB in subsequent years) by September 30 annually; non-compliance marks DIN as "Deactivated due to non-filing of DIR-3 KYC" with INR 5,000 penalty.
+Impact: Deactivated DIN blocks signing of MCA filings, annual returns, and board resolutions.
+Action Required: Track all founder/director DINs and complete DIR-3-KYC-WEB verification before September 30 every year.
+Numeric Change: Late Reactivation Fee for Deactivated DIN | 0 | 5000 | INR | Rule 12A

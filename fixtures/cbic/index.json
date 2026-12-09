@@ -1,10 +1,31 @@
 [
   {
+    "circular_number": "Notification No. 40/2021-Central Tax",
+    "title": "Mandatory 100% GSTR-2B Matching for Input Tax Credit under Rule 36(4)",
+    "date": "2021-12-29",
+    "source_url": "https://taxinformation.cbic.gov.in/view-pdf/1003084/ENG/Notifications/notfctn-40-central-tax-english-2021.pdf",
+    "file": "cbic-rule-36-4-itc.txt"
+  },
+  {
     "circular_number": "Notification No. 10/2023-Central Tax",
     "title": "Reduction of Mandatory GST E-Invoicing Aggregate Annual Turnover Threshold to INR 5 Crore",
     "date": "2023-05-10",
     "source_url": "https://taxinformation.cbic.gov.in/view-pdf/1009732/ENG/Notifications/notfctn-10-central-tax-english-2023.pdf",
     "file": "cbic-einvoice-5cr-2023.txt"
+  },
+  {
+    "circular_number": "GSTN Advisory — 30-Day e-Invoice Reporting Limit",
+    "title": "30-Day Time Limit for Reporting e-Invoices on IRP for Taxpayers with AATO >= INR 10 Crore",
+    "date": "2024-11-05",
+    "source_url": "https://www.gst.gov.in/newsandupdates/read/548",
+    "file": "cbic-einvoice-30day-2024.txt"
+  },
+  {
+    "circular_number": "Circular No. 238/32/2024-GST",
+    "title": "GST Amnesty Scheme under Section 128A for Interest and Penalty Waiver (FY 2017-18 to 2019-20)",
+    "date": "2024-10-15",
+    "source_url": "https://taxinformation.cbic.gov.in/view-pdf/1003238/ENG/Circulars/circular-238-32-2024-gst.pdf",
+    "file": "cbic-128a-amnesty-2024.txt"
   },
   {
     "circular_number": "Circular No. 241/35/2025-GST",

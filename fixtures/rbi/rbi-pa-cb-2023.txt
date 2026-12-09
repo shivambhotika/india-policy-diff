@@ -1,0 +1,15 @@
+Circular Number: RBI/2023-24/80
+Title: Regulation of Payment Aggregators — Cross Border (PA-CB) Framework
+Date: 2023-10-31
+Effective Date: 2023-10-31
+What Changed: Brought Cross-Border Payment Aggregators (PA-CBs) facilitating import/export online payments directly under RBI authorization with INR 15 Crore minimum net worth at application (INR 25 Crore by Year 3), per-transaction cap of INR 25 lakh, and mandatory FIU-IND registration.
+Superseded Circulars: RBI/2015-16/247
+Affected Entities: Cross-Border Payment Aggregators (PA-CB), Authorised Dealer Banks, SaaS & Export/Import Merchants
+Domains: payments/cross-border, payments/pa-cb, fema/exports
+Clause: Annex - Net Worth, Per-Transaction Cap & Escrow Segregation
+Previous Rule: Cross-border online payment gateways operated under the legacy OPGSP framework with lower per-transaction limits (USD 10,000 exports / USD 3,000 imports) and lighter oversight.
+New Rule: PA-CBs require direct RBI authorization across Import-only, Export-only, or Import+Export categories, minimum INR 15 Crore net worth (INR 25 Crore by Year 3), INR 25 lakh per-unit goods/services transaction cap, and FIU-IND registration.
+Impact: Raises capital and compliance bar for cross-border fintechs while expanding per-transaction limits for Indian SaaS exporters.
+Action Required: Obtain RBI PA-CB authorization, register with FIU-IND, and enforce INR 25 lakh per-transaction caps and separate Import/Export Collection Accounts.
+Numeric Change: PA-CB Minimum Net Worth at Application | Unspecified | 15 | INR Crore | Paragraph 4
+Numeric Change: PA-CB Per-Transaction Value Cap | 3000 USD | 25 | INR Lakh | Paragraph 6

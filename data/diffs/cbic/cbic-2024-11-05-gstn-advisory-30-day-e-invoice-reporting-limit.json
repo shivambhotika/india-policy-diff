@@ -1,0 +1,51 @@
+{
+  "id": "cbic-2024-11-05-gstn-advisory-30-day-e-invoice-reporting-limit",
+  "regulator": "CBIC",
+  "circular_number": "GSTN Advisory — 30-Day e-Invoice Reporting Limit",
+  "date": "2024-11-05",
+  "effective_date": "2025-04-01",
+  "what_changed": "Extended the mandatory 30-day IRP reporting window for e-Invoices (previously applicable only to INR 100 Crore+ taxpayers) to all GST taxpayers with Aggregate Annual Turnover (AATO) of INR 10 Crore and above starting 2025-04-01.",
+  "superseded_circulars": [],
+  "affected_entities": [
+    "GST Taxpayers (AATO >= 10 Crore)",
+    "ERP & Billing Teams",
+    "Chartered Accountants"
+  ],
+  "source_url": "https://www.gst.gov.in/newsandupdates/read/548",
+  "sha256": "e2ef343265864c8f1c5404e958fcc5350a78e1f20009a7332af0b9bb58d9382a",
+  "ocr_confidence": "high",
+  "title": "30-Day Time Limit for Reporting e-Invoices on IRP for Taxpayers with AATO >= INR 10 Crore",
+  "extracted_at": "2026-12-09T19:00:33.577Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "IRP Validation Rule - 30-Day Invoice Age Cap",
+      "previous_rule": "The 30-day reporting cap on IRP applied only to businesses with AATO >= INR 100 Crore; INR 10–100 Crore taxpayers had no hard age limit.",
+      "new_rule": "Effective 2025-04-01, IRP portals reject any e-Invoice, credit note, or debit note dated more than 30 days prior to reporting for taxpayers with AATO >= INR 10 Crore.",
+      "impact": "Late-reported B2B invoices cannot get an IRN, risking ITC denial for buyers and Section 122 penalties.",
+      "action_required": "Configure real-time or daily automated IRP invoice generation in ERP/billing systems for all entities with turnover >= INR 10 Crore."
+    }
+  ],
+  "numeric_changes": [
+    {
+      "metric": "30-Day e-Invoice IRP Applicability Threshold",
+      "previous_value": "100",
+      "new_value": "10",
+      "unit": "INR Crore",
+      "section_ref": "IRP Validation Rule",
+      "effective_date": "2025-04-01"
+    },
+    {
+      "metric": "Maximum Delay to Report e-Invoice on IRP",
+      "previous_value": "Unlimited",
+      "new_value": "30",
+      "unit": "days",
+      "section_ref": "IRP Validation Rule",
+      "effective_date": "2025-04-01"
+    }
+  ],
+  "domains": [
+    "gst/einvoice",
+    "tax/indirect"
+  ]
+}

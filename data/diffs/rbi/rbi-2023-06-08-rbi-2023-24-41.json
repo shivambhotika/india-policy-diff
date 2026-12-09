@@ -1,0 +1,56 @@
+{
+  "id": "rbi-2023-06-08-rbi-2023-24-41",
+  "regulator": "RBI",
+  "circular_number": "RBI/2023-24/41",
+  "date": "2023-06-08",
+  "effective_date": "2023-06-08",
+  "what_changed": "Permitted Regulated Entities (Banks/NBFCs) to enter into Default Loss Guarantee (DLG / FLDG) arrangements with Lending Service Providers (LSPs) capped at 5% of the loan portfolio, backed by cash deposits, fixed deposits, or bank guarantees, with mandatory monthly website disclosure and 120-day invocation window.",
+  "superseded_circulars": [],
+  "affected_entities": [
+    "Scheduled Commercial Banks",
+    "Non-Banking Financial Companies (NBFCs)",
+    "Lending Service Providers (LSPs)",
+    "FinTech Credit Startups"
+  ],
+  "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12514",
+  "sha256": "16e8edf4fbed902a0ce139160d59fcb07bf028085c5d74e74e58a88cef5a9d73",
+  "ocr_confidence": "high",
+  "title": "Guidelines on Default Loss Guarantee (DLG / FLDG) in Digital Lending — 5% Cap",
+  "extracted_at": "2026-12-09T19:00:33.575Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Paragraph 4 & 6 - DLG Cap, Eligible Forms & Invocation Window",
+      "previous_rule": "FLDG arrangements between fintech LSPs and banks/NBFCs operated in a regulatory grey area after the September 2022 Digital Lending Guidelines without a clear permissible cap.",
+      "new_rule": "DLG cover is strictly capped at 5% of the total loan portfolio disbursed under the arrangement, must be backed by cash/FD/bank guarantee, must be invoked within 120 days of overdue status, and does not reduce RE's NPA recognition obligations.",
+      "impact": "Legitimizes fintech-NBFC co-lending/LSP risk sharing while capping off-balance-sheet credit risk at 5%.",
+      "action_required": "Cap all LSP DLG contracts at 5%, publish monthly DLG portfolio disclosures on the RE website, and enforce 120-day invocation tracking."
+    }
+  ],
+  "amended_circulars": [
+    "RBI/2022-23/111"
+  ],
+  "numeric_changes": [
+    {
+      "metric": "Maximum Default Loss Guarantee (DLG/FLDG) Cap",
+      "previous_value": "Unspecified",
+      "new_value": "5",
+      "unit": "% of loan portfolio",
+      "section_ref": "Paragraph 6",
+      "effective_date": "2023-06-08"
+    },
+    {
+      "metric": "Maximum Overdue Window to Invoke DLG",
+      "previous_value": "Unspecified",
+      "new_value": "120",
+      "unit": "days",
+      "section_ref": "Paragraph 8",
+      "effective_date": "2023-06-08"
+    }
+  ],
+  "domains": [
+    "lending/digital",
+    "lending/fldg",
+    "lending/nbfc"
+  ]
+}

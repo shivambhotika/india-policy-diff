@@ -1,0 +1,47 @@
+{
+  "id": "cbdt-2023-04-05-cbdt-circular-no-04-2023",
+  "regulator": "CBDT",
+  "circular_number": "CBDT Circular No. 04/2023",
+  "date": "2023-04-05",
+  "effective_date": "2023-04-01",
+  "what_changed": "Made the New Tax Regime under Section 115BAC(1A) the default personal income tax regime for salaried employees and directed employers to obtain an explicit intimation from employees who wish to opt out into the Old Tax Regime before computing monthly salary TDS under Section 192.",
+  "superseded_circulars": [
+    "CBDT Circular No. C1 of 2020"
+  ],
+  "affected_entities": [
+    "Employers",
+    "Payroll & HR Teams",
+    "Salaried Employees",
+    "Chartered Accountants"
+  ],
+  "source_url": "https://incometaxindia.gov.in/communications/circular/circular-04-2023.pdf",
+  "sha256": "0edda9b3cba9a86fdd4ffda4a8e27686418c04f5fa2baa928ca0f6f4433b614d",
+  "ocr_confidence": "high",
+  "title": "New Tax Regime under Section 115BAC as Default Regime and Employer TDS Deduction Choice",
+  "extracted_at": "2026-12-09T19:00:33.577Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Section 192 & Section 115BAC(1A) - Default Salary TDS Regime",
+      "previous_rule": "Employers defaulted to the Old Tax Regime unless an employee actively opted into Section 115BAC.",
+      "new_rule": "Employers must compute monthly TDS under the New Tax Regime (Section 115BAC) by default unless the employee submits an explicit opt-out declaration for the Old Tax Regime at the start of the financial year.",
+      "impact": "Simplifies default payroll withholding while requiring employees claiming HRA/80C/80D deductions to proactively declare Old Regime.",
+      "action_required": "Collect annual tax-regime declarations in payroll portals every April and default non-responders to Section 115BAC slabs."
+    }
+  ],
+  "numeric_changes": [
+    {
+      "metric": "Section 87A Full Tax Rebate Income Cap (New Regime)",
+      "previous_value": "5",
+      "new_value": "7",
+      "unit": "INR Lakh",
+      "section_ref": "Section 115BAC",
+      "effective_date": "2023-04-01"
+    }
+  ],
+  "domains": [
+    "tax/direct",
+    "payroll/tds",
+    "tax/income-tax"
+  ]
+}

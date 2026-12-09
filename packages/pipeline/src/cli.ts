@@ -11,6 +11,7 @@ function parseArgs(argv: string[]) {
   let offline = false;
   let dryRun = false;
   let force = false;
+  let includeAll = false;
   let enableOcrFallback = false;
   let concurrency: number | undefined;
   let providerMode: "auto" | "ollama" | "offline" = "auto";
@@ -26,6 +27,8 @@ function parseArgs(argv: string[]) {
       dryRun = true;
     } else if (arg === "--force") {
       force = true;
+    } else if (arg === "--include-all") {
+      includeAll = true;
     } else if (arg === "--ocr") {
       enableOcrFallback = true;
     } else if (arg.startsWith("--concurrency=")) {
@@ -55,6 +58,7 @@ function parseArgs(argv: string[]) {
     offline,
     dryRun,
     force,
+    includeAll,
     enableOcrFallback,
     concurrency,
     providerMode,
@@ -81,6 +85,7 @@ async function main() {
     offline: args.offline,
     dryRun: args.dryRun,
     force: args.force,
+    includeAll: args.includeAll,
     enableOcrFallback: args.enableOcrFallback,
     concurrency: args.concurrency,
     provider,

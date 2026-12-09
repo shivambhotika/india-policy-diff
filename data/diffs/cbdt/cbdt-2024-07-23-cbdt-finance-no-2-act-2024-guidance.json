@@ -1,0 +1,62 @@
+{
+  "id": "cbdt-2024-07-23-cbdt-finance-no-2-act-2024-guidance",
+  "regulator": "CBDT",
+  "circular_number": "CBDT Finance (No. 2) Act 2024 Guidance",
+  "date": "2024-07-23",
+  "effective_date": "2024-07-23",
+  "what_changed": "Raised short-term capital gains (STCG) tax on listed equity/equity mutual funds (Section 111A) from 15% to 20%, unified long-term capital gains (LTCG) tax (Section 112A/112) at 12.5% without indexation for transfers on or after 2024-07-23, and raised the annual equity LTCG exemption from INR 1 lakh to INR 1.25 lakh.",
+  "superseded_circulars": [],
+  "affected_entities": [
+    "Retail & Institutional Investors",
+    "Stock Brokers",
+    "Mutual Fund RTAs",
+    "Chartered Accountants",
+    "Wealth Platforms"
+  ],
+  "source_url": "https://incometaxindia.gov.in/pages/budget-and-bills/finance-bill.aspx",
+  "sha256": "981d52732af5ec8a2e2c89253f6fc6af6ee2e2aa8879f2dff7999ad6abf6e8ac",
+  "ocr_confidence": "high",
+  "title": "Revised Capital Gains Tax Rates (12.5% LTCG, 20% STCG) and INR 1.25 Lakh Exemption Limit",
+  "extracted_at": "2026-12-09T19:00:33.579Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Sections 111A, 112 & 112A - Capital Gains Rate Rationalization",
+      "previous_rule": "Listed equity STCG was taxed at 15%, equity LTCG above INR 1 lakh at 10%, and unlisted/property LTCG at 20% with indexation.",
+      "new_rule": "Effective 2024-07-23, listed equity STCG is taxed at 20%, equity LTCG above INR 1.25 lakh is taxed at 12.5%, and other LTCG is taxed at 12.5% (with grandfathered 20%-with-indexation choice for resident individuals on pre-July 23, 2024 immovable property).",
+      "impact": "Requires broker P&L tax statements and wealth apps to split FY 2024-25 gains across pre- and post-2024-07-23 transfer dates.",
+      "action_required": "Update capital-gains tax calculators and ITR Schedule CG reporting for split-date transfers from 2024-07-23 onwards."
+    }
+  ],
+  "numeric_changes": [
+    {
+      "metric": "Listed Equity STCG Tax Rate (Sec 111A)",
+      "previous_value": "15",
+      "new_value": "20",
+      "unit": "%",
+      "section_ref": "Section 111A",
+      "effective_date": "2024-07-23"
+    },
+    {
+      "metric": "Listed Equity LTCG Tax Rate (Sec 112A)",
+      "previous_value": "10",
+      "new_value": "12.5",
+      "unit": "%",
+      "section_ref": "Section 112A",
+      "effective_date": "2024-07-23"
+    },
+    {
+      "metric": "Annual Equity LTCG Exemption Limit",
+      "previous_value": "1.00",
+      "new_value": "1.25",
+      "unit": "INR Lakh",
+      "section_ref": "Section 112A",
+      "effective_date": "2024-07-23"
+    }
+  ],
+  "domains": [
+    "tax/capital-gains",
+    "tax/direct",
+    "markets/equity"
+  ]
+}

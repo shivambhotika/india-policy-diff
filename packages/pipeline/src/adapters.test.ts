@@ -182,7 +182,7 @@ describe("Portal HTML/RSS Parsers & Dry-Run Mode", () => {
     expect(report.dryRun).toBe(true);
     expect(report.errors).toEqual([]);
     expect(report.processed).toBe(0);
-    expect(report.dryRunItems).toHaveLength(13);
+    expect(report.dryRunItems).toHaveLength(27);
     expect(report.dryRunItems.every((item) => item.status === "would_process")).toBe(true);
     expect(mockProvider.extract).not.toHaveBeenCalled();
 

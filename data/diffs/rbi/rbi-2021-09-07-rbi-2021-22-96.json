@@ -1,0 +1,47 @@
+{
+  "id": "rbi-2021-09-07-rbi-2021-22-96",
+  "regulator": "RBI",
+  "circular_number": "RBI/2021-22/96",
+  "date": "2021-09-07",
+  "effective_date": "2022-10-01",
+  "what_changed": "Prohibited all merchants, payment aggregators, and payment gateways from storing actual debit/credit card numbers (PAN) and CVV data, mandating Card-on-File Tokenisation (CoFT) via card networks or issuers with explicit customer consent and AFA.",
+  "superseded_circulars": [],
+  "affected_entities": [
+    "E-Commerce Merchants",
+    "SaaS Platforms",
+    "Payment Aggregators",
+    "Payment Gateways",
+    "Card Networks",
+    "Issuing Banks"
+  ],
+  "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12159",
+  "sha256": "2037253c824816a7440310766d9f738e67bebf21215cbbe21315b8fb970c9fa9",
+  "ocr_confidence": "high",
+  "title": "Card-on-File Tokenisation (CoFT) — Ban on Merchant Storage of Actual Card Data",
+  "extracted_at": "2026-12-09T19:00:33.564Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Paragraph 3 - Card-on-File Storage Prohibition & Tokenisation",
+      "previous_rule": "Merchants and payment gateways stored encrypted raw card numbers on file for one-click checkouts and recurring billing.",
+      "new_rule": "No entity in the card transaction chain other than card issuers and card networks may store actual card data; saved-card checkouts must use network/issuer CoFT tokens generated with explicit customer AFA consent.",
+      "impact": "Eliminates raw card-data breach liability at merchants and requires checkout/subscription flows to integrate CoFT APIs.",
+      "action_required": "Purge stored raw card numbers, integrate Payment Aggregator CoFT token APIs, and retain only last 4 digits + issuer name for display/reconciliation."
+    }
+  ],
+  "numeric_changes": [
+    {
+      "metric": "Permitted Raw Card PAN Storage by Merchants",
+      "previous_value": "Allowed",
+      "new_value": "0",
+      "unit": "cards",
+      "section_ref": "Paragraph 3",
+      "effective_date": "2022-10-01"
+    }
+  ],
+  "domains": [
+    "payments/cards",
+    "payments/tokenisation",
+    "security/pci"
+  ]
+}

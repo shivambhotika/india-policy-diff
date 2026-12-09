@@ -1,5 +1,33 @@
 [
   {
+    "circular_number": "CBDT Circular No. 13/2022",
+    "title": "Guidelines for 1% TDS on Transfer of Virtual Digital Assets (VDA / Crypto) under Section 194S",
+    "date": "2022-06-22",
+    "source_url": "https://incometaxindia.gov.in/communications/circular/circular-no-13-2022.pdf",
+    "file": "cbdt-194s-vda-2022.txt"
+  },
+  {
+    "circular_number": "CBDT Circular No. 10/2023",
+    "title": "Revised TCS Rates on Liberalised Remittance Scheme (LRS) and Overseas Tour Packages under Section 206C(1G)",
+    "date": "2023-06-30",
+    "source_url": "https://incometaxindia.gov.in/communications/circular/circular-10-2023.pdf",
+    "file": "cbdt-lrs-tcs-2023.txt"
+  },
+  {
+    "circular_number": "CBDT Circular No. 04/2023",
+    "title": "New Tax Regime under Section 115BAC as Default Regime and Employer TDS Deduction Choice",
+    "date": "2023-04-05",
+    "source_url": "https://incometaxindia.gov.in/communications/circular/circular-04-2023.pdf",
+    "file": "cbdt-115bac-2023.txt"
+  },
+  {
+    "circular_number": "CBDT Finance (No. 2) Act 2024 Guidance",
+    "title": "Revised Capital Gains Tax Rates (12.5% LTCG, 20% STCG) and INR 1.25 Lakh Exemption Limit",
+    "date": "2024-07-23",
+    "source_url": "https://incometaxindia.gov.in/pages/budget-and-bills/finance-bill.aspx",
+    "file": "cbdt-capital-gains-2024.txt"
+  },
+  {
     "circular_number": "CBDT Circular No. 03/2025",
     "title": "Guidance on Revised TDS Thresholds and Lower Deduction Certificate Processing",
     "date": "2025-03-10",

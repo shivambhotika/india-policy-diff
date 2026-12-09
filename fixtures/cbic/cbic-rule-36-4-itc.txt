@@ -1,0 +1,14 @@
+Circular Number: Notification No. 40/2021-Central Tax
+Title: Mandatory 100% GSTR-2B Matching for Input Tax Credit under Rule 36(4)
+Date: 2021-12-29
+Effective Date: 2022-01-01
+What Changed: Eliminated the 5% provisional Input Tax Credit (ITC) buffer under Rule 36(4) of CGST Rules, mandating that taxpayers can claim ITC in GSTR-3B strictly to the extent supplier invoices appear in auto-drafted GSTR-2B.
+Superseded Circulars: None
+Affected Entities: GST Registered Taxpayers, Chartered Accountants, Accounts Payable Teams, ERP Vendors
+Domains: gst/itc, gst/gstr-2b, tax/indirect
+Clause: Rule 36(4) & Section 16(2)(aa) - Strict GSTR-2B ITC Restriction
+Previous Rule: Recipients could claim up to 5% extra provisional ITC over invoices reflected in GSTR-2A/2B.
+New Rule: Effective 2022-01-01, provisional ITC allowance is 0%; only invoices furnished by suppliers in GSTR-1/IFF and communicated in recipient's GSTR-2B are eligible for ITC.
+Impact: Forces strict vendor GST compliance checks before releasing vendor GST payments.
+Action Required: Automate monthly GSTR-2B vs. purchase register reconciliation and hold GST portion of non-compliant vendor invoices.
+Numeric Change: Provisional Unmatched ITC Buffer (Rule 36(4)) | 5 | 0 | % | Rule 36(4)

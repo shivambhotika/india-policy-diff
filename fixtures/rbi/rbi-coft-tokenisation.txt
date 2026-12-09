@@ -1,0 +1,14 @@
+Circular Number: RBI/2021-22/96
+Title: Card-on-File Tokenisation (CoFT) — Ban on Merchant Storage of Actual Card Data
+Date: 2021-09-07
+Effective Date: 2022-10-01
+What Changed: Prohibited all merchants, payment aggregators, and payment gateways from storing actual debit/credit card numbers (PAN) and CVV data, mandating Card-on-File Tokenisation (CoFT) via card networks or issuers with explicit customer consent and AFA.
+Superseded Circulars: None
+Affected Entities: E-Commerce Merchants, SaaS Platforms, Payment Aggregators, Payment Gateways, Card Networks, Issuing Banks
+Domains: payments/cards, payments/tokenisation, security/pci
+Clause: Paragraph 3 - Card-on-File Storage Prohibition & Tokenisation
+Previous Rule: Merchants and payment gateways stored encrypted raw card numbers on file for one-click checkouts and recurring billing.
+New Rule: No entity in the card transaction chain other than card issuers and card networks may store actual card data; saved-card checkouts must use network/issuer CoFT tokens generated with explicit customer AFA consent.
+Impact: Eliminates raw card-data breach liability at merchants and requires checkout/subscription flows to integrate CoFT APIs.
+Action Required: Purge stored raw card numbers, integrate Payment Aggregator CoFT token APIs, and retain only last 4 digits + issuer name for display/reconciliation.
+Numeric Change: Permitted Raw Card PAN Storage by Merchants | Allowed | 0 | cards | Paragraph 3
