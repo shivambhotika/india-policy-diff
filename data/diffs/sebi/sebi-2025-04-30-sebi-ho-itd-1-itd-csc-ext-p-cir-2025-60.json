@@ -1,0 +1,62 @@
+{
+  "id": "sebi-2025-04-30-sebi-ho-itd-1-itd-csc-ext-p-cir-2025-60",
+  "regulator": "SEBI",
+  "circular_number": "SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2025/60",
+  "date": "2025-04-30",
+  "effective_date": "2025-04-30",
+  "what_changed": "Rationalized CSCRF entity categorisation criteria and confirmed that for Alternative Investment Funds (AIFs), CSCRF tiering is determined at the Investment Manager level (aggregating corpus across all managed AIFs and VCFs) and fixed annually at the start of each Financial Year based on previous-year data.",
+  "superseded_circulars": [],
+  "affected_entities": [
+    "Venture Capital Funds (Cat I/II/III AIFs)",
+    "AIF Investment Managers",
+    "Portfolio Managers",
+    "Merchant Bankers",
+    "Depository Participants"
+  ],
+  "source_url": "https://www.sebi.gov.in/legal/circulars/apr-2025/clarifications-to-cybersecurity-and-cyber-resilience-framework-cscrf-for-sebi-regulated-entities-res-_93734.html",
+  "sha256": "d53cc1cca8b9bada67bdbe3df11df4686dcbcadb3bb3240959599a288661178d",
+  "ocr_confidence": "high",
+  "title": "Clarifications to SEBI CSCRF — AIF Investment Manager-Level Categorisation & Annual Corpus Thresholds",
+  "extracted_at": "2026-12-09T20:16:44.629Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Investment Manager-Level Aggregation & Annual FY Categorisation Lock",
+      "previous_rule": "Ambiguity existed over whether multi-fund VC firms had to classify each AIF scheme separately under CSCRF and how mid-year corpus fluctuations affected tier obligations.",
+      "new_rule": "AIF categorisation is assessed at the Investment Manager level using the combined corpus of all managed AIFs/VCFs (Qualified RE: ≥ ₹10,000 Cr; Mid-size RE: > ₹3,000 Cr to < ₹10,000 Cr; Small-size / Self-Certification RE below thresholds), and an RE's category is locked for the full Financial Year based on prior-FY data.",
+      "impact": "Prevents multi-fund Indian VCs from fragmenting compliance across individual fund vehicles while providing predictable full-FY tier stability for budgeting VAPT, cyber audits, and SaaS vendor compliance.",
+      "action_required": "Compute aggregate managed corpus across all AIF/VCF schemes as of March 31 each year to lock the Investment Manager's CSCRF tier for the new Financial Year."
+    }
+  ],
+  "amended_circulars": [
+    "SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113"
+  ],
+  "numeric_changes": [
+    {
+      "metric": "Qualified RE AIF Manager Corpus Threshold",
+      "previous_value": "Scheme-level ambiguity",
+      "new_value": "10000",
+      "unit": "INR crore (combined corpus >= ₹10,000 Cr)",
+      "section_ref": "Categorisation Matrix",
+      "effective_date": "2025-04-30"
+    },
+    {
+      "metric": "Mid-Size RE AIF Manager Corpus Threshold",
+      "previous_value": "Scheme-level ambiguity",
+      "new_value": "3000-10000",
+      "unit": "INR crore (> ₹3,000 Cr and < ₹10,000 Cr)",
+      "section_ref": "Categorisation Matrix",
+      "effective_date": "2025-04-30"
+    }
+  ],
+  "domains": [
+    "vc/aif",
+    "sebi/aif",
+    "fintech/cybersecurity"
+  ],
+  "forms": [
+    "CSCRF-Compliance-Report"
+  ],
+  "penalty_for_non_compliance": "Misclassification into a lower CSCRF tier exposes the Investment Manager to SEBI inspection findings and Section 15HB monetary penalties for missed VAPT/SOC obligations.",
+  "review_status": "community_verified"
+}

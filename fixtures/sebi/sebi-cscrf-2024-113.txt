@@ -1,0 +1,18 @@
+Circular Number: SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113
+Title: Cybersecurity and Cyber Resilience Framework (CSCRF) for SEBI Regulated Entities (REs) — Including AIFs & VCs
+Date: 2024-08-20
+Effective Date: 2025-01-01
+What Changed: Introduced a unified, NIST- and CERT-In-aligned Cybersecurity and Cyber Resilience Framework (CSCRF) across all SEBI Regulated Entities — bringing Alternative Investment Funds (AIFs / Venture Capital Funds) under mandatory SEBI cybersecurity, third-party SaaS/cloud vendor governance, VAPT, SOC monitoring, and 6-hour CERT-In cyber incident reporting rules for the first time, while superseding older fragmented intermediary cybersecurity circulars.
+Superseded Circulars: SEBI/HO/MIRSD/CIR/PB/2018/147
+Affected Entities: Venture Capital Funds (Cat I/II/III AIFs), Investment Managers, Stock Brokers, Depository Participants, Portfolio Managers, Mutual Funds / AMCs, SaaS Vendors serving SEBI REs, CISOs & IT Teams
+Domains: vc/aif, sebi/aif, fintech/cybersecurity, saas/compliance, startups/fundraising
+Forms: CSCRF-Compliance-Report, VAPT-Report, CERT-In-6Hr-Incident-Report, Cyber-Capability-Index
+Penalty: Regulatory and enforcement action under Section 15HB of the SEBI Act, 1992 (monetary penalty up to ₹1 crore) plus supervisory restrictions or audit observations for non-compliant REs.
+Numeric Change: Cyber Incident Reporting Window | Best-effort / fragmented | 6 | hours (to CERT-In & SEBI) | Incident Response
+Numeric Change: RE Compliance Tiers | Ad-hoc by intermediary type | 5 | graded tiers (MII, Qualified, Mid-size, Small-size, Self-Certification) | Categorisation
+Clause: Unified CSCRF Governance, Third-Party SaaS/Cloud Vendor Risk, VAPT & SOC Mandate
+Previous Rule: Fragmented cybersecurity circulars existed only for select intermediaries (MIIs, Stock Brokers, DPs, AMCs, KRAs); Category I/II/III AIFs and Venture Capital Funds had no uniform SEBI cybersecurity or SaaS vendor risk-assessment mandate.
+New Rule: All SEBI REs (including AIFs) must comply with graded CSCRF controls based on size tier: board-approved cyber policy, third-party / SaaS / cloud vendor security due diligence (data governance, encryption, RBAC/MFA, audit logs, termination/data-deletion clauses, Indian data residency where applicable), periodic VAPT by CERT-In empanelled auditors, Market-SOC / SOC onboarding, Software Bill of Materials (SBOM) for critical systems, and 6-hour cyber incident reporting.
+Impact: Directly blocks Indian VCs/AIFs from adopting third-party SaaS or AI tools whose public privacy/security policies fail CSCRF vendor checks, unless the tool runs locally with zero data egress or offers a CSCRF-compliant enterprise deployment.
+Action Required: Classify the AIF Investment Manager into the applicable CSCRF tier, audit all third-party SaaS/AI tools against CSCRF vendor controls, schedule CERT-In empanelled VAPT, and verify 6-hour incident reporting SOPs.
+Notes: Subsequently clarified and amended by SEBI circulars CIR/2024/184 (forbearance), CIR/2025/60 (AIF Manager-level categorisation), and CIR/2025/119 (Principle of Exclusivity, Principle of Equivalence, Market-SOC exemption, and Aug 31, 2025 adoption deadline).

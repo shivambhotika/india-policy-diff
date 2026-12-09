@@ -1,0 +1,17 @@
+Circular Number: SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/184
+Title: Clarifications to Cybersecurity and Cyber Resilience Framework (CSCRF) — Regulatory Forbearance & Initial Transition
+Date: 2024-12-31
+Effective Date: 2024-12-31
+What Changed: Issued initial operational clarifications to SEBI CSCRF (CIR/2024/113) and granted a regulatory forbearance window up to March 31, 2025 so no penal action would be taken against Regulated Entities (including AIFs) demonstrating meaningful implementation progress during transition.
+Superseded Circulars: None
+Amended Circulars: SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113
+Affected Entities: Venture Capital Funds (Cat I/II/III AIFs), Investment Managers, Stock Brokers, Portfolio Managers, SEBI Regulated Entities (REs)
+Domains: vc/aif, sebi/aif, fintech/cybersecurity
+Forms: CSCRF-Compliance-Report
+Penalty: Regulatory forbearance applied through March 31, 2025 only where REs demonstrated documented implementation progress; full SEBI Act Section 15HB enforcement resumed post-extension deadlines.
+Numeric Change: Regulatory Forbearance Window | 2025-01-01 hard cutoff | 2025-03-31 | forbearance date | Para 3
+Clause: CSCRF Implementation Forbearance & Phased Transition
+Previous Rule: Original CSCRF circular (CIR/2024/113) set an initial compliance cutoff of January 1, 2025 for existing categories of REs and April 1, 2025 for newly covered REs including AIFs without an explicit forbearance buffer.
+New Rule: Granted regulatory forbearance up to March 31, 2025 (subsequently extended in 2025 up to August 31, 2025 for broad RE adoption) provided REs documented active implementation steps toward VAPT, SOC onboarding, and vendor governance.
+Impact: Gave AIF managers and intermediary IT teams breathing room in Q4 FY 2024-25 to complete vendor audits and SOC evaluations without immediate enforcement penalties.
+Action Required: Document board-approved CSCRF implementation milestones and follow the subsequent 2025 categorisation (CIR/2025/60) and technical clarification (CIR/2025/119) circulars.

@@ -1,5 +1,12 @@
 [
   {
+    "circular_number": "SEBI/HO/MIRSD/CIR/PB/2018/147",
+    "title": "Cyber Security and Cyber Resilience Framework for Stock Brokers / Depository Participants (Pre-CSCRF Regime)",
+    "date": "2018-12-03",
+    "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2018/cyber-security-and-cyber-resilience-framework-for-stock-brokers-depository-participants_41215.html",
+    "file": "sebi-cybersecurity-2018-147.txt"
+  },
+  {
     "circular_number": "SEBI/HO/AFD/PoD1/CIR/2023/96",
     "title": "Mandatory Dematerialisation of AIF Units and Appointment of Custodian for Alternative Investment Funds",
     "date": "2023-06-21",
@@ -14,13 +21,6 @@
     "file": "sebi-lodr-2023-123.txt"
   },
   {
-    "circular_number": "SEBI/HO/AFD/AFD-POD-1/P/CIR/2024/175",
-    "title": "Pro-Rata and Pari-Passu Rights of Investors of AIFs and Differential Rights / Side-Letter Restrictions",
-    "date": "2024-12-13",
-    "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2024/pro-rata-and-pari-passu-rights-of-investors-of-aifs_89923.html",
-    "file": "sebi-aif-pro-rata-2024.txt"
-  },
-  {
     "circular_number": "SEBI/HO/AFD/Angel-Fund-Norms",
     "title": "SEBI (AIF) Regulations — Angel Fund Investment Caps, Minimum Ticket Size & Lock-In Norms",
     "date": "2024-04-26",
@@ -28,10 +28,45 @@
     "file": "sebi-angel-fund-norms.txt"
   },
   {
+    "circular_number": "SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113",
+    "title": "Cybersecurity and Cyber Resilience Framework (CSCRF) for SEBI Regulated Entities (REs) — Including AIFs & VCs",
+    "date": "2024-08-20",
+    "source_url": "https://www.sebi.gov.in/legal/circulars/aug-2024/cybersecurity-and-cyber-resilience-framework-cscrf-for-sebi-regulated-entities-res-_85964.html",
+    "file": "sebi-cscrf-2024-113.txt"
+  },
+  {
+    "circular_number": "SEBI/HO/AFD/AFD-POD-1/P/CIR/2024/175",
+    "title": "Pro-Rata and Pari-Passu Rights of Investors of AIFs and Differential Rights / Side-Letter Restrictions",
+    "date": "2024-12-13",
+    "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2024/pro-rata-and-pari-passu-rights-of-investors-of-aifs_89923.html",
+    "file": "sebi-aif-pro-rata-2024.txt"
+  },
+  {
+    "circular_number": "SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/184",
+    "title": "Clarifications to Cybersecurity and Cyber Resilience Framework (CSCRF) — Regulatory Forbearance & Initial Transition",
+    "date": "2024-12-31",
+    "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2024/clarifications-to-cybersecurity-and-cyber-resilience-framework-cscrf-for-sebi-regulated-entities-res-_90401.html",
+    "file": "sebi-cscrf-clarification-2024-184.txt"
+  },
+  {
     "circular_number": "SEBI/HO/MRD/TPD/CIR/P/2025/29",
     "title": "Expansion of Optional T+0 Rolling Settlement Cycle in Equity Cash Segment",
     "date": "2025-01-31",
     "source_url": "https://www.sebi.gov.in/legal/circulars/jan-2025/optional-t0-settlement-expansion_91229.pdf",
     "file": "sebi-2025-29.txt"
+  },
+  {
+    "circular_number": "SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2025/60",
+    "title": "Clarifications to SEBI CSCRF — AIF Investment Manager-Level Categorisation & Annual Corpus Thresholds",
+    "date": "2025-04-30",
+    "source_url": "https://www.sebi.gov.in/legal/circulars/apr-2025/clarifications-to-cybersecurity-and-cyber-resilience-framework-cscrf-for-sebi-regulated-entities-res-_93734.html",
+    "file": "sebi-cscrf-aif-categorisation-2025-60.txt"
+  },
+  {
+    "circular_number": "SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2025/119",
+    "title": "Technical Clarifications to SEBI CSCRF — Principle of Exclusivity, Equivalence, Market-SOC Exemption & Final Adoption Deadline",
+    "date": "2025-08-28",
+    "source_url": "https://www.sebi.gov.in/legal/circulars/aug-2025/technical-clarifications-to-cybersecurity-and-cyber-resilience-framework-cscrf-for-sebi-regulated-entities-res-_96329.html",
+    "file": "sebi-cscrf-technical-2025-119.txt"
   }
 ]

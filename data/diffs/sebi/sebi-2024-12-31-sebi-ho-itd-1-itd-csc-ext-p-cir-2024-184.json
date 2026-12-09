@@ -1,0 +1,54 @@
+{
+  "id": "sebi-2024-12-31-sebi-ho-itd-1-itd-csc-ext-p-cir-2024-184",
+  "regulator": "SEBI",
+  "circular_number": "SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/184",
+  "date": "2024-12-31",
+  "effective_date": "2024-12-31",
+  "what_changed": "Issued initial operational clarifications to SEBI CSCRF (CIR/2024/113) and granted a regulatory forbearance window up to March 31, 2025 so no penal action would be taken against Regulated Entities (including AIFs) demonstrating meaningful implementation progress during transition.",
+  "superseded_circulars": [],
+  "affected_entities": [
+    "Venture Capital Funds (Cat I/II/III AIFs)",
+    "Investment Managers",
+    "Stock Brokers",
+    "Portfolio Managers",
+    "SEBI Regulated Entities (REs)"
+  ],
+  "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2024/clarifications-to-cybersecurity-and-cyber-resilience-framework-cscrf-for-sebi-regulated-entities-res-_90401.html",
+  "sha256": "f0152afd47236f00fc0d308e853c879e268ec224c99f64baeb54bcfb7a176647",
+  "ocr_confidence": "high",
+  "title": "Clarifications to Cybersecurity and Cyber Resilience Framework (CSCRF) — Regulatory Forbearance & Initial Transition",
+  "extracted_at": "2026-12-09T20:16:44.628Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "CSCRF Implementation Forbearance & Phased Transition",
+      "previous_rule": "Original CSCRF circular (CIR/2024/113) set an initial compliance cutoff of January 1, 2025 for existing categories of REs and April 1, 2025 for newly covered REs including AIFs without an explicit forbearance buffer.",
+      "new_rule": "Granted regulatory forbearance up to March 31, 2025 (subsequently extended in 2025 up to August 31, 2025 for broad RE adoption) provided REs documented active implementation steps toward VAPT, SOC onboarding, and vendor governance.",
+      "impact": "Gave AIF managers and intermediary IT teams breathing room in Q4 FY 2024-25 to complete vendor audits and SOC evaluations without immediate enforcement penalties.",
+      "action_required": "Document board-approved CSCRF implementation milestones and follow the subsequent 2025 categorisation (CIR/2025/60) and technical clarification (CIR/2025/119) circulars."
+    }
+  ],
+  "amended_circulars": [
+    "SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113"
+  ],
+  "numeric_changes": [
+    {
+      "metric": "Regulatory Forbearance Window",
+      "previous_value": "2025-01-01 hard cutoff",
+      "new_value": "2025-03-31",
+      "unit": "forbearance date",
+      "section_ref": "Para 3",
+      "effective_date": "2024-12-31"
+    }
+  ],
+  "domains": [
+    "vc/aif",
+    "sebi/aif",
+    "fintech/cybersecurity"
+  ],
+  "forms": [
+    "CSCRF-Compliance-Report"
+  ],
+  "penalty_for_non_compliance": "Regulatory forbearance applied through March 31, 2025 only where REs demonstrated documented implementation progress; full SEBI Act Section 15HB enforcement resumed post-extension deadlines.",
+  "review_status": "community_verified"
+}

@@ -282,6 +282,36 @@ export function App() {
               ))}
             </div>
           </div>
+
+          <div
+            className="sidebar-group"
+            style={{
+              marginTop: "1.25rem",
+              padding: "0.75rem 0.85rem",
+              borderRadius: "8px",
+              border: "1px solid var(--border)",
+              background: "var(--surface)",
+              fontSize: "0.78rem",
+              lineHeight: 1.45,
+              color: "var(--ink-secondary)",
+            }}
+          >
+            <div
+              style={{
+                fontWeight: 600,
+                color: "var(--ink)",
+                marginBottom: "0.25rem",
+                display: "flex",
+                alignItems: "center",
+                gap: "0.35rem",
+              }}
+            >
+              <span aria-hidden="true">🔒</span> Zero Data Egress · CSCRF-Friendly
+            </div>
+            Static read-only site with no login, cookies, or cloud LLM. Citation checks run 100%
+            locally in your browser, and the open-source MCP server runs locally/offline with your
+            own approved LLM.
+          </div>
         </aside>
 
         <main>
@@ -300,7 +330,7 @@ export function App() {
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search forms, penalties, or topics (FC-GPR, INC-20A, MSME-1, 43B(h), e-invoice, AIF, NBFC)..."
+                  placeholder="Search forms, penalties, or topics (CSCRF, FC-GPR, INC-20A, MSME-1, 43B(h), e-invoice, AIF, NBFC)..."
                   aria-label="Search circulars"
                 />
                 <span className="kbd-hint">⌘K</span>

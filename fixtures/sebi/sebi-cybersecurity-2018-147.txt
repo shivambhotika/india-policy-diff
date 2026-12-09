@@ -1,0 +1,17 @@
+Circular Number: SEBI/HO/MIRSD/CIR/PB/2018/147
+Title: Cyber Security and Cyber Resilience Framework for Stock Brokers / Depository Participants (Pre-CSCRF Regime)
+Date: 2018-12-03
+Effective Date: 2019-04-01
+What Changed: Extended SEBI's cybersecurity and cyber resilience governance framework from Market Infrastructure Institutions (MIIs) to Stock Brokers and Depository Participants, mandating board-approved cyber policies, critical asset identification, periodic VAPT, access controls, and incident response protocols. Alternative Investment Funds (AIFs) and Venture Capital Funds were not yet covered under a unified SEBI cybersecurity framework.
+Superseded Circulars: None
+Affected Entities: Stock Brokers, Depository Participants, Technology Committees, Compliance Officers
+Domains: fintech/cybersecurity, sebi/intermediaries
+Forms: Cyber-Audit-Report, VAPT-Report
+Penalty: Adjudication and monetary penalties under Section 15HB of the SEBI Act, 1992 (up to ₹1 crore) for non-compliance with SEBI cybersecurity directives.
+Numeric Change: Implementation Effective Date | Voluntary / MII-only | 2019-04-01 | mandatory date | Para 2
+Clause: Pre-CSCRF Intermediary Cyber Governance & VAPT Mandate
+Previous Rule: Mandatory SEBI cybersecurity and cyber resilience standards applied primarily to Market Infrastructure Institutions (stock exchanges, clearing corporations, depositories) with no uniform framework for stock brokers, depository participants, or AIFs.
+New Rule: Stock Brokers and Depository Participants were required to adopt formal cybersecurity policies, classify critical IT assets, implement network/data protection controls, conduct periodic VAPT, and report cyber incidents; subsequently consolidated and superseded by SEBI CSCRF (SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113).
+Impact: Historical baseline for SEBI intermediary cybersecurity rules (FY 2019-20 through FY 2024-25). Superseded by the unified CSCRF in August 2024, which expanded scope to AIFs, Portfolio Managers, Merchant Bankers, and other Regulated Entities.
+Action Required: Do not cite this 2018 circular for current compliance; use SEBI CSCRF (SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113) and its 2025 clarifications instead.
+Notes: Historical predecessor record retained so timeline queries and citation audits accurately flag SEBI/HO/MIRSD/CIR/PB/2018/147 as superseded by CSCRF 2024.

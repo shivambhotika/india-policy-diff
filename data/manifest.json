@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T19:24:50.740Z",
+  "updated_at": "2026-12-09T20:16:44.631Z",
   "entries": [
     {
       "id": "sebi-2026-12-09-ho-49-14-15-6-2026-cfd-pod1-i-27406-2026-december-09-2026",
@@ -61,6 +61,30 @@
       "diff_json_path": "diffs/sebi/sebi-2026-12-03-sebi-circ-84390.json",
       "diff_md_path": "diffs/sebi/sebi-2026-12-03-sebi-circ-84390.md",
       "processed_at": "2026-12-09T18:45:19.504Z"
+    },
+    {
+      "id": "sebi-2025-08-28-sebi-ho-itd-1-itd-csc-ext-p-cir-2025-119",
+      "regulator": "SEBI",
+      "circular_number": "SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2025/119",
+      "date": "2025-08-28",
+      "source_url": "https://www.sebi.gov.in/legal/circulars/aug-2025/technical-clarifications-to-cybersecurity-and-cyber-resilience-framework-cscrf-for-sebi-regulated-entities-res-_96329.html",
+      "sha256": "b88eed40302130f7acc27f8b5745377e5226da8467547e3efefa7df9d5aeb18d",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/sebi/sebi-2025-08-28-sebi-ho-itd-1-itd-csc-ext-p-cir-2025-119.json",
+      "diff_md_path": "diffs/sebi/sebi-2025-08-28-sebi-ho-itd-1-itd-csc-ext-p-cir-2025-119.md",
+      "processed_at": "2026-12-09T20:16:44.631Z"
+    },
+    {
+      "id": "sebi-2025-04-30-sebi-ho-itd-1-itd-csc-ext-p-cir-2025-60",
+      "regulator": "SEBI",
+      "circular_number": "SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2025/60",
+      "date": "2025-04-30",
+      "source_url": "https://www.sebi.gov.in/legal/circulars/apr-2025/clarifications-to-cybersecurity-and-cyber-resilience-framework-cscrf-for-sebi-regulated-entities-res-_93734.html",
+      "sha256": "d53cc1cca8b9bada67bdbe3df11df4686dcbcadb3bb3240959599a288661178d",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/sebi/sebi-2025-04-30-sebi-ho-itd-1-itd-csc-ext-p-cir-2025-60.json",
+      "diff_md_path": "diffs/sebi/sebi-2025-04-30-sebi-ho-itd-1-itd-csc-ext-p-cir-2025-60.md",
+      "processed_at": "2026-12-09T20:16:44.630Z"
     },
     {
       "id": "cbdt-2025-03-10-cbdt-circular-no-03-2025",
@@ -159,6 +183,18 @@
       "processed_at": "2026-12-09T18:23:22.052Z"
     },
     {
+      "id": "sebi-2024-12-31-sebi-ho-itd-1-itd-csc-ext-p-cir-2024-184",
+      "regulator": "SEBI",
+      "circular_number": "SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/184",
+      "date": "2024-12-31",
+      "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2024/clarifications-to-cybersecurity-and-cyber-resilience-framework-cscrf-for-sebi-regulated-entities-res-_90401.html",
+      "sha256": "f0152afd47236f00fc0d308e853c879e268ec224c99f64baeb54bcfb7a176647",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/sebi/sebi-2024-12-31-sebi-ho-itd-1-itd-csc-ext-p-cir-2024-184.json",
+      "diff_md_path": "diffs/sebi/sebi-2024-12-31-sebi-ho-itd-1-itd-csc-ext-p-cir-2024-184.md",
+      "processed_at": "2026-12-09T20:16:44.628Z"
+    },
+    {
       "id": "sebi-2024-12-13-sebi-ho-afd-afd-pod-1-p-cir-2024-175",
       "regulator": "SEBI",
       "circular_number": "SEBI/HO/AFD/AFD-POD-1/P/CIR/2024/175",
@@ -193,6 +229,18 @@
       "diff_json_path": "diffs/cbic/cbic-2024-10-15-circular-no-238-32-2024-gst.json",
       "diff_md_path": "diffs/cbic/cbic-2024-10-15-circular-no-238-32-2024-gst.md",
       "processed_at": "2026-12-09T19:00:33.580Z"
+    },
+    {
+      "id": "sebi-2024-08-20-sebi-ho-itd-1-itd-csc-ext-p-cir-2024-113",
+      "regulator": "SEBI",
+      "circular_number": "SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113",
+      "date": "2024-08-20",
+      "source_url": "https://www.sebi.gov.in/legal/circulars/aug-2024/cybersecurity-and-cyber-resilience-framework-cscrf-for-sebi-regulated-entities-res-_85964.html",
+      "sha256": "8eb8854658d3eb74e043f1582c2118a539ce46e2ef36ed10075715d41dea1650",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/sebi/sebi-2024-08-20-sebi-ho-itd-1-itd-csc-ext-p-cir-2024-113.json",
+      "diff_md_path": "diffs/sebi/sebi-2024-08-20-sebi-ho-itd-1-itd-csc-ext-p-cir-2024-113.md",
+      "processed_at": "2026-12-09T20:16:44.627Z"
     },
     {
       "id": "cbdt-2024-08-16-cbdt-finance-no-2-act-2024-angel-tax-abolition",
@@ -505,6 +553,18 @@
       "diff_json_path": "diffs/mca/mca-2019-07-25-mca-rule-12a-annual-dir-3-kyc.json",
       "diff_md_path": "diffs/mca/mca-2019-07-25-mca-rule-12a-annual-dir-3-kyc.md",
       "processed_at": "2026-12-09T19:24:50.737Z"
+    },
+    {
+      "id": "sebi-2018-12-03-sebi-ho-mirsd-cir-pb-2018-147",
+      "regulator": "SEBI",
+      "circular_number": "SEBI/HO/MIRSD/CIR/PB/2018/147",
+      "date": "2018-12-03",
+      "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2018/cyber-security-and-cyber-resilience-framework-for-stock-brokers-depository-participants_41215.html",
+      "sha256": "44ca519414e981220359275524f5bb8d56b3346f61f254ba264496e7ba6c73c6",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/sebi/sebi-2018-12-03-sebi-ho-mirsd-cir-pb-2018-147.json",
+      "diff_md_path": "diffs/sebi/sebi-2018-12-03-sebi-ho-mirsd-cir-pb-2018-147.md",
+      "processed_at": "2026-12-09T20:16:44.619Z"
     }
   ]
 }

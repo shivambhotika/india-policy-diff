@@ -1,0 +1,18 @@
+Circular Number: SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2025/60
+Title: Clarifications to SEBI CSCRF — AIF Investment Manager-Level Categorisation & Annual Corpus Thresholds
+Date: 2025-04-30
+Effective Date: 2025-04-30
+What Changed: Rationalized CSCRF entity categorisation criteria and confirmed that for Alternative Investment Funds (AIFs), CSCRF tiering is determined at the Investment Manager level (aggregating corpus across all managed AIFs and VCFs) and fixed annually at the start of each Financial Year based on previous-year data.
+Superseded Circulars: None
+Amended Circulars: SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113
+Affected Entities: Venture Capital Funds (Cat I/II/III AIFs), AIF Investment Managers, Portfolio Managers, Merchant Bankers, Depository Participants
+Domains: vc/aif, sebi/aif, fintech/cybersecurity
+Forms: CSCRF-Compliance-Report
+Penalty: Misclassification into a lower CSCRF tier exposes the Investment Manager to SEBI inspection findings and Section 15HB monetary penalties for missed VAPT/SOC obligations.
+Numeric Change: Qualified RE AIF Manager Corpus Threshold | Scheme-level ambiguity | 10000 | INR crore (combined corpus >= ₹10,000 Cr) | Categorisation Matrix
+Numeric Change: Mid-Size RE AIF Manager Corpus Threshold | Scheme-level ambiguity | 3000-10000 | INR crore (> ₹3,000 Cr and < ₹10,000 Cr) | Categorisation Matrix
+Clause: Investment Manager-Level Aggregation & Annual FY Categorisation Lock
+Previous Rule: Ambiguity existed over whether multi-fund VC firms had to classify each AIF scheme separately under CSCRF and how mid-year corpus fluctuations affected tier obligations.
+New Rule: AIF categorisation is assessed at the Investment Manager level using the combined corpus of all managed AIFs/VCFs (Qualified RE: ≥ ₹10,000 Cr; Mid-size RE: > ₹3,000 Cr to < ₹10,000 Cr; Small-size / Self-Certification RE below thresholds), and an RE's category is locked for the full Financial Year based on prior-FY data.
+Impact: Prevents multi-fund Indian VCs from fragmenting compliance across individual fund vehicles while providing predictable full-FY tier stability for budgeting VAPT, cyber audits, and SaaS vendor compliance.
+Action Required: Compute aggregate managed corpus across all AIF/VCF schemes as of March 31 each year to lock the Investment Manager's CSCRF tier for the new Financial Year.

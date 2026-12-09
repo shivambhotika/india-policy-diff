@@ -1,0 +1,18 @@
+Circular Number: SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2025/119
+Title: Technical Clarifications to SEBI CSCRF — Principle of Exclusivity, Equivalence, Market-SOC Exemption & Final Adoption Deadline
+Date: 2025-08-28
+Effective Date: 2025-08-31
+What Changed: Issued key technical clarifications to SEBI CSCRF introducing the 'Principle of Exclusivity' (scoping CSCRF strictly to systems used for SEBI-regulated activities), the 'Principle of Equivalence' (recognizing equivalent RBI/other-regulator cyber frameworks), exempting Self-Certification REs with fewer than 100 clients from mandatory Market-SOC onboarding, and aligning broad adoption with the August 31, 2025 final deadline.
+Superseded Circulars: None
+Amended Circulars: SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113
+Affected Entities: Venture Capital Funds (Cat I/II/III AIFs), AIF Investment Managers, Stock Brokers, Portfolio Managers, Multi-Regulated Financial Groups, SaaS & AI Vendors serving SEBI REs
+Domains: vc/aif, sebi/aif, fintech/cybersecurity, saas/compliance
+Forms: CSCRF-Compliance-Report, VAPT-Report, Market-SOC-Onboarding
+Penalty: Full SEBI supervisory and enforcement action under Section 15HB of the SEBI Act, 1992 applies post the August 31, 2025 broad CSCRF compliance deadline.
+Numeric Change: Broad CSCRF Adoption Deadline | 2025-03-31 / 2025-06-30 | 2025-08-31 | final adoption date | Timeline
+Numeric Change: Market-SOC Exemption Client Cap (Self-Certification REs) | Mandatory Market-SOC for all tiers | < 100 | clients (exempt from Market-SOC) | SOC Requirements
+Clause: Principle of Exclusivity, Principle of Equivalence & Small AIF Market-SOC Relief
+Previous Rule: Broad reading of CSCRF risked pulling non-SEBI corporate systems into full CSCRF scope, forced dual cyber compliance on RBI+SEBI regulated groups, and required even small boutique AIFs to onboard Market-SOC.
+New Rule: Under the Principle of Exclusivity, CSCRF applies only to IT systems/infrastructure used for SEBI-regulated functions (properly segmented from non-regulated systems); under the Principle of Equivalence, compliance with equivalent RBI/sectoral frameworks is recognized; Self-Certification REs with fewer than 100 clients are exempt from mandatory Market-SOC onboarding.
+Impact: Major relief for boutique Indian VC/Angel funds (< 100 LPs/clients) and multi-entity groups, while confirming that any SaaS/AI tool touching SEBI-regulated fund/LP data must still pass CSCRF third-party controls unless isolated or run locally with zero data egress.
+Action Required: Document network/system segmentation under the Principle of Exclusivity, confirm whether the AIF qualifies for the < 100-client Market-SOC exemption, and enforce CSCRF vendor sign-off for all tools handling regulated fund data.

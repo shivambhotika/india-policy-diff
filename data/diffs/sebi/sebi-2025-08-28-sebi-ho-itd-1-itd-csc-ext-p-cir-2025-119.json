@@ -1,0 +1,66 @@
+{
+  "id": "sebi-2025-08-28-sebi-ho-itd-1-itd-csc-ext-p-cir-2025-119",
+  "regulator": "SEBI",
+  "circular_number": "SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2025/119",
+  "date": "2025-08-28",
+  "effective_date": "2025-08-31",
+  "what_changed": "Issued key technical clarifications to SEBI CSCRF introducing the 'Principle of Exclusivity' (scoping CSCRF strictly to systems used for SEBI-regulated activities), the 'Principle of Equivalence' (recognizing equivalent RBI/other-regulator cyber frameworks), exempting Self-Certification REs with fewer than 100 clients from mandatory Market-SOC onboarding, and aligning broad adoption with the August 31, 2025 final deadline.",
+  "superseded_circulars": [],
+  "affected_entities": [
+    "Venture Capital Funds (Cat I/II/III AIFs)",
+    "AIF Investment Managers",
+    "Stock Brokers",
+    "Portfolio Managers",
+    "Multi-Regulated Financial Groups",
+    "SaaS & AI Vendors serving SEBI REs"
+  ],
+  "source_url": "https://www.sebi.gov.in/legal/circulars/aug-2025/technical-clarifications-to-cybersecurity-and-cyber-resilience-framework-cscrf-for-sebi-regulated-entities-res-_96329.html",
+  "sha256": "b88eed40302130f7acc27f8b5745377e5226da8467547e3efefa7df9d5aeb18d",
+  "ocr_confidence": "high",
+  "title": "Technical Clarifications to SEBI CSCRF — Principle of Exclusivity, Equivalence, Market-SOC Exemption & Final Adoption Deadline",
+  "extracted_at": "2026-12-09T20:16:44.631Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Principle of Exclusivity, Principle of Equivalence & Small AIF Market-SOC Relief",
+      "previous_rule": "Broad reading of CSCRF risked pulling non-SEBI corporate systems into full CSCRF scope, forced dual cyber compliance on RBI+SEBI regulated groups, and required even small boutique AIFs to onboard Market-SOC.",
+      "new_rule": "Under the Principle of Exclusivity, CSCRF applies only to IT systems/infrastructure used for SEBI-regulated functions (properly segmented from non-regulated systems); under the Principle of Equivalence, compliance with equivalent RBI/sectoral frameworks is recognized; Self-Certification REs with fewer than 100 clients are exempt from mandatory Market-SOC onboarding.",
+      "impact": "Major relief for boutique Indian VC/Angel funds (< 100 LPs/clients) and multi-entity groups, while confirming that any SaaS/AI tool touching SEBI-regulated fund/LP data must still pass CSCRF third-party controls unless isolated or run locally with zero data egress.",
+      "action_required": "Document network/system segmentation under the Principle of Exclusivity, confirm whether the AIF qualifies for the < 100-client Market-SOC exemption, and enforce CSCRF vendor sign-off for all tools handling regulated fund data."
+    }
+  ],
+  "amended_circulars": [
+    "SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113"
+  ],
+  "numeric_changes": [
+    {
+      "metric": "Broad CSCRF Adoption Deadline",
+      "previous_value": "2025-03-31 / 2025-06-30",
+      "new_value": "2025-08-31",
+      "unit": "final adoption date",
+      "section_ref": "Timeline",
+      "effective_date": "2025-08-31"
+    },
+    {
+      "metric": "Market-SOC Exemption Client Cap (Self-Certification REs)",
+      "previous_value": "Mandatory Market-SOC for all tiers",
+      "new_value": "< 100",
+      "unit": "clients (exempt from Market-SOC)",
+      "section_ref": "SOC Requirements",
+      "effective_date": "2025-08-31"
+    }
+  ],
+  "domains": [
+    "vc/aif",
+    "sebi/aif",
+    "fintech/cybersecurity",
+    "saas/compliance"
+  ],
+  "forms": [
+    "CSCRF-Compliance-Report",
+    "VAPT-Report",
+    "Market-SOC-Onboarding"
+  ],
+  "penalty_for_non_compliance": "Full SEBI supervisory and enforcement action under Section 15HB of the SEBI Act, 1992 applies post the August 31, 2025 broad CSCRF compliance deadline.",
+  "review_status": "community_verified"
+}
