@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T19:11:14.527Z",
+  "updated_at": "2026-12-09T19:11:42.606Z",
   "entries": [
     {
       "id": "sebi-2026-12-09-ho-49-14-15-6-2026-cfd-pod1-i-27406-2026-december-09-2026",
@@ -193,6 +193,18 @@
       "diff_json_path": "diffs/cbic/cbic-2024-10-15-circular-no-238-32-2024-gst.json",
       "diff_md_path": "diffs/cbic/cbic-2024-10-15-circular-no-238-32-2024-gst.md",
       "processed_at": "2026-12-09T19:00:33.580Z"
+    },
+    {
+      "id": "cbdt-2024-08-16-cbdt-finance-no-2-act-2024-angel-tax-abolition",
+      "regulator": "CBDT",
+      "circular_number": "CBDT Finance (No. 2) Act 2024 — Angel Tax Abolition",
+      "date": "2024-08-16",
+      "source_url": "https://incometaxindia.gov.in/pages/budget-and-bills/finance-bill.aspx#section-56-2-viib",
+      "sha256": "15380def4ca9c35cb9be1de087fb72c26e4f52fc37075c0068fbe54f1297bee9",
+      "ocr_confidence": "high",
+      "diff_json_path": "diffs/cbdt/cbdt-2024-08-16-cbdt-finance-no-2-act-2024-angel-tax-abolition.json",
+      "diff_md_path": "diffs/cbdt/cbdt-2024-08-16-cbdt-finance-no-2-act-2024-angel-tax-abolition.md",
+      "processed_at": "2026-12-09T19:11:42.606Z"
     },
     {
       "id": "cbdt-2024-07-23-cbdt-finance-no-2-act-2024-guidance",

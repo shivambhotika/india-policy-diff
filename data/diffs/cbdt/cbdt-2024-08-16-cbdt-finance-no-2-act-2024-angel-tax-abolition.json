@@ -1,0 +1,49 @@
+{
+  "id": "cbdt-2024-08-16-cbdt-finance-no-2-act-2024-angel-tax-abolition",
+  "regulator": "CBDT",
+  "circular_number": "CBDT Finance (No. 2) Act 2024 — Angel Tax Abolition",
+  "date": "2024-08-16",
+  "effective_date": "2025-04-01",
+  "what_changed": "Completely abolished Section 56(2)(viib) (\"Angel Tax\") effective Assessment Year 2025-26 (FY 2024-25 onwards) for all classes of resident and non-resident investors, removing income tax on share premiums received above Fair Market Value by closely held Indian companies.",
+  "superseded_circulars": [
+    "CBDT Notification No. 81/2023"
+  ],
+  "affected_entities": [
+    "Indian Startups",
+    "Angel Investors",
+    "Venture Capital Funds",
+    "Foreign Investors",
+    "Chartered Accountants",
+    "Valuation Advisors"
+  ],
+  "source_url": "https://incometaxindia.gov.in/pages/budget-and-bills/finance-bill.aspx#section-56-2-viib",
+  "sha256": "15380def4ca9c35cb9be1de087fb72c26e4f52fc37075c0068fbe54f1297bee9",
+  "ocr_confidence": "high",
+  "title": "Abolition of Angel Tax under Section 56(2)(viib) for All Classes of Investors",
+  "extracted_at": "2026-12-09T19:11:42.604Z",
+  "extractor": "offline:deterministic",
+  "changes": [
+    {
+      "clause": "Section 56(2)(viib) Proviso - Sunset of Angel Tax Provisions",
+      "previous_rule": "Closely held companies issuing shares at a premium above Rule 11UA Fair Market Value to resident or non-resident investors faced ~30% Angel Tax unless exempted via DPIIT recognition or notified investor status.",
+      "new_rule": "Section 56(2)(viib) does not apply from AY 2025-26 (FY 2024-25) onwards for any investor class, eliminating Rule 11UA Angel Tax valuation disputes on equity fundraising (note: FEMA pricing floor for foreign investors still applies separately).",
+      "impact": "Removes a major tax overhang for Indian startup fundraising, angel rounds, and foreign VC investments.",
+      "action_required": "Discontinue Section 56(2)(viib) Angel Tax provisioning for FY 2024-25+ rounds while continuing to obtain FEMA FMV valuation certificates for foreign allotments (FC-GPR)."
+    }
+  ],
+  "numeric_changes": [
+    {
+      "metric": "Angel Tax Rate on Share Premium Above FMV (Sec 56(2)(viib))",
+      "previous_value": "30",
+      "new_value": "0",
+      "unit": "%",
+      "section_ref": "Section 56(2)(viib)",
+      "effective_date": "2025-04-01"
+    }
+  ],
+  "domains": [
+    "vc/aif",
+    "tax/angel-tax",
+    "startups/fundraising"
+  ]
+}
